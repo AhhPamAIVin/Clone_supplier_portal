@@ -3,7 +3,7 @@ import { SessionProvider } from "@/components/session";
 import Sidebar from "@/components/Sidebar";
 import { getSession } from "@/lib/auth";
 import { storageMode } from "@/lib/db";
-import { can, permissionsOf, toPublic } from "@/lib/server";
+import { permissionsOf, toPublic } from "@/lib/server";
 
 export const dynamic = "force-dynamic";
 
@@ -24,7 +24,6 @@ export default async function PortalLayout({ children }: { children: React.React
         companyName: db.companies.find((c) => c.code === user.companyCode)?.shortName,
         companies: db.companies.map((c) => ({ code: c.code, shortName: c.shortName, sector: c.sector, isHolding: c.isHolding })),
         storage: storageMode(),
-        openTickets: can(db, user, "admin.users") ? (db.tickets ?? []).filter((t) => t.status === "OPEN").length : 0,
       }}
     >
       <div className="shell">

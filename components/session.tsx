@@ -21,8 +21,6 @@ export interface SessionInfo {
   companyName?: string;
   companies: CompanyRef[];
   storage: string;
-  /** Số yêu cầu hỗ trợ đang chờ (chỉ tính cho IT Support). */
-  openTickets: number;
 }
 
 type SessionValue = SessionInfo & {

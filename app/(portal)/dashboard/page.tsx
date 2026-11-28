@@ -9,17 +9,23 @@ import { Alert, RequestAccess } from "@/components/ui";
 import { ACCOUNT_TYPE_LABELS, formatVnd, MODULES, PERMISSION_LABELS } from "@/lib/catalog";
 
 export default function DashboardPage() {
-  const { user, permissions, vendorName, companyName, vendorCompanies, storage, can, companyLabel, openTickets } = useSession();
+  const { user, permissions, vendorName, companyName, vendorCompanies, storage, can, companyLabel } = useSession();
   const modules = MODULES.filter((m) => can(m.permission));
   const [todo, setTodo] = useState<number | null>(null);
   const [mine, setMine] = useState<number | null>(null);
   const [companies, setCompanies] = useState<CompanyView[]>([]);
+  const [openTickets, setOpenTickets] = useState<number | string | null>(null);
 
   useEffect(() => {
     api<{ approvals: unknown[] }>("/api/approvals?scope=todo").then((r) => setTodo(r.approvals.length)).catch(() => setTodo(0));
     api<{ approvals: unknown[] }>("/api/approvals?scope=mine&status=PENDING").then((r) => setMine(r.approvals.length)).catch(() => setMine(0));
     if (user.accountType === "CBNV") api<{ companies: CompanyView[] }>("/api/companies").then((r) => setCompanies(r.companies));
-  }, [user.accountType]);
+    if (can("admin.users")) {
+      api<{ total: number }>("/api/tickets?status=" + encodeURIComponent("Open,In Progress,On Hold"))
+        .then((r) => setOpenTickets(r.total))
+        .catch(() => setOpenTickets("—"));
+    }
+  }, [user.accountType, can]);
 
   const holding = companies.find((c) => c.isHolding);
   const seeAll = can("admin.users") || user.companyCode === holding?.code;
@@ -55,8 +61,8 @@ export default function DashboardPage() {
       <div className="grid grid-4" style={{ marginBottom: 16 }}>
         {can("admin.users") && (
           <Link href="/admin/tickets" className="card" style={{ marginBottom: 0 }}>
-            <div className="stat">{openTickets}</div>
-            <div className="stat-label">Yêu cầu hỗ trợ tài khoản đang chờ</div>
+            <div className="stat">{openTickets ?? "…"}</div>
+            <div className="stat-label">Ticket Supply Portal chưa đóng (ServiceDesk Plus)</div>
           </Link>
         )}
         {can("approval.approve") && (

@@ -8,7 +8,7 @@ import { writeFileSync } from "fs";
 import { fileURLToPath } from "url";
 
 // Tăng khi đổi cấu trúc dữ liệu: các bản dữ liệu đang lưu sẽ tự nạp lại từ seed mới.
-const SEED_VERSION = 6;
+const SEED_VERSION = 7;
 // Mật khẩu KHÔNG nằm trong seed: tài khoản quản trị dùng ADMIN_PASSWORD, các tài khoản khác dùng SEED_PASSWORD
 // (đọc từ biến môi trường lúc nạp dữ liệu, xem lib/db.ts).
 
@@ -422,50 +422,7 @@ const approvals = requests
     return a;
   });
 
-// ---------- Yêu cầu hỗ trợ tài khoản gửi IT Support ----------
-// Mọi việc cấp tài khoản, reset mật khẩu, phân quyền đều do IT Support xử lý qua hàng đợi này.
-const userByEmail = (email) => users.find((u) => u.email === email);
-const ticketDefs = [
-  { d: "2026-11-28 08:05", category: "FORGOT_PASSWORD", contactEmail: "admin@minhphat.example", contactName: vendors[0].contactName, mst: "0101234567", vendorCode: "V100001", message: "Tôi quên mật khẩu đăng nhập, nhờ IT hỗ trợ cấp lại." },
-  { d: "2026-11-27 16:40", category: "NO_ACCOUNT", contactEmail: "sales@dongachem.example", contactName: vendors.find((v) => v.code === "V100003").contactName, phone: "0236 3888 123", mst: "0401122334", vendorCode: "V100003", message: "Công ty mới ký hợp đồng cung cấp hóa chất cho Vinpearl, chưa có tài khoản trên portal." },
-  { d: "2026-11-27 10:15", category: "FORGOT_PASSWORD", contactEmail: "ketoan.triviet@mail.example", contactName: "Nguyễn Thị Hằng", mst: "0109990011", vendorCode: "V100012", message: "Không nhớ email đăng nhập của công ty Trí Việt." },
-  { d: "2026-11-26 09:30", category: "FORGOT_PASSWORD", contactEmail: "admin@bachabattery.example", mst: "0204445556", vendorCode: "V100020", message: "Đăng nhập báo tài khoản bị khóa." },
-  { d: "2026-11-27 14:20", category: "PERMISSION", requester: staffByCompany.VFS.newbie, permission: "quotation.view", message: "Em mới vào Phòng Mua hàng VinFast, phụ trách ngành Pin & điện, cần quyền xem và duyệt báo giá." },
-  { d: "2026-11-28 07:45", category: "PERMISSION", requester: userByEmail("ketoan@minhphat.example"), permission: "invoice.view", message: "Em là kế toán Minh Phát, cần quyền nộp hóa đơn cho Vinhomes." },
-  { d: "2026-11-25 11:00", category: "PERMISSION", requester: staffByCompany.VIC.newbie, permission: "po.view", message: "Cần quyền xem đơn hàng để làm báo cáo phân tích chi tiêu." },
-  { d: "2026-11-27 09:10", category: "APPROVAL", approvalCode: "YC-0028", message: "Em chọn nhầm người duyệt cấp 1 cho báo giá thép, nhờ IT đổi sang buyer phụ trách vật liệu xây dựng." },
-  { d: "2026-11-25 08:30", category: "APPROVAL", approvalCode: "YC-0024", message: "Yêu cầu dời lịch giao hàng gửi từ hôm qua chưa ai duyệt, nhờ IT kiểm tra giúp." },
-  { d: "2026-11-20 09:00", category: "FORGOT_PASSWORD", contactEmail: "contact@baobisg.example", mst: "0309876543", vendorCode: "V100002", message: "Quên mật khẩu.", done: "Đã gửi link đặt lại mật khẩu tới contact@baobisg.example" },
-];
-let ticketNo = 0;
-const tickets = ticketDefs
-  .sort((a, b) => a.d.localeCompare(b.d))
-  .map((t) => {
-    const [date, time] = t.d.split(" ");
-    const createdAt = iso(date, time);
-    const appr = t.approvalCode ? approvals.find((a) => a.code === t.approvalCode) : undefined;
-    if (t.approvalCode && !appr) throw new Error(`Không có yêu cầu ${t.approvalCode}`);
-    if (appr && !t.requester) t.requester = users.find((u) => u.id === appr.createdBy);
-    const ticket = {
-      id: `t-${String(++ticketNo).padStart(3, "0")}`,
-      code: `HT-${String(ticketNo).padStart(4, "0")}`,
-      createdAt,
-      category: t.category,
-      ...(t.requester ? { requesterId: t.requester.id, contactEmail: t.requester.email, contactName: t.requester.name } : { contactEmail: t.contactEmail, ...(t.contactName ? { contactName: t.contactName } : {}) }),
-      ...(t.phone ? { phone: t.phone } : {}),
-      ...(t.mst ? { mst: t.mst, vendorCode: t.vendorCode } : {}),
-      ...(t.permission ? { permission: t.permission } : {}),
-      ...(appr ? { approvalId: appr.id } : {}),
-      message: t.message,
-      status: t.done ? "DONE" : "OPEN",
-      ...(t.done
-        ? { resolvedBy: staffByCompany.VIC.it.id, resolvedAt: new Date(Date.parse(createdAt) + 2 * 3600 * 1000).toISOString(), resolution: t.done }
-        : {}),
-    };
-    log(createdAt, t.requester?.id ?? null, "support.create", ticket.code, t.message);
-    if (t.done) log(ticket.resolvedAt, ticket.resolvedBy, "support.done", ticket.code, t.done);
-    return ticket;
-  });
+// Ticket hỗ trợ nằm ở helpdesk ngoài (ManageEngine ServiceDesk Plus); dữ liệu giả lập ở data/helpdesk-mock.json.
 
 audit.sort((a, b) => b.at.localeCompare(a.at));
 
@@ -477,11 +434,11 @@ const seed = {
   workflows,
   users,
   approvals,
-  tickets,
+  helpdesk: { created: [], overrides: {}, notes: {}, history: {}, seq: 0 },
   resetTokens: [],
   outbox: [],
   audit,
-  counters: { approval: approvals.length, ticket: tickets.length },
+  counters: { approval: approvals.length },
 };
 
 const out = fileURLToPath(new URL("../data/seed.json", import.meta.url));

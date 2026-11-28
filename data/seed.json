@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "companies": [
     {
       "code": "VIC",
@@ -4056,130 +4056,13 @@
       ]
     }
   ],
-  "tickets": [
-    {
-      "id": "t-001",
-      "code": "HT-0001",
-      "createdAt": "2026-11-20T02:00:00.000Z",
-      "category": "FORGOT_PASSWORD",
-      "contactEmail": "contact@baobisg.example",
-      "mst": "0309876543",
-      "vendorCode": "V100002",
-      "message": "Quên mật khẩu.",
-      "status": "DONE",
-      "resolvedBy": "u-001",
-      "resolvedAt": "2026-11-20T04:00:00.000Z",
-      "resolution": "Đã gửi link đặt lại mật khẩu tới contact@baobisg.example"
-    },
-    {
-      "id": "t-002",
-      "code": "HT-0002",
-      "createdAt": "2026-11-25T01:30:00.000Z",
-      "category": "APPROVAL",
-      "requesterId": "u-077",
-      "contactEmail": "phucph@saobacmech.example",
-      "contactName": "Phan Hải Phúc",
-      "approvalId": "a-024",
-      "message": "Yêu cầu dời lịch giao hàng gửi từ hôm qua chưa ai duyệt, nhờ IT kiểm tra giúp.",
-      "status": "OPEN"
-    },
-    {
-      "id": "t-003",
-      "code": "HT-0003",
-      "createdAt": "2026-11-25T04:00:00.000Z",
-      "category": "PERMISSION",
-      "requesterId": "u-004",
-      "contactEmail": "phucth@vingroup.example",
-      "contactName": "Trần Hữu Phúc",
-      "permission": "po.view",
-      "message": "Cần quyền xem đơn hàng để làm báo cáo phân tích chi tiêu.",
-      "status": "OPEN"
-    },
-    {
-      "id": "t-004",
-      "code": "HT-0004",
-      "createdAt": "2026-11-26T02:30:00.000Z",
-      "category": "FORGOT_PASSWORD",
-      "contactEmail": "admin@bachabattery.example",
-      "mst": "0204445556",
-      "vendorCode": "V100020",
-      "message": "Đăng nhập báo tài khoản bị khóa.",
-      "status": "OPEN"
-    },
-    {
-      "id": "t-005",
-      "code": "HT-0005",
-      "createdAt": "2026-11-27T02:10:00.000Z",
-      "category": "APPROVAL",
-      "requesterId": "u-055",
-      "contactEmail": "sales@minhphat.example",
-      "contactName": "Trịnh Thanh Khánh",
-      "approvalId": "a-028",
-      "message": "Em chọn nhầm người duyệt cấp 1 cho báo giá thép, nhờ IT đổi sang buyer phụ trách vật liệu xây dựng.",
-      "status": "OPEN"
-    },
-    {
-      "id": "t-006",
-      "code": "HT-0006",
-      "createdAt": "2026-11-27T03:15:00.000Z",
-      "category": "FORGOT_PASSWORD",
-      "contactEmail": "ketoan.triviet@mail.example",
-      "contactName": "Nguyễn Thị Hằng",
-      "mst": "0109990011",
-      "vendorCode": "V100012",
-      "message": "Không nhớ email đăng nhập của công ty Trí Việt.",
-      "status": "OPEN"
-    },
-    {
-      "id": "t-007",
-      "code": "HT-0007",
-      "createdAt": "2026-11-27T07:20:00.000Z",
-      "category": "PERMISSION",
-      "requesterId": "u-017",
-      "contactEmail": "cuongnv@vinfast.example",
-      "contactName": "Ngô Văn Cường",
-      "permission": "quotation.view",
-      "message": "Em mới vào Phòng Mua hàng VinFast, phụ trách ngành Pin & điện, cần quyền xem và duyệt báo giá.",
-      "status": "OPEN"
-    },
-    {
-      "id": "t-008",
-      "code": "HT-0008",
-      "createdAt": "2026-11-27T09:40:00.000Z",
-      "category": "NO_ACCOUNT",
-      "contactEmail": "sales@dongachem.example",
-      "contactName": "Trần Hải Toàn",
-      "phone": "0236 3888 123",
-      "mst": "0401122334",
-      "vendorCode": "V100003",
-      "message": "Công ty mới ký hợp đồng cung cấp hóa chất cho Vinpearl, chưa có tài khoản trên portal.",
-      "status": "OPEN"
-    },
-    {
-      "id": "t-009",
-      "code": "HT-0009",
-      "createdAt": "2026-11-28T00:45:00.000Z",
-      "category": "PERMISSION",
-      "requesterId": "u-056",
-      "contactEmail": "ketoan@minhphat.example",
-      "contactName": "Tạ Hải Quân",
-      "permission": "invoice.view",
-      "message": "Em là kế toán Minh Phát, cần quyền nộp hóa đơn cho Vinhomes.",
-      "status": "OPEN"
-    },
-    {
-      "id": "t-010",
-      "code": "HT-0010",
-      "createdAt": "2026-11-28T01:05:00.000Z",
-      "category": "FORGOT_PASSWORD",
-      "contactEmail": "admin@minhphat.example",
-      "contactName": "Võ Văn Toàn",
-      "mst": "0101234567",
-      "vendorCode": "V100001",
-      "message": "Tôi quên mật khẩu đăng nhập, nhờ IT hỗ trợ cấp lại.",
-      "status": "OPEN"
-    }
-  ],
+  "helpdesk": {
+    "created": [],
+    "overrides": {},
+    "notes": {},
+    "history": {},
+    "seq": 0
+  },
   "resetTokens": [],
   "outbox": [],
   "audit": [
@@ -4190,22 +4073,6 @@
       "action": "approval.create",
       "target": "YC-0039",
       "detail": "Hóa đơn: Hóa đơn 0002210 – suất ăn bán trú tháng 11"
-    },
-    {
-      "id": "log-0086",
-      "at": "2026-11-28T01:05:00.000Z",
-      "actorId": null,
-      "action": "support.create",
-      "target": "HT-0010",
-      "detail": "Tôi quên mật khẩu đăng nhập, nhờ IT hỗ trợ cấp lại."
-    },
-    {
-      "id": "log-0085",
-      "at": "2026-11-28T00:45:00.000Z",
-      "actorId": "u-056",
-      "action": "support.create",
-      "target": "HT-0009",
-      "detail": "Em là kế toán Minh Phát, cần quyền nộp hóa đơn cho Vinhomes."
     },
     {
       "id": "log-0074",
@@ -4224,22 +4091,6 @@
       "detail": "Thay đổi lịch giao hàng: Giao bổ sung khẩn 5.000 lọ Ceftriaxone cho bệnh viện Times City"
     },
     {
-      "id": "log-0084",
-      "at": "2026-11-27T09:40:00.000Z",
-      "actorId": null,
-      "action": "support.create",
-      "target": "HT-0008",
-      "detail": "Công ty mới ký hợp đồng cung cấp hóa chất cho Vinpearl, chưa có tài khoản trên portal."
-    },
-    {
-      "id": "log-0083",
-      "at": "2026-11-27T07:20:00.000Z",
-      "actorId": "u-017",
-      "action": "support.create",
-      "target": "HT-0007",
-      "detail": "Em mới vào Phòng Mua hàng VinFast, phụ trách ngành Pin & điện, cần quyền xem và duyệt báo giá."
-    },
-    {
       "id": "log-0072",
       "at": "2026-11-27T06:30:00.000Z",
       "actorId": "u-080",
@@ -4256,28 +4107,12 @@
       "detail": "Báo giá: Báo giá 120 máy trạm cho phòng lab AI"
     },
     {
-      "id": "log-0082",
-      "at": "2026-11-27T03:15:00.000Z",
-      "actorId": null,
-      "action": "support.create",
-      "target": "HT-0006",
-      "detail": "Không nhớ email đăng nhập của công ty Trí Việt."
-    },
-    {
       "id": "log-0070",
       "at": "2026-11-27T03:05:00.000Z",
       "actorId": "u-073",
       "action": "approval.create",
       "target": "YC-0035",
       "detail": "Báo giá: Báo giá cụm ghế trước VF 7 cho năm 2027"
-    },
-    {
-      "id": "log-0081",
-      "at": "2026-11-27T02:10:00.000Z",
-      "actorId": "u-055",
-      "action": "support.create",
-      "target": "HT-0005",
-      "detail": "Em chọn nhầm người duyệt cấp 1 cho báo giá thép, nhờ IT đổi sang buyer phụ trách vật liệu xây dựng."
     },
     {
       "id": "log-0069",
@@ -4328,14 +4163,6 @@
       "detail": "Thay đổi lịch giao hàng: Chia PO 4500810022 thành 3 đợt giao về 3 kho miền"
     },
     {
-      "id": "log-0080",
-      "at": "2026-11-26T02:30:00.000Z",
-      "actorId": null,
-      "action": "support.create",
-      "target": "HT-0004",
-      "detail": "Đăng nhập báo tài khoản bị khóa."
-    },
-    {
       "id": "log-0063",
       "at": "2026-11-26T02:15:00.000Z",
       "actorId": "u-055",
@@ -4352,14 +4179,6 @@
       "detail": "Hóa đơn: Hóa đơn 0001287 – tủ điện tổng MSB tòa S2.01"
     },
     {
-      "id": "log-0079",
-      "at": "2026-11-25T04:00:00.000Z",
-      "actorId": "u-004",
-      "action": "support.create",
-      "target": "HT-0003",
-      "detail": "Cần quyền xem đơn hàng để làm báo cáo phân tích chi tiêu."
-    },
-    {
       "id": "log-0061",
       "at": "2026-11-25T02:30:00.000Z",
       "actorId": "u-042",
@@ -4374,14 +4193,6 @@
       "action": "approval.create",
       "target": "YC-0025",
       "detail": "Báo giá: Báo giá bảng tương tác cho 45 lớp học"
-    },
-    {
-      "id": "log-0078",
-      "at": "2026-11-25T01:30:00.000Z",
-      "actorId": "u-077",
-      "action": "support.create",
-      "target": "HT-0002",
-      "detail": "Yêu cầu dời lịch giao hàng gửi từ hôm qua chưa ai duyệt, nhờ IT kiểm tra giúp."
     },
     {
       "id": "log-0058",
@@ -4512,28 +4323,12 @@
       "detail": "Báo giá: Báo giá bê tông thương phẩm M350 – tháp T5"
     },
     {
-      "id": "log-0077",
-      "at": "2026-11-20T04:00:00.000Z",
-      "actorId": "u-001",
-      "action": "support.done",
-      "target": "HT-0001",
-      "detail": "Đã gửi link đặt lại mật khẩu tới contact@baobisg.example"
-    },
-    {
       "id": "log-0045",
       "at": "2026-11-20T03:50:00.000Z",
       "actorId": "u-088",
       "action": "approval.create",
       "target": "YC-0017",
       "detail": "Điều chỉnh đơn hàng: Đổi model máy chiếu theo PO 4500611200 do model cũ ngừng sản xuất"
-    },
-    {
-      "id": "log-0076",
-      "at": "2026-11-20T02:00:00.000Z",
-      "actorId": null,
-      "action": "support.create",
-      "target": "HT-0001",
-      "detail": "Quên mật khẩu."
     },
     {
       "id": "log-0043",
@@ -4873,7 +4668,6 @@
     }
   ],
   "counters": {
-    "approval": 39,
-    "ticket": 10
+    "approval": 39
   }
 }

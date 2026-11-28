@@ -68,7 +68,9 @@ export function buildSeed(): DB {
     ...u,
     passwordHash: credential === "admin" ? hashes.admin : credential === "none" ? hashPassword(randomToken()) : hashes.others,
   }));
-  return { ...(data as unknown as DB), users, outbox: [] };
+  // Kho giả lập cho phần GHI lên helpdesk (xem lib/helpdesk.ts).
+  const helpdesk = { created: [], overrides: {}, notes: {}, history: {}, seq: 0 };
+  return { ...(data as unknown as DB), users, outbox: [], helpdesk };
 }
 
 async function load(): Promise<DB | null> {

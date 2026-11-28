@@ -7,7 +7,7 @@ import { api } from "./api";
 import { useSession } from "./session";
 
 export default function Sidebar() {
-  const { user, vendorName, companyName, can, openTickets } = useSession();
+  const { user, vendorName, companyName, can } = useSession();
   const path = usePathname();
   const link = (href: string, label: string, extra?: React.ReactNode) => (
     <Link key={href} href={href} className={path === href || path.startsWith(href + "/") ? "active" : ""}>
@@ -47,8 +47,7 @@ export default function Sidebar() {
         {hasAdmin && (
           <>
             <div className="nav-section">Quản trị (IT Support)</div>
-            {can("admin.users") &&
-              link("/admin/tickets", "Yêu cầu hỗ trợ", openTickets ? <span className="nav-count">{openTickets}</span> : null)}
+            {can("admin.users") && link("/admin/tickets", "Yêu cầu hỗ trợ")}
             {can("admin.users") && link("/admin/users", "Tài khoản & phân quyền")}
             {can("admin.vendors") && link("/admin/vendors", "Vendor SAP")}
             {can("admin.users") && link("/admin/outbox", "Hộp thư đi (demo)")}

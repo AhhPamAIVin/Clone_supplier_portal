@@ -1,6 +1,6 @@
 # Supplier Portal (demo)
 
-Bản demo của Supplier Portal, tập trung vào 3 nghiệp vụ trong [SYSTEM_DESCRIPTION.md](SYSTEM_DESCRIPTION.md). **Cả 3 đều do IT Support thực hiện**; người dùng (kể cả admin NCC) không tự cấp tài khoản, reset mật khẩu hay phân quyền, mà gửi yêu cầu vào hàng đợi **Yêu cầu hỗ trợ** của IT.
+Bản demo của Supplier Portal, tập trung vào 3 nghiệp vụ trong [SYSTEM_DESCRIPTION.md](SYSTEM_DESCRIPTION.md). **Cả 3 đều do IT Support thực hiện**; người dùng (kể cả admin NCC) không tự cấp tài khoản, reset mật khẩu hay phân quyền, mà gửi yêu cầu cho IT. Yêu cầu là **ticket trên helpdesk ManageEngine ServiceDesk Plus** (group Supply Portal); trang **Yêu cầu hỗ trợ** của portal đọc ticket từ đó.
 
 1. **Cấp tài khoản, reset mật khẩu**: user gửi yêu cầu (không cần đăng nhập). IT tra cứu theo MST + mã vendor, cấp tài khoản admin NCC từ dữ liệu SAP, gửi link đặt lại mật khẩu về email đã đăng ký.
 2. **Phân quyền**: user chưa có quyền bấm "Gửi yêu cầu cấp quyền". IT gán role cho mọi loại tài khoản (CBNV, admin NCC, nhân viên NCC) sau khi quản lý trực tiếp xác nhận.
@@ -54,7 +54,7 @@ Người duyệt phải thuộc **cùng công ty** với yêu cầu. Riêng cấ
 
 - **Chọn nhầm approver:** YC-0024 (VinFast), YC-0025 (Vinschool), YC-0028 (Vinhomes), YC-0029 (V-Green), YC-0032 (Vinpearl). NCC chọn buyer không phụ trách ngành hàng của mình. Trang chi tiết hiện cảnh báo và gợi ý người đúng.
 - **Tài khoản chưa có role:** phucth@vingroup.example, cuongnv@vinfast.example, ketoan@minhphat.example, thangtc@anhduongmep.example, longdh@dongxanhfood.example.
-- **Hàng đợi hỗ trợ có sẵn 9 yêu cầu đang chờ:** quên mật khẩu (có ca email người gửi khác email đăng ký, ca MST không khớp mã vendor, ca tài khoản bị khóa), NCC chưa có tài khoản, xin cấp quyền, luồng duyệt (YC-0028, YC-0024). Mỗi yêu cầu có kết quả tra cứu và gợi ý xử lý tự động.
+- **Ticket hỗ trợ** không nằm trong dữ liệu mẫu. Chúng nằm trên ServiceDesk Plus; ở chế độ `HELPDESK_SOURCE=mock` thì lấy từ [data/helpdesk-mock.json](data/helpdesk-mock.json) (10 ticket thuộc group Supply Portal, cùng 2 ticket của group khác để kiểm tra việc lọc).
 - **NCC chưa có tài khoản:** V100003 (MST 0401122334), V100019, V100021. Dùng để thử cấp tài khoản từ SAP.
 - **Vendor bị chặn trên SAP:** V100004. **Tài khoản admin NCC bị khóa:** V100020 (MST 0204445556).
 
@@ -106,6 +106,9 @@ Trang đăng nhập không liệt kê tài khoản nào. Đăng nhập admin r�
 | `ADMIN_PASSWORD` | Có | Mật khẩu `admin@vingroup.example` |
 | `SEED_PASSWORD` | Có | Mật khẩu chung của các tài khoản mẫu còn lại |
 | `API_KEY` | Không | API key cho test / tích hợp (≥ 16 ký tự). Để trống để tắt |
+| `HELPDESK_SOURCE` | Không | `sdp`: đọc ticket từ ServiceDesk Plus. `mock`: dữ liệu giả lập. Mặc định là `sdp` nếu có `SDP_BASE_URL`, ngược lại là `mock` |
+| `SDP_BASE_URL`, `SDP_GROUP_ID`, `SDP_GROUP_NAME` | Khi dùng `sdp` | Địa chỉ API v3 và group Supply Portal (lọc theo **id** group) |
+| `SDP_ACCESS_TOKEN` hoặc `SDP_REFRESH_TOKEN` + `SDP_CLIENT_ID` + `SDP_CLIENT_SECRET` (+ `SDP_ACCOUNTS_URL`) | Khi dùng `sdp` | Xác thực Zoho OAuth. Access token chỉ sống khoảng 1 giờ; nếu có refresh token, portal tự xin token mới |
 | `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Nên có | Upstash Redis. Cũng chấp nhận `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` |
 | `DEMO_MODE` | Không | Mặc định `true`: khi IT Support tạo tài khoản hoặc reset mật khẩu, màn hình của IT hiện luôn link đặt mật khẩu. Trang hỗ trợ công khai không bao giờ nhận link. Đặt `false` để ẩn link cả với admin |
 
@@ -122,6 +125,7 @@ lib/
   auth.ts           Cookie phiên ký HMAC
   rules.ts          Quy tắc nghiệp vụ: ai quản lý ai, role hợp lệ, approver hợp lệ
   server.ts         Helper cho API: lỗi, phân quyền, audit log
+  helpdesk.ts       Kết nối ServiceDesk Plus: đọc ticket group Supply Portal, ghi vào bản giả lập
 data/seed.json      Dữ liệu mẫu (sinh bởi scripts/generate-seed.mjs)
 scripts/            Script sinh dữ liệu mẫu
 ```
@@ -168,9 +172,11 @@ File [docs/api.http](docs/api.http) có sẵn request mẫu cho mọi API tài k
 | GET | `/api/health` | — | Kiểm tra app và chế độ lưu trữ |
 | GET | `/api/org` | đăng nhập | Sơ đồ tổ chức, xem chi tiết bên dưới |
 | GET | `/api/outbox?to=` | `admin.users` | Hộp thư đi (demo): email đặt lại mật khẩu / tài khoản mới |
-| POST | `/api/support-requests` | — / đăng nhập | Gửi yêu cầu cho IT. Chưa đăng nhập: `{ category: FORGOT_PASSWORD / NO_ACCOUNT / OTHER, contactEmail, contactName?, phone?, mst?, vendorCode?, message? }`. Đã đăng nhập: `{ category: PERMISSION / APPROVAL / OTHER, permission?, approvalId?, message? }`. Response chỉ có mã yêu cầu |
-| GET | `/api/support-requests?status=&category=` | `admin.users` | Hàng đợi, kèm `lookup`: vendor SAP, tài khoản cần xử lý, role đề xuất, người cần xác nhận, `hints` gợi ý xử lý |
-| PATCH | `/api/support-requests/{id}` | `admin.users` | Đóng yêu cầu: `{ status: DONE / REJECTED / OPEN, resolution }` |
+| POST | `/api/support-requests` | — / đăng nhập | Form trong portal tạo ticket helpdesk (**giả lập**, mã `M-xxxx`). Chưa đăng nhập: `{ category: FORGOT_PASSWORD / NO_ACCOUNT / OTHER, contactEmail, contactName?, phone?, mst?, vendorCode?, message? }`. Đã đăng nhập: `{ category: PERMISSION / APPROVAL / OTHER, permission?, approvalId?, message? }`. Response chỉ có mã ticket |
+| GET | `/api/tickets` | `admin.users` | Ticket group Supply Portal, xem chi tiết bên dưới |
+| GET | `/api/tickets/{id}` | `admin.users` | Chi tiết ticket: mô tả (văn bản thuần), ghi chú, lịch sử sửa. Ticket ngoài group thì trả 404 |
+| PATCH | `/api/tickets/{id}` | `admin.users` | Sửa thông tin ticket (**giả lập**), chỉ gửi trường cần đổi: `{ subject, description, status, priority, urgency, impact, level, category, subcategory, mode, department, site, dueBy (ISO), technicianId, requesterName, requesterEmail, note }`. Gửi `null` hoặc `""` để xóa trường không bắt buộc. Group không sửa được |
+| GET | `/api/tickets/meta` | `admin.users` | Danh mục hợp lệ cho form sửa: trạng thái, ưu tiên, urgency, impact, level, danh mục, danh mục con (gợi ý), kênh tạo, phòng ban, site, kỹ thuật viên. `lookupsFrom: "default"` khi không đọc được từ ServiceDesk Plus |
 
 ### Sơ đồ tổ chức: `GET /api/org`
 
@@ -196,3 +202,15 @@ Các bộ lọc kết hợp theo kiểu AND. Response luôn có `summary`, gồm
 - **`format=flat`:** `people[]`, mỗi người kèm `managerId`, `managerName`, `directReports`, `level` (số cấp quản lý phía trên) và `path` (chuỗi báo cáo từ cấp cao nhất).
 
 Tài khoản NCC chỉ xem được cây của NCC mình; các tham số phạm vi bị bỏ qua.
+
+### Ticket helpdesk: `/api/tickets`
+
+Ticket nằm trên **ManageEngine ServiceDesk Plus**. Portal:
+
+- **Chỉ đọc** ticket thuộc group Supply Portal. Lọc theo id group ngay khi gọi ServiceDesk Plus, và kiểm tra lại id group khi xem chi tiết.
+- **Không ghi** gì lên ServiceDesk Plus. Sửa ticket, thêm ghi chú và tạo ticket từ form đều được lưu ở **bản giả lập** trong portal, rồi ghép lên dữ liệu đọc được khi hiển thị. Ticket có thay đổi được đánh dấu `edited: true`; mọi response đều có `writeMode: "mock"`.
+- Mô tả và ghi chú từ ServiceDesk Plus được chuyển thành văn bản thuần, không render HTML từ hệ thống ngoài.
+
+Lọc danh sách: `status` (nhiều giá trị, cách nhau dấu phẩy, ví dụ `Open,In Progress`), `priority`, `technician=<id>|none`, `q`, `overdue=1`, `source=sdp|mock`.
+
+Khi thay bản giả lập bằng tích hợp thật, chỉ cần sửa `updateTicket` và `createTicket` trong [lib/helpdesk.ts](lib/helpdesk.ts) để gọi `PUT /requests/{id}`, `POST /requests/{id}/notes` và `POST /requests` của ServiceDesk Plus API v3.

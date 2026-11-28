@@ -4,73 +4,46 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { api, errorMessage } from "@/components/api";
 import { useSession } from "@/components/session";
-import { Alert, DemoLink, NoAccess, StatusBadge } from "@/components/ui";
-import { ACCOUNT_TYPE_LABELS, formatDate, PERMISSION_LABELS, TICKET_CATEGORY_LABELS } from "@/lib/catalog";
-import type { ApproverIssue } from "@/components/types";
-import type { SupportTicket } from "@/lib/types";
+import { Alert, NoAccess, TicketBadge } from "@/components/ui";
+import { formatDate } from "@/lib/catalog";
+import type { HelpdeskTicket, SdpRef } from "@/lib/types";
 
-type Account = {
-  id: string;
-  email: string;
-  name: string;
-  title?: string;
-  accountType: string;
-  companyCode?: string;
-  vendorCode?: string;
-  roles: string[];
-  status: string;
-  lockUntil?: string;
-};
+type Meta = { source: "sdp" | "mock"; statuses: string[]; priorities: string[]; technicians: SdpRef[]; group: SdpRef };
 
-type Ticket = SupportTicket & {
-  resolvedByName?: string;
-  lookup: {
-    vendor: { code: string; name: string; mst: string; status: string; contactEmail: string } | null;
-    mstMismatch: boolean;
-    vendorAdmin: Account | null;
-    account: Account | null;
-    target: Account | null;
-    manager: { name: string; title?: string; email: string } | null;
-    suggestedRoles: { id: string; name: string }[];
-    approval: {
-      id: string;
-      code: string;
-      title: string;
-      status: string;
-      company: string;
-      type: string;
-      vendorCategory?: string;
-      creator: string;
-      steps: { level: number; label: string; approver: string; status: string }[];
-    } | null;
-    approverIssues: ApproverIssue[];
-    hints: string[];
-  };
-};
+const OPEN_STATUSES = "Open,In Progress,On Hold";
 
-const STATUSES = [
-  { id: "OPEN", label: "Chờ xử lý" },
-  { id: "DONE", label: "Đã xử lý" },
-  { id: "REJECTED", label: "Từ chối" },
-];
-
+/** Danh sách ticket helpdesk của group Supply Portal — chỉ hiển thị, không tra cứu / xử lý tự động. */
 export default function TicketsPage() {
-  const { can, companyLabel } = useSession();
-  const [status, setStatus] = useState("OPEN");
-  const [category, setCategory] = useState("");
-  const [tickets, setTickets] = useState<Ticket[] | null>(null);
+  const { can } = useSession();
+  const [meta, setMeta] = useState<Meta | null>(null);
+  const [tickets, setTickets] = useState<HelpdeskTicket[] | null>(null);
+  const [status, setStatus] = useState(OPEN_STATUSES);
+  const [priority, setPriority] = useState("");
+  const [technician, setTechnician] = useState("");
+  const [overdue, setOverdue] = useState(false);
+  const [q, setQ] = useState("");
   const [error, setError] = useState("");
-  const [notice, setNotice] = useState("");
-  const [demoLink, setDemoLink] = useState<string>();
-  const [busy, setBusy] = useState("");
+
+  useEffect(() => {
+    if (can("admin.users")) api<Meta>("/api/tickets/meta").then(setMeta).catch((e) => setError(errorMessage(e)));
+  }, [can]);
 
   const load = useCallback(() => {
-    const p = new URLSearchParams({ status });
-    if (category) p.set("category", category);
-    api<{ tickets: Ticket[] }>(`/api/support-requests?${p}`)
+    setTickets(null);
+    setError("");
+    const p = new URLSearchParams();
+    if (status) p.set("status", status);
+    if (priority) p.set("priority", priority);
+    if (technician) p.set("technician", technician);
+    if (overdue) p.set("overdue", "1");
+    if (q) p.set("q", q);
+    api<{ tickets: HelpdeskTicket[] }>(`/api/tickets?${p}`)
       .then((r) => setTickets(r.tickets))
-      .catch((e) => setError(errorMessage(e)));
-  }, [status, category]);
+      .catch((e) => {
+        setError(errorMessage(e));
+        setTickets([]);
+      });
+  }, [status, priority, technician, overdue, q]);
 
   useEffect(() => {
     if (can("admin.users")) load();
@@ -78,294 +51,137 @@ export default function TicketsPage() {
 
   if (!can("admin.users")) return <NoAccess permission="admin.users" />;
 
-  /** Thực hiện một thao tác rồi (tuỳ chọn) đóng yêu cầu với kết quả xử lý. */
-  async function act(t: Ticket, key: string, action: () => Promise<{ message?: string; demoResetLink?: string } | void>, resolution?: string) {
-    setBusy(t.id + key);
-    setError("");
-    setNotice("");
-    setDemoLink(undefined);
-    try {
-      const r = await action();
-      if (resolution) await api(`/api/support-requests/${t.id}`, { method: "PATCH", body: { status: "DONE", resolution } });
-      setNotice(`${t.code}: ${r?.message ?? resolution ?? "Đã cập nhật"}`);
-      setDemoLink(r?.demoResetLink);
-      load();
-    } catch (e) {
-      setError(`${t.code}: ${errorMessage(e)}`);
-    } finally {
-      setBusy("");
-    }
-  }
-
-  function close(t: Ticket, next: "DONE" | "REJECTED") {
-    const resolution = prompt(next === "DONE" ? "Kết quả xử lý:" : "Lý do từ chối:");
-    if (!resolution) return;
-    act(t, next, () => api(`/api/support-requests/${t.id}`, { method: "PATCH", body: { status: next, resolution } }).then(() => ({ message: resolution })));
-  }
-
   return (
     <>
       <div className="page-head">
         <div>
-          <h1>Yêu cầu hỗ trợ tài khoản</h1>
+          <h1>Yêu cầu hỗ trợ</h1>
           <p>
-            Hàng đợi duy nhất cho cấp tài khoản, reset mật khẩu và phân quyền. Hệ thống tự tra cứu vendor SAP, tài khoản, role phù hợp và người cần xác
-            nhận; IT Support kiểm tra gợi ý rồi xử lý.
+            Ticket thuộc group <strong>{meta?.group.name ?? "Supply Portal"}</strong> trên ManageEngine ServiceDesk Plus.{" "}
+            {meta?.source === "mock" ? "Đang dùng dữ liệu giả lập." : "Dữ liệu đọc trực tiếp từ ServiceDesk Plus."} Chỉnh sửa được lưu ở bản giả lập,
+            chưa ghi lên hệ thống helpdesk.
           </p>
         </div>
+        <button className="btn secondary" onClick={load}>
+          Tải lại
+        </button>
       </div>
 
-      <div className="tabs">
-        {STATUSES.map((s) => (
-          <button key={s.id} className={status === s.id ? "active" : ""} onClick={() => setStatus(s.id)}>
-            {s.label}
-          </button>
-        ))}
-      </div>
       <div className="filters">
-        <select value={category} onChange={(e) => setCategory(e.target.value)}>
-          <option value="">Mọi loại yêu cầu</option>
-          {Object.entries(TICKET_CATEGORY_LABELS).map(([id, label]) => (
-            <option key={id} value={id}>
-              {label}
+        <select value={status} onChange={(e) => setStatus(e.target.value)}>
+          <option value={OPEN_STATUSES}>Chưa đóng</option>
+          <option value="">Mọi trạng thái</option>
+          {meta?.statuses.map((s) => (
+            <option key={s} value={s}>
+              {s}
             </option>
           ))}
         </select>
+        <select value={priority} onChange={(e) => setPriority(e.target.value)}>
+          <option value="">Mọi mức ưu tiên</option>
+          {meta?.priorities.map((p) => (
+            <option key={p} value={p}>
+              {p}
+            </option>
+          ))}
+        </select>
+        <select value={technician} onChange={(e) => setTechnician(e.target.value)}>
+          <option value="">Mọi kỹ thuật viên</option>
+          <option value="none">Chưa phân công</option>
+          {meta?.technicians.map((t) => (
+            <option key={t.id} value={t.id}>
+              {t.name}
+            </option>
+          ))}
+        </select>
+        <label className="row" style={{ fontWeight: 400, margin: 0 }}>
+          <input type="checkbox" checked={overdue} onChange={(e) => setOverdue(e.target.checked)} style={{ width: "auto" }} />
+          Quá hạn
+        </label>
+        <input placeholder="Tìm số ticket, tiêu đề, người yêu cầu…" value={q} onChange={(e) => setQ(e.target.value)} style={{ minWidth: 260 }} />
+        <span className="spacer" />
         {tickets && (
           <span className="muted" style={{ alignSelf: "center" }}>
-            {tickets.length} yêu cầu
+            {tickets.length} ticket
           </span>
         )}
       </div>
 
       <Alert kind="error">{error}</Alert>
-      <Alert kind="success">{notice}</Alert>
-      <DemoLink link={demoLink} />
 
-      {tickets === null && <p className="muted">Đang tải…</p>}
-      {tickets?.length === 0 && <p className="muted">Không có yêu cầu nào.</p>}
-
-      {tickets?.map((t) => {
-        const { lookup: l } = t;
-        const target = l.target;
-        const canReset = t.category === "FORGOT_PASSWORD" && target && target.status === "ACTIVE" && !l.mstMismatch && l.vendor?.status !== "BLOCKED";
-        const canProvision = t.category === "NO_ACCOUNT" && l.vendor && l.vendor.status === "ACTIVE" && !l.vendorAdmin && !l.mstMismatch;
-        const isBusy = busy.startsWith(t.id);
-        return (
-          <div key={t.id} className="card">
-            <div className="row" style={{ marginBottom: 10 }}>
-              <strong>{t.code}</strong>
-              <span className="badge blue">{TICKET_CATEGORY_LABELS[t.category]}</span>
-              <StatusBadge status={t.status} />
-              <span className="muted">{formatDate(t.createdAt)}</span>
-            </div>
-
-            <div className="grid grid-2">
-              <div>
-                <h3>Người gửi</h3>
-                <dl className="kv">
-                  <dt>Họ tên</dt>
-                  <dd>{t.contactName ?? "—"}</dd>
-                  <dt>Email</dt>
-                  <dd>{t.contactEmail}</dd>
-                  {t.phone && (
-                    <>
-                      <dt>Điện thoại</dt>
-                      <dd>{t.phone}</dd>
-                    </>
-                  )}
-                  {(t.mst || t.vendorCode) && (
-                    <>
-                      <dt>MST / mã vendor</dt>
-                      <dd>
-                        {t.mst ?? "—"} / {t.vendorCode ?? "—"}
-                      </dd>
-                    </>
-                  )}
-                  {t.permission && (
-                    <>
-                      <dt>Quyền cần cấp</dt>
-                      <dd>{PERMISSION_LABELS[t.permission] ?? t.permission}</dd>
-                    </>
-                  )}
-                  <dt>Nội dung</dt>
-                  <dd>{t.message || "—"}</dd>
-                  <dt>Danh tính</dt>
-                  <dd>
-                    {t.requesterId ? (
-                      <span className="badge green">Đã đăng nhập — tin cậy</span>
-                    ) : (
-                      <span className="badge amber">Tự khai — chưa xác minh</span>
-                    )}
-                  </dd>
-                </dl>
-              </div>
-
-              <div>
-                <h3>Tra cứu tự động</h3>
-                <dl className="kv">
-                  {l.approval && (
-                    <>
-                      <dt>Yêu cầu duyệt</dt>
-                      <dd>
-                        <Link href={`/approvals/${l.approval.id}`}>{l.approval.code}</Link> · {l.approval.title} <StatusBadge status={l.approval.status} />
-                        <div className="muted" style={{ fontSize: 12 }}>
-                          {l.approval.company} · {l.approval.type} · ngành hàng NCC: {l.approval.vendorCategory ?? "—"}
-                        </div>
-                        <ol style={{ margin: "4px 0 0", paddingLeft: 18, fontSize: 13 }}>
-                          {l.approval.steps.map((s) => (
-                            <li key={s.level}>
-                              {s.label}: {s.approver} <StatusBadge status={s.status} />
-                            </li>
-                          ))}
-                        </ol>
-                      </dd>
-                    </>
-                  )}
-                  {l.vendor && (
-                    <>
-                      <dt>Vendor SAP</dt>
-                      <dd>
-                        {l.vendor.name} ({l.vendor.code}) <StatusBadge status={l.vendor.status} />
-                        <div className="muted" style={{ fontSize: 12 }}>
-                          MST {l.vendor.mst} · email SAP {l.vendor.contactEmail}
-                        </div>
-                      </dd>
-                    </>
-                  )}
-                  <dt>Tài khoản</dt>
-                  <dd>
-                    {target ? (
-                      <>
-                        {target.name} — {target.email} <StatusBadge status={target.status} />
-                        <div className="muted" style={{ fontSize: 12 }}>
-                          {ACCOUNT_TYPE_LABELS[target.accountType]} · {target.companyCode ? companyLabel(target.companyCode) : target.vendorCode} · role:{" "}
-                          {target.roles.join(", ") || "chưa có"}
-                        </div>
-                      </>
-                    ) : (
-                      <span className="muted">Không tìm thấy</span>
-                    )}
-                  </dd>
-                  {l.manager && (
-                    <>
-                      <dt>Người xác nhận</dt>
-                      <dd>
-                        {l.manager.name} — {l.manager.title}
-                      </dd>
-                    </>
-                  )}
-                </dl>
-                {l.hints.length > 0 && (
-                  <div className="alert info" style={{ marginTop: 10, marginBottom: 0 }}>
-                    <ul style={{ margin: 0, paddingLeft: 18 }}>
-                      {l.hints.map((h) => (
-                        <li key={h}>{h}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {t.status === "OPEN" ? (
-              <div className="row" style={{ marginTop: 14 }}>
-                {canReset && (
-                  <button
-                    className="btn"
-                    disabled={isBusy}
-                    onClick={() =>
-                      act(t, "reset", () => api(`/api/users/${target!.id}/reset-password`, { method: "POST" }), `Đã gửi link đặt lại mật khẩu tới ${target!.email}`)
-                    }
-                  >
-                    Gửi link đặt lại mật khẩu tới {target!.email}
-                  </button>
-                )}
-                {target && target.status === "LOCKED" && (
-                  <button
-                    className="btn secondary"
-                    disabled={isBusy}
-                    onClick={() => act(t, "unlock", () => api(`/api/users/${target.id}`, { method: "PATCH", body: { status: "ACTIVE" } }).then(() => ({ message: `Đã mở khóa ${target.email}` })))}
-                  >
-                    Mở khóa tài khoản
-                  </button>
-                )}
-                {canProvision && (
-                  <button
-                    className="btn"
-                    disabled={isBusy}
-                    onClick={() =>
-                      act(t, "provision", () => api(`/api/vendors/${l.vendor!.code}/provision`, { method: "POST", body: {} }), `Đã cấp tài khoản admin NCC (email theo SAP: ${l.vendor!.contactEmail})`)
-                    }
-                  >
-                    Cấp tài khoản admin từ SAP
-                  </button>
-                )}
-                {t.category === "APPROVAL" &&
-                  l.approval &&
-                  l.approverIssues.flatMap((i) =>
-                    i.suggestions.map((sug) => (
-                      <button
-                        key={i.level + sug.id}
-                        className="btn"
-                        disabled={isBusy}
-                        onClick={() =>
-                          act(
-                            t,
-                            "appr" + i.level + sug.id,
-                            () =>
-                              api(`/api/approvals/${l.approval!.id}/approver`, {
-                                method: "PATCH",
-                                body: { level: i.level, approverId: sug.id, reason: `Theo yêu cầu hỗ trợ ${t.code}` },
-                              }).then(() => ({ message: `Đã đổi người duyệt cấp ${i.level} của ${l.approval!.code} sang ${sug.name}` })),
-                            `Đã đổi người duyệt cấp ${i.level} của ${l.approval!.code} sang ${sug.name}`,
-                          )
-                        }
-                      >
-                        Đổi cấp {i.level} sang {sug.name}
-                      </button>
-                    )),
-                  )}
-                {t.category === "PERMISSION" &&
-                  l.account &&
-                  l.suggestedRoles.map((r) => (
-                    <button
-                      key={r.id}
-                      className="btn"
-                      disabled={isBusy}
-                      onClick={() =>
-                        act(
-                          t,
-                          r.id,
-                          () => api(`/api/users/${l.account!.id}`, { method: "PATCH", body: { roles: [...l.account!.roles, r.id] } }).then(() => ({ message: `Đã gán role ${r.name}` })),
-                          `Đã gán role ${r.name} (${r.id}) cho ${l.account!.email}`,
-                        )
-                      }
-                    >
-                      Gán role {r.name}
-                    </button>
-                  ))}
-                {target && (
-                  <Link className="btn secondary" href={`/admin/users?q=${encodeURIComponent(target.email)}`}>
-                    Mở tài khoản
-                  </Link>
-                )}
-                <span className="spacer" />
-                <button className="btn secondary" disabled={isBusy} onClick={() => close(t, "DONE")}>
-                  Đánh dấu đã xử lý
-                </button>
-                <button className="btn secondary" disabled={isBusy} onClick={() => close(t, "REJECTED")}>
-                  Từ chối
-                </button>
-              </div>
-            ) : (
-              <p className="muted" style={{ marginTop: 12, marginBottom: 0 }}>
-                {t.status === "DONE" ? "Đã xử lý" : "Từ chối"} bởi {t.resolvedByName ?? "—"} lúc {formatDate(t.resolvedAt)}: {t.resolution}
-              </p>
+      <div className="card table-wrap" style={{ padding: 0 }}>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Tiêu đề</th>
+              <th>Người yêu cầu</th>
+              <th>Trạng thái</th>
+              <th>Ưu tiên</th>
+              <th>Kỹ thuật viên</th>
+              <th>Tạo lúc</th>
+              <th>Hạn xử lý</th>
+            </tr>
+          </thead>
+          <tbody>
+            {tickets === null && (
+              <tr>
+                <td colSpan={8} className="muted">
+                  Đang tải…
+                </td>
+              </tr>
             )}
-          </div>
-        );
-      })}
+            {tickets?.length === 0 && !error && (
+              <tr>
+                <td colSpan={8} className="muted">
+                  Không có ticket nào.
+                </td>
+              </tr>
+            )}
+            {tickets?.map((t) => (
+              <tr key={t.id}>
+                <td style={{ whiteSpace: "nowrap" }}>
+                  <Link href={`/admin/tickets/${encodeURIComponent(t.id)}`}>#{t.displayId}</Link>
+                </td>
+                <td>
+                  <Link href={`/admin/tickets/${encodeURIComponent(t.id)}`} style={{ color: "inherit" }}>
+                    {t.subject}
+                  </Link>
+                  <div className="muted" style={{ fontSize: 12 }}>
+                    {[t.category, t.subcategory].filter(Boolean).join(" / ")}
+                    {t.source === "mock" && <span className="badge" style={{ marginLeft: 6 }}>tạo từ portal (mock)</span>}
+                    {t.edited && <span className="badge amber" style={{ marginLeft: 6 }}>đã sửa (mock)</span>}
+                  </div>
+                </td>
+                <td>
+                  {t.requester?.name ?? "—"}
+                  {t.requester?.email && (
+                    <div className="muted" style={{ fontSize: 12 }}>
+                      {t.requester.email}
+                    </div>
+                  )}
+                </td>
+                <td>
+                  <TicketBadge value={t.status} />
+                </td>
+                <td>
+                  <TicketBadge value={t.priority} kind="priority" />
+                </td>
+                <td>{t.technician?.name ?? <span className="muted">Chưa phân công</span>}</td>
+                <td style={{ whiteSpace: "nowrap" }}>{formatDate(t.createdAt ?? undefined)}</td>
+                <td style={{ whiteSpace: "nowrap" }}>
+                  {formatDate(t.dueBy ?? undefined)}
+                  {t.overdue && (
+                    <div>
+                      <span className="badge red">Quá hạn</span>
+                    </div>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </>
   );
 }

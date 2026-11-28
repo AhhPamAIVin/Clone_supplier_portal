@@ -1,0 +1,838 @@
+[
+  {
+    "id": "mock-0001",
+    "display_id": "901",
+    "subject": "Quên mật khẩu, không đăng nhập được Supply Portal",
+    "description": "<div>Em là bên Công ty TNHH Thép Minh Phát (MST 0101234567, mã vendor V100001).<br>Em quên mật khẩu, bấm quên mật khẩu không thấy email gửi về. Cần đăng nhập gấp để gửi báo giá.</div>",
+    "status": {
+      "id": "mock-open",
+      "name": "Open"
+    },
+    "priority": {
+      "id": "mock-high",
+      "name": "High"
+    },
+    "group": {
+      "id": "mock-supply-portal",
+      "name": "Supply Portal"
+    },
+    "category": {
+      "id": "mock-supply-portal",
+      "name": "Supply Portal"
+    },
+    "subcategory": {
+      "id": "mock-tài-khoản",
+      "name": "Tài khoản"
+    },
+    "requester": {
+      "id": "mock-req-1",
+      "name": "Võ Văn Toàn",
+      "email_id": "admin@minhphat.example"
+    },
+    "technician": {
+      "id": "mock-tech-2",
+      "name": "Đỗ Quang Huy",
+      "email_id": "huydq@vingroup.example"
+    },
+    "level": {
+      "id": "mock-tier-1",
+      "name": "Tier 1"
+    },
+    "sla": {
+      "id": "mock-high-sla",
+      "name": "High SLA"
+    },
+    "site": {
+      "id": "mock-base-site",
+      "name": "Base Site"
+    },
+    "department": {
+      "id": "mock-procurement",
+      "name": "Procurement"
+    },
+    "mode": {
+      "id": "mock-e-mail",
+      "name": "E-Mail"
+    },
+    "created_time": {
+      "value": "1795767000000",
+      "display_value": "2026-11-27T08:10:00Z"
+    },
+    "last_updated_time": {
+      "value": "1795767000000",
+      "display_value": "2026-11-27T08:10:00Z"
+    },
+    "due_by_time": {
+      "value": "1795853400000",
+      "display_value": "2026-11-28T08:10:00.000Z"
+    },
+    "resolved_time": null,
+    "is_overdue": false
+  },
+  {
+    "id": "mock-0002",
+    "display_id": "902",
+    "subject": "Đề nghị cấp tài khoản Supply Portal cho NCC mới",
+    "description": "<p>Công ty TNHH Hóa Chất Đông Á (MST 0401122334, vendor V100003) vừa ký hợp đồng cung cấp cho Vinpearl.</p><p>Nhờ IT cấp tài khoản admin trên portal.</p>",
+    "status": {
+      "id": "mock-open",
+      "name": "Open"
+    },
+    "priority": {
+      "id": "mock-medium",
+      "name": "Medium"
+    },
+    "group": {
+      "id": "mock-supply-portal",
+      "name": "Supply Portal"
+    },
+    "category": {
+      "id": "mock-supply-portal",
+      "name": "Supply Portal"
+    },
+    "subcategory": {
+      "id": "mock-tài-khoản",
+      "name": "Tài khoản"
+    },
+    "requester": {
+      "id": "mock-req-2",
+      "name": "Trần Hải Toàn",
+      "email_id": "sales@dongachem.example"
+    },
+    "technician": {
+      "id": "mock-tech-3",
+      "name": "Ngô Bảo Ngọc",
+      "email_id": "ngocnb@vingroup.example"
+    },
+    "level": {
+      "id": "mock-tier-1",
+      "name": "Tier 1"
+    },
+    "sla": {
+      "id": "mock-medium-sla",
+      "name": "Medium SLA"
+    },
+    "site": {
+      "id": "mock-base-site",
+      "name": "Base Site"
+    },
+    "department": {
+      "id": "mock-procurement",
+      "name": "Procurement"
+    },
+    "mode": {
+      "id": "mock-e-mail",
+      "name": "E-Mail"
+    },
+    "created_time": {
+      "value": "1795750800000",
+      "display_value": "2026-11-27T03:40:00Z"
+    },
+    "last_updated_time": {
+      "value": "1795750800000",
+      "display_value": "2026-11-27T03:40:00Z"
+    },
+    "due_by_time": {
+      "value": "1796010000000",
+      "display_value": "2026-11-30T03:40:00.000Z"
+    },
+    "resolved_time": null,
+    "is_overdue": false
+  },
+  {
+    "id": "mock-0003",
+    "display_id": "903",
+    "subject": "Xin phân quyền nộp hóa đơn cho nhân viên kế toán",
+    "description": "Em là kế toán Minh Phát, tài khoản đã có nhưng không thấy menu Hóa đơn. Nhờ IT cấp quyền nộp hóa đơn cho Vinhomes.",
+    "status": {
+      "id": "mock-in-progress",
+      "name": "In Progress"
+    },
+    "priority": {
+      "id": "mock-medium",
+      "name": "Medium"
+    },
+    "group": {
+      "id": "mock-supply-portal",
+      "name": "Supply Portal"
+    },
+    "category": {
+      "id": "mock-supply-portal",
+      "name": "Supply Portal"
+    },
+    "subcategory": {
+      "id": "mock-phân-quyền",
+      "name": "Phân quyền"
+    },
+    "requester": {
+      "id": "mock-req-3",
+      "name": "Tạ Hải Quân",
+      "email_id": "ketoan@minhphat.example"
+    },
+    "technician": {
+      "id": "mock-tech-1",
+      "name": "Lê Thu Hà",
+      "email_id": "halt@vingroup.example"
+    },
+    "level": {
+      "id": "mock-tier-1",
+      "name": "Tier 1"
+    },
+    "sla": {
+      "id": "mock-medium-sla",
+      "name": "Medium SLA"
+    },
+    "site": {
+      "id": "mock-base-site",
+      "name": "Base Site"
+    },
+    "department": {
+      "id": "mock-procurement",
+      "name": "Procurement"
+    },
+    "mode": {
+      "id": "mock-e-mail",
+      "name": "E-Mail"
+    },
+    "created_time": {
+      "value": "1795683900000",
+      "display_value": "2026-11-26T09:05:00Z"
+    },
+    "last_updated_time": {
+      "value": "1795683900000",
+      "display_value": "2026-11-26T09:05:00Z"
+    },
+    "due_by_time": {
+      "value": "1795943100000",
+      "display_value": "2026-11-29T09:05:00.000Z"
+    },
+    "resolved_time": null,
+    "is_overdue": false
+  },
+  {
+    "id": "mock-0004",
+    "display_id": "904",
+    "subject": "Vendor bị khóa tài khoản sau khi nhập sai mật khẩu",
+    "description": "<div>Tài khoản admin@bachabattery.example báo bị khóa.<br>MST 0204445556 / V100020.</div>",
+    "status": {
+      "id": "mock-in-progress",
+      "name": "In Progress"
+    },
+    "priority": {
+      "id": "mock-high",
+      "name": "High"
+    },
+    "group": {
+      "id": "mock-supply-portal",
+      "name": "Supply Portal"
+    },
+    "category": {
+      "id": "mock-supply-portal",
+      "name": "Supply Portal"
+    },
+    "subcategory": {
+      "id": "mock-tài-khoản",
+      "name": "Tài khoản"
+    },
+    "requester": {
+      "id": "mock-req-4",
+      "name": "Phan Tiến Phong",
+      "email_id": "admin@bachabattery.example"
+    },
+    "technician": {
+      "id": "mock-tech-2",
+      "name": "Đỗ Quang Huy",
+      "email_id": "huydq@vingroup.example"
+    },
+    "level": {
+      "id": "mock-tier-2",
+      "name": "Tier 2"
+    },
+    "sla": {
+      "id": "mock-high-sla",
+      "name": "High SLA"
+    },
+    "site": {
+      "id": "mock-base-site",
+      "name": "Base Site"
+    },
+    "department": {
+      "id": "mock-procurement",
+      "name": "Procurement"
+    },
+    "mode": {
+      "id": "mock-e-mail",
+      "name": "E-Mail"
+    },
+    "created_time": {
+      "value": "1795660200000",
+      "display_value": "2026-11-26T02:30:00Z"
+    },
+    "last_updated_time": {
+      "value": "1795660200000",
+      "display_value": "2026-11-26T02:30:00Z"
+    },
+    "due_by_time": {
+      "value": "1795746600000",
+      "display_value": "2026-11-27T02:30:00.000Z"
+    },
+    "resolved_time": null,
+    "is_overdue": true
+  },
+  {
+    "id": "mock-0005",
+    "display_id": "905",
+    "subject": "Nhờ đổi người duyệt cấp 1 cho báo giá thép YC-0028",
+    "description": "Em chọn nhầm người duyệt cấp 1 cho báo giá thép dự án Ocean Park 3 (YC-0028). Nhờ IT đổi sang buyer phụ trách vật liệu xây dựng.",
+    "status": {
+      "id": "mock-open",
+      "name": "Open"
+    },
+    "priority": {
+      "id": "mock-medium",
+      "name": "Medium"
+    },
+    "group": {
+      "id": "mock-supply-portal",
+      "name": "Supply Portal"
+    },
+    "category": {
+      "id": "mock-supply-portal",
+      "name": "Supply Portal"
+    },
+    "subcategory": {
+      "id": "mock-luồng-duyệt",
+      "name": "Luồng duyệt"
+    },
+    "requester": {
+      "id": "mock-req-5",
+      "name": "Trịnh Thanh Khánh",
+      "email_id": "sales@minhphat.example"
+    },
+    "technician": {
+      "id": "mock-tech-3",
+      "name": "Ngô Bảo Ngọc",
+      "email_id": "ngocnb@vingroup.example"
+    },
+    "level": {
+      "id": "mock-tier-1",
+      "name": "Tier 1"
+    },
+    "sla": {
+      "id": "mock-medium-sla",
+      "name": "Medium SLA"
+    },
+    "site": {
+      "id": "mock-base-site",
+      "name": "Base Site"
+    },
+    "department": {
+      "id": "mock-procurement",
+      "name": "Procurement"
+    },
+    "mode": {
+      "id": "mock-e-mail",
+      "name": "E-Mail"
+    },
+    "created_time": {
+      "value": "1795590900000",
+      "display_value": "2026-11-25T07:15:00Z"
+    },
+    "last_updated_time": {
+      "value": "1795590900000",
+      "display_value": "2026-11-25T07:15:00Z"
+    },
+    "due_by_time": {
+      "value": "1795850100000",
+      "display_value": "2026-11-28T07:15:00.000Z"
+    },
+    "resolved_time": null,
+    "is_overdue": false
+  },
+  {
+    "id": "mock-0006",
+    "display_id": "906",
+    "subject": "Xin cấp quyền xem báo giá cho nhân viên mua hàng mới",
+    "description": "Em mới vào Phòng Mua hàng VinFast, cần quyền xem và duyệt báo giá. Đang chờ trưởng phòng xác nhận.",
+    "status": {
+      "id": "mock-on-hold",
+      "name": "On Hold"
+    },
+    "priority": {
+      "id": "mock-normal",
+      "name": "Normal"
+    },
+    "group": {
+      "id": "mock-supply-portal",
+      "name": "Supply Portal"
+    },
+    "category": {
+      "id": "mock-supply-portal",
+      "name": "Supply Portal"
+    },
+    "subcategory": {
+      "id": "mock-phân-quyền",
+      "name": "Phân quyền"
+    },
+    "requester": {
+      "id": "mock-req-6",
+      "name": "Ngô Văn Cường",
+      "email_id": "cuongnv@vinfast.example"
+    },
+    "technician": {
+      "id": "mock-tech-3",
+      "name": "Ngô Bảo Ngọc",
+      "email_id": "ngocnb@vingroup.example"
+    },
+    "level": {
+      "id": "mock-tier-1",
+      "name": "Tier 1"
+    },
+    "sla": {
+      "id": "mock-medium-sla",
+      "name": "Medium SLA"
+    },
+    "site": {
+      "id": "mock-base-site",
+      "name": "Base Site"
+    },
+    "department": {
+      "id": "mock-procurement",
+      "name": "Procurement"
+    },
+    "mode": {
+      "id": "mock-e-mail",
+      "name": "E-Mail"
+    },
+    "created_time": {
+      "value": "1795514400000",
+      "display_value": "2026-11-24T10:00:00Z"
+    },
+    "last_updated_time": {
+      "value": "1795514400000",
+      "display_value": "2026-11-24T10:00:00Z"
+    },
+    "due_by_time": {
+      "value": "1795773600000",
+      "display_value": "2026-11-27T10:00:00.000Z"
+    },
+    "resolved_time": null,
+    "is_overdue": true
+  },
+  {
+    "id": "mock-0007",
+    "display_id": "907",
+    "subject": "NCC chưa nhận được email kích hoạt tài khoản",
+    "description": "Bên em chưa nhận được email kích hoạt tài khoản Supply Portal.",
+    "status": {
+      "id": "mock-resolved",
+      "name": "Resolved"
+    },
+    "priority": {
+      "id": "mock-normal",
+      "name": "Normal"
+    },
+    "group": {
+      "id": "mock-supply-portal",
+      "name": "Supply Portal"
+    },
+    "category": {
+      "id": "mock-supply-portal",
+      "name": "Supply Portal"
+    },
+    "subcategory": {
+      "id": "mock-tài-khoản",
+      "name": "Tài khoản"
+    },
+    "requester": {
+      "id": "mock-req-7",
+      "name": "Ngô Ngọc Giang",
+      "email_id": "contact@baobisg.example"
+    },
+    "technician": {
+      "id": "mock-tech-1",
+      "name": "Lê Thu Hà",
+      "email_id": "halt@vingroup.example"
+    },
+    "level": {
+      "id": "mock-tier-1",
+      "name": "Tier 1"
+    },
+    "sla": {
+      "id": "mock-medium-sla",
+      "name": "Medium SLA"
+    },
+    "site": {
+      "id": "mock-base-site",
+      "name": "Base Site"
+    },
+    "department": {
+      "id": "mock-procurement",
+      "name": "Procurement"
+    },
+    "mode": {
+      "id": "mock-e-mail",
+      "name": "E-Mail"
+    },
+    "created_time": {
+      "value": "1795335600000",
+      "display_value": "2026-11-22T08:20:00Z"
+    },
+    "last_updated_time": {
+      "value": "1795345200000",
+      "display_value": "2026-11-22T11:00:00Z"
+    },
+    "due_by_time": {
+      "value": "1795594800000",
+      "display_value": "2026-11-25T08:20:00.000Z"
+    },
+    "resolved_time": {
+      "value": "1795345200000",
+      "display_value": "2026-11-22T11:00:00Z"
+    },
+    "is_overdue": false
+  },
+  {
+    "id": "mock-0008",
+    "display_id": "908",
+    "subject": "PR đã release trên SAP nhưng chưa thấy trên portal",
+    "description": "PR 1000234567 đã release trên SAP từ hôm qua nhưng chưa hiện trên Supply Portal để NCC báo giá.",
+    "status": {
+      "id": "mock-open",
+      "name": "Open"
+    },
+    "priority": {
+      "id": "mock-high",
+      "name": "High"
+    },
+    "group": {
+      "id": "mock-supply-portal",
+      "name": "Supply Portal"
+    },
+    "category": {
+      "id": "mock-supply-portal",
+      "name": "Supply Portal"
+    },
+    "subcategory": {
+      "id": "mock-đồng-bộ-sap",
+      "name": "Đồng bộ SAP"
+    },
+    "requester": {
+      "id": "mock-req-8",
+      "name": "Lý Công Hùng",
+      "email_id": "hunglc@vinfast.example"
+    },
+    "technician": {
+      "id": "mock-tech-3",
+      "name": "Ngô Bảo Ngọc",
+      "email_id": "ngocnb@vingroup.example"
+    },
+    "level": {
+      "id": "mock-tier-2",
+      "name": "Tier 2"
+    },
+    "sla": {
+      "id": "mock-high-sla",
+      "name": "High SLA"
+    },
+    "site": {
+      "id": "mock-base-site",
+      "name": "Base Site"
+    },
+    "department": {
+      "id": "mock-procurement",
+      "name": "Procurement"
+    },
+    "mode": {
+      "id": "mock-e-mail",
+      "name": "E-Mail"
+    },
+    "created_time": {
+      "value": "1795233600000",
+      "display_value": "2026-11-21T04:00:00Z"
+    },
+    "last_updated_time": {
+      "value": "1795233600000",
+      "display_value": "2026-11-21T04:00:00Z"
+    },
+    "due_by_time": {
+      "value": "1795320000000",
+      "display_value": "2026-11-22T04:00:00.000Z"
+    },
+    "resolved_time": null,
+    "is_overdue": true
+  },
+  {
+    "id": "mock-0009",
+    "display_id": "909",
+    "subject": "Lỗi tải hóa đơn điện tử lên portal",
+    "description": "<div>Tải file XML hóa đơn 0001455 báo lỗi định dạng.<br>Đính kèm log lỗi.</div>",
+    "status": {
+      "id": "mock-open",
+      "name": "Open"
+    },
+    "priority": {
+      "id": "mock-medium",
+      "name": "Medium"
+    },
+    "group": {
+      "id": "mock-supply-portal",
+      "name": "Supply Portal"
+    },
+    "category": {
+      "id": "mock-supply-portal",
+      "name": "Supply Portal"
+    },
+    "subcategory": {
+      "id": "mock-hóa-đơn",
+      "name": "Hóa đơn"
+    },
+    "requester": {
+      "id": "mock-req-9",
+      "name": "Vũ Thị Lan",
+      "email_id": "lanvt@phuongnamtire.example"
+    },
+    "technician": null,
+    "level": {
+      "id": "mock-tier-1",
+      "name": "Tier 1"
+    },
+    "sla": {
+      "id": "mock-medium-sla",
+      "name": "Medium SLA"
+    },
+    "site": {
+      "id": "mock-base-site",
+      "name": "Base Site"
+    },
+    "department": {
+      "id": "mock-procurement",
+      "name": "Procurement"
+    },
+    "mode": {
+      "id": "mock-e-mail",
+      "name": "E-Mail"
+    },
+    "created_time": {
+      "value": "1795157100000",
+      "display_value": "2026-11-20T06:45:00Z"
+    },
+    "last_updated_time": {
+      "value": "1795157100000",
+      "display_value": "2026-11-20T06:45:00Z"
+    },
+    "due_by_time": {
+      "value": "1795416300000",
+      "display_value": "2026-11-23T06:45:00.000Z"
+    },
+    "resolved_time": null,
+    "is_overdue": true
+  },
+  {
+    "id": "mock-0010",
+    "display_id": "910",
+    "subject": "Không xem được danh sách RFQ",
+    "description": "Không xem được danh sách RFQ trên cổng nhà cung cấp.",
+    "status": {
+      "id": "mock-closed",
+      "name": "Closed"
+    },
+    "priority": {
+      "id": "mock-low",
+      "name": "Low"
+    },
+    "group": {
+      "id": "mock-supply-portal",
+      "name": "Supply Portal"
+    },
+    "category": {
+      "id": "mock-supply-portal",
+      "name": "Supply Portal"
+    },
+    "subcategory": {
+      "id": "mock-báo-giá",
+      "name": "Báo giá"
+    },
+    "requester": {
+      "id": "mock-req-10",
+      "name": "Đỗ Minh Khoa",
+      "email_id": "khoadm@saobacmech.example"
+    },
+    "technician": {
+      "id": "mock-tech-2",
+      "name": "Đỗ Quang Huy",
+      "email_id": "huydq@vingroup.example"
+    },
+    "level": {
+      "id": "mock-tier-1",
+      "name": "Tier 1"
+    },
+    "sla": {
+      "id": "mock-medium-sla",
+      "name": "Medium SLA"
+    },
+    "site": {
+      "id": "mock-base-site",
+      "name": "Base Site"
+    },
+    "department": {
+      "id": "mock-procurement",
+      "name": "Procurement"
+    },
+    "mode": {
+      "id": "mock-e-mail",
+      "name": "E-Mail"
+    },
+    "created_time": {
+      "value": "1794967800000",
+      "display_value": "2026-11-18T02:10:00Z"
+    },
+    "last_updated_time": {
+      "value": "1795078800000",
+      "display_value": "2026-11-19T09:00:00Z"
+    },
+    "due_by_time": {
+      "value": "1795227000000",
+      "display_value": "2026-11-21T02:10:00.000Z"
+    },
+    "resolved_time": {
+      "value": "1795078800000",
+      "display_value": "2026-11-19T09:00:00Z"
+    },
+    "is_overdue": false
+  },
+  {
+    "id": "mock-0011",
+    "display_id": "911",
+    "subject": "VPN chập chờn ở văn phòng Hải Phòng",
+    "description": "VPN rớt kết nối liên tục từ sáng.",
+    "status": {
+      "id": "mock-open",
+      "name": "Open"
+    },
+    "priority": {
+      "id": "mock-high",
+      "name": "High"
+    },
+    "group": {
+      "id": "mock-network",
+      "name": "Network"
+    },
+    "category": {
+      "id": "mock-network",
+      "name": "Network"
+    },
+    "subcategory": null,
+    "requester": {
+      "id": "mock-req-11",
+      "name": "Phạm Thu Trang",
+      "email_id": "trangpt@vinfast.example"
+    },
+    "technician": {
+      "id": "mock-tech-3",
+      "name": "Ngô Bảo Ngọc",
+      "email_id": "ngocnb@vingroup.example"
+    },
+    "level": {
+      "id": "mock-tier-1",
+      "name": "Tier 1"
+    },
+    "sla": {
+      "id": "mock-high-sla",
+      "name": "High SLA"
+    },
+    "site": {
+      "id": "mock-base-site",
+      "name": "Base Site"
+    },
+    "department": {
+      "id": "mock-procurement",
+      "name": "Procurement"
+    },
+    "mode": {
+      "id": "mock-e-mail",
+      "name": "E-Mail"
+    },
+    "created_time": {
+      "value": "1795755600000",
+      "display_value": "2026-11-27T05:00:00Z"
+    },
+    "last_updated_time": {
+      "value": "1795755600000",
+      "display_value": "2026-11-27T05:00:00Z"
+    },
+    "due_by_time": {
+      "value": "1795842000000",
+      "display_value": "2026-11-28T05:00:00.000Z"
+    },
+    "resolved_time": null,
+    "is_overdue": false
+  },
+  {
+    "id": "mock-0012",
+    "display_id": "912",
+    "subject": "Máy in tầng 5 kẹt giấy",
+    "description": "Máy in tầng 5 báo kẹt giấy.",
+    "status": {
+      "id": "mock-open",
+      "name": "Open"
+    },
+    "priority": {
+      "id": "mock-low",
+      "name": "Low"
+    },
+    "group": {
+      "id": "mock-hardware",
+      "name": "Hardware Problems"
+    },
+    "category": {
+      "id": "mock-hardware",
+      "name": "Hardware"
+    },
+    "subcategory": null,
+    "requester": {
+      "id": "mock-req-12",
+      "name": "Hoàng Văn Em",
+      "email_id": "emhv@vinhomes.example"
+    },
+    "technician": {
+      "id": "mock-tech-1",
+      "name": "Lê Thu Hà",
+      "email_id": "halt@vingroup.example"
+    },
+    "level": {
+      "id": "mock-tier-1",
+      "name": "Tier 1"
+    },
+    "sla": {
+      "id": "mock-medium-sla",
+      "name": "Medium SLA"
+    },
+    "site": {
+      "id": "mock-base-site",
+      "name": "Base Site"
+    },
+    "department": {
+      "id": "mock-procurement",
+      "name": "Procurement"
+    },
+    "mode": {
+      "id": "mock-e-mail",
+      "name": "E-Mail"
+    },
+    "created_time": {
+      "value": "1795654800000",
+      "display_value": "2026-11-26T01:00:00Z"
+    },
+    "last_updated_time": {
+      "value": "1795654800000",
+      "display_value": "2026-11-26T01:00:00Z"
+    },
+    "due_by_time": {
+      "value": "1795914000000",
+      "display_value": "2026-11-29T01:00:00.000Z"
+    },
+    "resolved_time": null,
+    "is_overdue": false
+  }
+]

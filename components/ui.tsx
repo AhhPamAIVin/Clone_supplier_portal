@@ -20,6 +20,23 @@ export function StatusBadge({ status }: { status: string }) {
   return <span className={`badge ${STATUS_COLORS[status] ?? ""}`}>{STATUS_LABELS[status] ?? status}</span>;
 }
 
+const SDP_STATUS_COLORS: Record<string, string> = {
+  Open: "amber",
+  "In Progress": "blue",
+  "On Hold": "",
+  Resolved: "green",
+  Closed: "green",
+  Canceled: "red",
+};
+const SDP_PRIORITY_COLORS: Record<string, string> = { Critical: "red", High: "red", Medium: "amber", Normal: "", Low: "" };
+
+/** Trạng thái / ưu tiên của ticket ServiceDesk Plus (giữ nguyên tên gốc của hệ thống helpdesk). */
+export function TicketBadge({ value, kind = "status" }: { value?: string | null; kind?: "status" | "priority" }) {
+  if (!value) return <span className="muted">—</span>;
+  const color = (kind === "status" ? SDP_STATUS_COLORS : SDP_PRIORITY_COLORS)[value] ?? "";
+  return <span className={`badge ${color}`}>{value}</span>;
+}
+
 export function Alert({ kind, children }: { kind: "error" | "success" | "info" | "warn"; children: ReactNode }) {
   if (!children) return null;
   return <div className={`alert ${kind}`}>{children}</div>;

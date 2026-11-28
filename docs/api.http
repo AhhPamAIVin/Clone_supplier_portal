@@ -155,12 +155,91 @@ POST {{base}}/api/vendors/V100003/provision
 x-api-key: {{key}}
 
 #################################################################
-# HÀNG ĐỢI HỖ TRỢ / NHẬT KÝ
+# TICKET HELPDESK (ServiceDesk Plus, group Supply Portal)
+# Đọc: từ ServiceDesk Plus (HELPDESK_SOURCE=sdp) hoặc dữ liệu giả lập (mock).
+# Ghi: LUÔN vào bản giả lập của portal — không gửi gì lên ServiceDesk Plus.
 #################################################################
 
-### Yêu cầu hỗ trợ đang chờ (kèm tra cứu + gợi ý xử lý)
-GET {{base}}/api/support-requests?status=OPEN
+### Ticket chưa đóng
+# @name openTickets
+GET {{base}}/api/tickets?status=Open,In Progress,On Hold
 x-api-key: {{key}}
+
+### Lọc: ưu tiên cao, quá hạn
+GET {{base}}/api/tickets?priority=High,Critical&overdue=1
+x-api-key: {{key}}
+
+### Tìm theo nội dung
+GET {{base}}/api/tickets?q=mật khẩu
+x-api-key: {{key}}
+
+### Danh mục: trạng thái, mức ưu tiên, kỹ thuật viên (dùng id kỹ thuật viên khi sửa)
+GET {{base}}/api/tickets/meta
+x-api-key: {{key}}
+
+### Chi tiết ticket đầu tiên trong danh sách "openTickets" ở trên
+GET {{base}}/api/tickets/{{openTickets.response.body.tickets[0].id}}
+x-api-key: {{key}}
+
+### Sửa ticket (giả lập): đổi trạng thái, ưu tiên, thêm ghi chú
+PATCH {{base}}/api/tickets/{{openTickets.response.body.tickets[0].id}}
+x-api-key: {{key}}
+Content-Type: application/json
+
+{
+  "status": "In Progress",
+  "priority": "High",
+  "note": "Đã tiếp nhận, đang kiểm tra với NCC."
+}
+
+### Sửa nhiều thông tin cùng lúc (giả lập). Danh mục hợp lệ: GET /api/tickets/meta
+PATCH {{base}}/api/tickets/{{openTickets.response.body.tickets[0].id}}
+x-api-key: {{key}}
+Content-Type: application/json
+
+{
+  "subject": "Quên mật khẩu — NCC Minh Phát",
+  "description": "NCC không nhận được email đặt lại mật khẩu.\nĐã xác minh MST và mã vendor.",
+  "urgency": "High",
+  "impact": "Affects User",
+  "level": "Tier 2",
+  "subcategory": "Tài khoản",
+  "mode": "Phone Call",
+  "dueBy": "2026-12-05T10:00:00+07:00",
+  "requesterName": "Võ Văn Toàn",
+  "requesterEmail": "admin@minhphat.example"
+}
+
+### Xóa giá trị các trường không bắt buộc (giả lập)
+PATCH {{base}}/api/tickets/{{openTickets.response.body.tickets[0].id}}
+x-api-key: {{key}}
+Content-Type: application/json
+
+{ "urgency": null, "impact": null, "dueBy": null }
+
+### Bỏ phân công kỹ thuật viên (giả lập)
+PATCH {{base}}/api/tickets/{{openTickets.response.body.tickets[0].id}}
+x-api-key: {{key}}
+Content-Type: application/json
+
+{ "technicianId": null }
+
+### Tạo ticket từ form hỗ trợ công khai (giả lập POST lên helpdesk, không cần API key)
+POST {{base}}/api/support-requests
+Content-Type: application/json
+
+{
+  "category": "FORGOT_PASSWORD",
+  "contactName": "Nguyễn Văn Test",
+  "contactEmail": "test@mail.example",
+  "mst": "0101234567",
+  "vendorCode": "V100001",
+  "message": "Quên mật khẩu, nhờ IT hỗ trợ."
+}
+
+#################################################################
+# NHẬT KÝ
+#################################################################
 
 ### Nhật ký: thao tác qua API key ghi dưới tên api@vingroup.example
 GET {{base}}/api/audit?limit=20

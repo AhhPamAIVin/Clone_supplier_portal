@@ -64,34 +64,132 @@ export interface User {
   lockUntil?: string;
 }
 
+/** Loại yêu cầu gửi từ các form trong portal (form hỗ trợ tài khoản, xin cấp quyền, báo đổi người duyệt). */
 export type TicketCategory = "FORGOT_PASSWORD" | "NO_ACCOUNT" | "PERMISSION" | "APPROVAL" | "OTHER";
 
-/**
- * Yêu cầu hỗ trợ tài khoản gửi IT Support. Mọi việc cấp tài khoản, reset mật khẩu, phân quyền
- * đều đi qua hàng đợi này; người dùng không tự làm được.
- */
-export interface SupportTicket {
+// ---------- Helpdesk: ManageEngine ServiceDesk Plus ----------
+// Ticket nằm ở hệ thống helpdesk bên ngoài. Portal chỉ ĐỌC ticket thuộc group Supply Portal;
+// mọi thao tác GHI (tạo ticket, sửa ticket, thêm ghi chú) đi qua bản giả lập (mock) lưu trong portal.
+
+export interface SdpRef {
+  id?: string;
+  name: string;
+}
+
+export interface SdpTime {
+  /** Epoch milliseconds dạng chuỗi (định dạng của ServiceDesk Plus API v3). */
+  value: string;
+  display_value?: string;
+}
+
+/** Một request theo cấu trúc ServiceDesk Plus API v3 (chỉ các trường portal dùng). */
+export interface SdpRequest {
   id: string;
-  code: string;
-  createdAt: string;
-  category: TicketCategory;
-  /** Người gửi đã đăng nhập (VD: xin cấp quyền) — danh tính tin cậy được. */
-  requesterId?: string;
-  /** Thông tin người gửi tự khai (chưa xác minh nếu không có requesterId). */
-  contactEmail: string;
-  contactName?: string;
-  phone?: string;
-  mst?: string;
-  vendorCode?: string;
-  /** Quyền cần cấp (với yêu cầu PERMISSION). */
-  permission?: string;
-  /** Yêu cầu phê duyệt liên quan (với yêu cầu APPROVAL: chọn sai / cần đổi người duyệt). */
-  approvalId?: string;
-  message?: string;
-  status: "OPEN" | "DONE" | "REJECTED";
-  resolvedBy?: string;
-  resolvedAt?: string;
-  resolution?: string;
+  display_id: string;
+  subject: string;
+  description?: string | null;
+  status?: SdpRef | null;
+  priority?: SdpRef | null;
+  group?: SdpRef | null;
+  category?: SdpRef | null;
+  subcategory?: SdpRef | null;
+  requester?: (SdpRef & { email_id?: string | null }) | null;
+  technician?: (SdpRef & { email_id?: string | null }) | null;
+  level?: SdpRef | null;
+  urgency?: SdpRef | null;
+  impact?: SdpRef | null;
+  sla?: SdpRef | null;
+  site?: SdpRef | null;
+  department?: SdpRef | null;
+  mode?: SdpRef | null;
+  created_time?: SdpTime | null;
+  due_by_time?: SdpTime | null;
+  last_updated_time?: SdpTime | null;
+  resolved_time?: SdpTime | null;
+  is_overdue?: boolean;
+}
+
+/**
+ * Trường admin đã sửa trên ticket (ghi vào mock, không gửi lên ServiceDesk Plus).
+ * Có key = đã sửa; giá trị null = đã xóa trường đó. Group không sửa được (ticket phải ở lại group Supply Portal).
+ */
+export interface HelpdeskOverride {
+  subject?: string;
+  description?: string;
+  status?: string;
+  priority?: string | null;
+  urgency?: string | null;
+  impact?: string | null;
+  level?: string | null;
+  category?: string | null;
+  subcategory?: string | null;
+  mode?: string | null;
+  department?: string | null;
+  site?: string | null;
+  /** ISO time hoặc null. */
+  dueBy?: string | null;
+  technician?: SdpRef | null;
+  requester?: { name: string; email: string | null };
+}
+
+export interface HelpdeskNote {
+  id: string;
+  at: string;
+  author: string;
+  text: string;
+  source: "sdp" | "mock";
+}
+
+export interface HelpdeskHistory {
+  at: string;
+  by: string;
+  changes: string[];
+}
+
+/** Kho giả lập cho phần GHI lên helpdesk. */
+export interface HelpdeskStore {
+  /** Ticket tạo từ portal (giả lập POST /requests lên ServiceDesk Plus). */
+  created: SdpRequest[];
+  /** Thay đổi của admin, ghép lên dữ liệu đọc được khi hiển thị (giả lập PUT /requests/{id}). */
+  overrides: Record<string, HelpdeskOverride>;
+  /** Ghi chú thêm từ portal (giả lập POST /requests/{id}/notes). */
+  notes: Record<string, HelpdeskNote[]>;
+  history: Record<string, HelpdeskHistory[]>;
+  seq: number;
+}
+
+/** Ticket đã chuẩn hóa, trả về cho giao diện / API của portal. */
+export interface HelpdeskTicket {
+  id: string;
+  displayId: string;
+  subject: string;
+  /** Mô tả dạng văn bản thuần (đã bỏ HTML). */
+  description: string;
+  status: string;
+  priority: string | null;
+  group: SdpRef | null;
+  category: string | null;
+  subcategory: string | null;
+  requester: { name: string; email: string | null } | null;
+  technician: SdpRef | null;
+  level: string | null;
+  urgency: string | null;
+  impact: string | null;
+  sla: string | null;
+  site: string | null;
+  department: string | null;
+  mode: string | null;
+  createdAt: string | null;
+  updatedAt: string | null;
+  dueBy: string | null;
+  resolvedAt: string | null;
+  overdue: boolean;
+  /** sdp: đọc từ ServiceDesk Plus; mock: ticket tạo từ portal (giả lập). */
+  source: "sdp" | "mock";
+  /** Có thay đổi từ portal (mock) đang được ghép lên dữ liệu gốc. */
+  edited: boolean;
+  notes?: HelpdeskNote[];
+  history?: HelpdeskHistory[];
 }
 
 /** Email hệ thống "gửi đi". Bản demo không gửi email thật; chỉ IT Support xem được hộp thư này. */
@@ -190,9 +288,9 @@ export interface DB {
   roles: Role[];
   workflows: Workflow[];
   approvals: ApprovalRequest[];
-  tickets: SupportTicket[];
+  helpdesk: HelpdeskStore;
   resetTokens: ResetToken[];
   outbox: OutboxEmail[];
   audit: AuditEntry[];
-  counters: { approval: number; ticket: number };
+  counters: { approval: number };
 }
