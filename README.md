@@ -95,10 +95,14 @@ Trang đăng nhập không liệt kê tài khoản nào. Đăng nhập admin r�
 
 1. Đưa thư mục này lên một repo GitHub riêng, rồi import repo đó trên vercel.com. Cách khác: chạy `npx vercel` ngay trong thư mục.
 2. Trong **Settings → Environment Variables**, thêm `SESSION_SECRET`, `ADMIN_PASSWORD`, `SEED_PASSWORD`. **Dùng giá trị khác với local.**
-3. **Lưu dữ liệu bền vững (nên làm):** vào **Storage → Marketplace → Upstash (Redis)**, tạo database và kết nối với project. Vercel sẽ tự thêm `KV_REST_API_URL` và `KV_REST_API_TOKEN`. Gói miễn phí là đủ dùng cho demo.
+3. **Lưu dữ liệu bền vững (nên làm):** vào tab **Storage**, tạo database Redis rồi kết nối với project. Dùng được cả hai loại:
+   - **Redis** (Redis Cloud): Vercel tự thêm biến `REDIS_URL`.
+   - **Upstash for Redis**: Vercel tự thêm `KV_REST_API_URL` và `KV_REST_API_TOKEN`.
+
+   Khi kết nối, để trống ô *Custom Prefix*. Gói miễn phí là đủ dùng cho demo.
 4. Redeploy.
 
-> **Vì sao cần Redis?** Trên Vercel, ổ đĩa chỉ đọc, nên không ghi được file JSON bền vững. Nếu chưa cấu hình Redis, app vẫn chạy nhưng lưu dữ liệu ở `/tmp`. Thay đổi sẽ mất khi Vercel khởi động lại instance, và mỗi instance có một bản dữ liệu riêng. Dashboard sẽ hiện cảnh báo trong trường hợp này. Kiểm tra chế độ lưu trữ đang dùng tại `/api/health`.
+> **Vì sao cần Redis?** Trên Vercel, ổ đĩa chỉ đọc, nên không ghi được file JSON bền vững. Nếu chưa cấu hình Redis, app vẫn chạy nhưng lưu dữ liệu ở `/tmp`. Thay đổi sẽ mất khi Vercel khởi động lại instance, và mỗi instance có một bản dữ liệu riêng. Dashboard sẽ hiện cảnh báo trong trường hợp này. Kiểm tra tại `/api/health`: kết quả cần có `"storage":"redis"`, và `pingMs` là thời gian một lệnh PING thật tới Redis. Nếu không kết nối được, endpoint trả 503.
 
 | Biến môi trường | Bắt buộc | Ý nghĩa |
 |-----------------|----------|---------|
@@ -109,7 +113,8 @@ Trang đăng nhập không liệt kê tài khoản nào. Đăng nhập admin r�
 | `HELPDESK_SOURCE` | Không | `sdp`: đọc ticket từ ServiceDesk Plus. `mock`: dữ liệu giả lập. Mặc định là `sdp` nếu có `SDP_BASE_URL`, ngược lại là `mock` |
 | `SDP_BASE_URL`, `SDP_GROUP_ID`, `SDP_GROUP_NAME` | Khi dùng `sdp` | Địa chỉ API v3 và group Supply Portal (lọc theo **id** group) |
 | `SDP_ACCESS_TOKEN` hoặc `SDP_REFRESH_TOKEN` + `SDP_CLIENT_ID` + `SDP_CLIENT_SECRET` (+ `SDP_ACCOUNTS_URL`) | Khi dùng `sdp` | Xác thực Zoho OAuth. Access token chỉ sống khoảng 1 giờ; nếu có refresh token, portal tự xin token mới |
-| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Nên có | Upstash Redis. Cũng chấp nhận `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` |
+| `REDIS_URL` | Nên có (một trong hai) | Redis qua kết nối TCP (`redis://` hoặc `rediss://`), ví dụ Redis Cloud trên Vercel. Cũng chấp nhận `KV_URL` |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Nên có (một trong hai) | Upstash Redis qua REST. Cũng chấp nhận `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`. Có cả hai loại thì ưu tiên REST |
 | `DEMO_MODE` | Không | Mặc định `true`: khi IT Support tạo tài khoản hoặc reset mật khẩu, màn hình của IT hiện luôn link đặt mật khẩu. Trang hỗ trợ công khai không bao giờ nhận link. Đặt `false` để ẩn link cả với admin |
 
 ## Cấu trúc
@@ -169,7 +174,7 @@ File [docs/api.http](docs/api.http) có sẵn request mẫu cho mọi API tài k
 | PATCH | `/api/approvals/{id}/approver` | `admin.workflow` | Sửa approver: `{ level, approverId, reason? }` |
 | GET | `/api/audit?limit=` | `admin.audit` | Nhật ký thao tác |
 | POST | `/api/admin/reset` | `admin.users` | Khôi phục dữ liệu mẫu |
-| GET | `/api/health` | — | Kiểm tra app và chế độ lưu trữ |
+| GET | `/api/health` | — | Kiểm tra app và kho lưu trữ: `storage`, `redis` (`rest` / `tcp`), `pingMs` (PING thật tới Redis) |
 | GET | `/api/org` | đăng nhập | Sơ đồ tổ chức, xem chi tiết bên dưới |
 | GET | `/api/outbox?to=` | `admin.users` | Hộp thư đi (demo): email đặt lại mật khẩu / tài khoản mới |
 | POST | `/api/support-requests` | — / đăng nhập | Form trong portal tạo ticket helpdesk (**giả lập**, mã `M-xxxx`). Chưa đăng nhập: `{ category: FORGOT_PASSWORD / NO_ACCOUNT / OTHER, contactEmail, contactName?, phone?, mst?, vendorCode?, message? }`. Đã đăng nhập: `{ category: PERMISSION / APPROVAL / OTHER, permission?, approvalId?, message? }`. Response chỉ có mã ticket |
