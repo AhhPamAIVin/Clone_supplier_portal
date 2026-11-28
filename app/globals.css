@@ -47,7 +47,7 @@ code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size
 .nav a { color: #c9d3e3; padding: 7px 10px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; }
 .nav a:hover { background: #1d2f4f; text-decoration: none; }
 .nav a.active { background: var(--primary); color: #fff; }
-.nav .locked { opacity: .5; }
+.nav-count { background: #e0a106; color: #1c2430; border-radius: 999px; font-size: 11px; font-weight: 700; padding: 0 7px; }
 .sidebar-footer { padding: 14px 16px; border-top: 1px solid #22324f; font-size: 13px; }
 .sidebar-footer .who { color: #fff; font-weight: 600; }
 .sidebar-footer .email { color: #8fa0bb; font-size: 12px; word-break: break-all; }
@@ -157,6 +157,7 @@ textarea { min-height: 70px; resize: vertical; }
 .step-dot.APPROVED { background: var(--success-soft); color: var(--success); }
 .step-dot.REJECTED { background: var(--danger-soft); color: var(--danger); }
 .next-approver { border-left: 3px solid var(--warning); padding-left: 12px; }
+.issue-card { border-color: #f1d3a6; background: #fffbf3; }
 
 .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, .45); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 10; }
 .modal { background: #fff; border-radius: 10px; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; padding: 22px; }

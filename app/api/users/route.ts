@@ -1,14 +1,15 @@
 import { mutate } from "@/lib/db";
 import { hashPassword, newId, randomToken } from "@/lib/password";
+import { clip, validateCategories, validateManager } from "@/lib/accounts";
 import { canManageUser, companyOf, validateRoles } from "@/lib/rules";
 import {
   audit,
-  can,
   HttpError,
   isDemoMode,
   issueResetLink,
   normalizeEmail,
   readJson,
+  requirePermission,
   requireSession,
   run,
   toPublic,
@@ -16,14 +17,13 @@ import {
 import type { User } from "@/lib/types";
 
 /**
- * Danh sách tài khoản: IT Support thấy tất cả, admin NCC thấy tài khoản của NCC mình.
+ * Danh sách tài khoản (chỉ IT Support).
  * Lọc: ?q= (email, tên, mã vendor)  ?company=VHM  ?vendor=V100001  ?type=CBNV|NCC|NV  ?role=BUYER  ?noRole=1
  */
 export async function GET(req: Request) {
   return run(async () => {
     const { user, db } = await requireSession();
-    const isIt = can(db, user, "admin.users");
-    if (!isIt && !can(db, user, "team.manage")) throw new HttpError(403, "Không có quyền xem danh sách tài khoản");
+    requirePermission(db, user, "admin.users");
 
     const p = new URL(req.url).searchParams;
     const q = p.get("q")?.trim().toLowerCase();
@@ -33,7 +33,6 @@ export async function GET(req: Request) {
     const role = p.get("role");
     const noRole = p.get("noRole") === "1";
     const users = db.users
-      .filter((u) => isIt || (u.vendorCode && u.vendorCode === user.vendorCode))
       .filter((u) => !q || [u.email, u.name, u.vendorCode ?? ""].some((s) => s.toLowerCase().includes(q)))
       .filter((u) => !company || u.companyCode === company)
       .filter((u) => !vendor || u.vendorCode === vendor)
@@ -46,10 +45,11 @@ export async function GET(req: Request) {
 }
 
 /**
- * Tạo tài khoản.
- * - Admin NCC: tạo nhân viên (NV) cho NCC của mình.
- * - IT Support: tạo CBNV nội bộ, hoặc NV cho một NCC bất kỳ (truyền vendorCode).
- *   Tài khoản admin NCC được tạo qua POST /api/vendors/{code}/provision.
+ * Tạo tài khoản (chỉ IT Support): CBNV nội bộ (companyCode) hoặc nhân viên NCC (vendorCode).
+ * Tài khoản admin NCC được tạo qua POST /api/vendors/{code}/provision.
+ * Body: { email, name, accountType: "CBNV" | "NV", companyCode? (CBNV), vendorCode? (NV), title?, department?, phone?,
+ *         roles?, categories? (ngành hàng buyer phụ trách), managerId? (id hoặc email; NV mặc định là admin NCC),
+ *         temporaryPassword? (đặt luôn mật khẩu, ≥ 8 ký tự — tiện test; bỏ trống thì gửi link đặt mật khẩu) }
  */
 export async function POST(req: Request) {
   return run(async () => {
@@ -61,58 +61,66 @@ export async function POST(req: Request) {
       companyCode?: string;
       title?: string;
       department?: string;
+      phone?: string;
       roles?: string[];
+      categories?: string[];
+      managerId?: string | null;
+      temporaryPassword?: string;
     }>(req);
     const { user: actor } = await requireSession();
 
     return mutate((db) => {
       const me = db.users.find((u) => u.id === actor.id)!;
-      const isIt = can(db, me, "admin.users");
+      requirePermission(db, me, "admin.users");
       const email = normalizeEmail(body.email);
       const name = body.name?.trim();
       if (!name) throw new HttpError(400, "Nhập họ tên");
       if (db.users.some((u) => u.email === email)) throw new HttpError(409, "Email đã được sử dụng");
 
-      let accountType: User["accountType"];
+      if (body.accountType !== "CBNV" && body.accountType !== "NV") {
+        throw new HttpError(400, "accountType phải là CBNV hoặc NV (admin NCC tạo qua cấp tài khoản từ SAP)");
+      }
+      const accountType: User["accountType"] = body.accountType;
       let vendorCode: string | undefined;
       let companyCode: string | undefined;
-      if (isIt) {
-        if (body.accountType !== "CBNV" && body.accountType !== "NV") {
-          throw new HttpError(400, "accountType phải là CBNV hoặc NV (admin NCC tạo qua cấp tài khoản từ SAP)");
-        }
-        accountType = body.accountType;
-        if (accountType === "CBNV") companyCode = companyOf(db, body.companyCode).code;
-        if (accountType === "NV") {
-          vendorCode = body.vendorCode?.trim().toUpperCase();
-          if (!db.users.some((u) => u.accountType === "NCC" && u.vendorCode === vendorCode)) {
-            throw new HttpError(400, "NCC chưa có tài khoản admin; cần cấp tài khoản admin NCC trước");
-          }
-        }
-      } else if (can(db, me, "team.manage") && me.vendorCode) {
-        accountType = "NV";
-        vendorCode = me.vendorCode;
-      } else {
-        throw new HttpError(403, "Không có quyền tạo tài khoản");
+      let managerId: string | undefined;
+      if (accountType === "CBNV") companyCode = companyOf(db, body.companyCode).code;
+      if (accountType === "NV") {
+        vendorCode = body.vendorCode?.trim().toUpperCase();
+        const vendorAdmin = db.users.find((u) => u.accountType === "NCC" && u.vendorCode === vendorCode);
+        if (!vendorAdmin) throw new HttpError(400, "NCC chưa có tài khoản admin; cần cấp tài khoản admin NCC trước");
+        managerId = vendorAdmin.id;
       }
 
-      const roles = validateRoles(db, me, accountType, body.roles ?? []);
+      const roles = validateRoles(db, accountType, body.roles ?? []);
+      const temp = body.temporaryPassword;
+      if (temp !== undefined && (typeof temp !== "string" || temp.length < 8)) throw new HttpError(400, "Mật khẩu tạm phải có ít nhất 8 ký tự");
+      const id = newId("u");
+      if (body.managerId !== undefined) managerId = validateManager(db, { id, accountType, vendorCode }, body.managerId);
       const created: User = {
-        id: newId("u"),
+        id,
         email,
         name,
         accountType,
         vendorCode,
         companyCode,
-        title: body.title?.trim() || undefined,
-        department: body.department?.trim() || undefined,
+        managerId,
+        title: clip(body.title, 100),
+        department: clip(body.department, 100),
+        phone: clip(body.phone, 30),
+        categories: validateCategories(body.categories),
         roles,
         status: "ACTIVE",
-        passwordHash: hashPassword(randomToken()), // người dùng tự đặt mật khẩu qua link
+        // Không có mật khẩu tạm thì người dùng tự đặt mật khẩu qua link.
+        passwordHash: hashPassword(temp ?? randomToken()),
         createdAt: new Date().toISOString(),
       };
       db.users.push(created);
-      const link = issueResetLink(db, created.id, req, "welcome");
       audit(db, me.id, "user.create", email, `${accountType} / ${vendorCode ?? companyCode ?? ""}; roles: ${roles.join(", ") || "(trống)"}`);
+      if (temp) {
+        return { user: toPublic(created), message: `Đã tạo tài khoản ${email} với mật khẩu tạm.` };
+      }
+      const link = issueResetLink(db, created.id, req, "welcome");
       return {
         user: toPublic(created),
         message: `Đã tạo tài khoản. Link đặt mật khẩu đã được gửi tới ${email}.`,

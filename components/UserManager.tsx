@@ -9,12 +9,12 @@ import { Alert, DemoLink, Modal, StatusBadge } from "./ui";
 
 type Row = PublicUser & { manageable: boolean };
 
-/** Quản lý tài khoản. mode="team": admin NCC quản lý nhân viên; mode="admin": IT Support quản lý toàn hệ thống. */
-export default function UserManager({ mode }: { mode: "team" | "admin" }) {
+/** Quản lý tài khoản (chỉ IT Support): cấp tài khoản, reset mật khẩu, phân quyền, khóa/mở khóa. */
+export default function UserManager({ initialQuery = "" }: { initialQuery?: string }) {
   const { user: me, companies, companyLabel } = useSession();
   const [users, setUsers] = useState<Row[] | null>(null);
   const [roles, setRoles] = useState<Role[]>([]);
-  const [q, setQ] = useState("");
+  const [q, setQ] = useState(initialQuery);
   const [company, setCompany] = useState("");
   const [type, setType] = useState("");
   const [role, setRole] = useState("");
@@ -70,34 +70,28 @@ export default function UserManager({ mode }: { mode: "team" | "admin" }) {
     <>
       <div className="filters">
         <input placeholder="Tìm theo email, tên, mã vendor…" value={q} onChange={(e) => setQ(e.target.value)} style={{ minWidth: 260 }} />
-        {mode === "admin" && (
-          <>
-            <select value={type} onChange={(e) => setType(e.target.value)}>
-              <option value="">Mọi loại tài khoản</option>
-              <option value="CBNV">CBNV nội bộ</option>
-              <option value="NCC">Admin NCC</option>
-              <option value="NV">Nhân viên NCC</option>
-            </select>
-            <select value={company} onChange={(e) => setCompany(e.target.value)}>
-              <option value="">Mọi công ty</option>
-              {companies.map((c) => (
-                <option key={c.code} value={c.code}>
-                  {c.shortName}
-                </option>
-              ))}
-            </select>
-          </>
-        )}
+        <select value={type} onChange={(e) => setType(e.target.value)}>
+          <option value="">Mọi loại tài khoản</option>
+          <option value="CBNV">CBNV nội bộ</option>
+          <option value="NCC">Admin NCC</option>
+          <option value="NV">Nhân viên NCC</option>
+        </select>
+        <select value={company} onChange={(e) => setCompany(e.target.value)}>
+          <option value="">Mọi công ty</option>
+          {companies.map((c) => (
+            <option key={c.code} value={c.code}>
+              {c.shortName}
+            </option>
+          ))}
+        </select>
         <select value={role} onChange={(e) => setRole(e.target.value)}>
           <option value="">Mọi role</option>
           <option value="__none">⚠ Chưa có role</option>
-          {roles
-            .filter((r) => mode === "admin" || r.scope === "SUPPLIER")
-            .map((r) => (
-              <option key={r.id} value={r.id}>
-                {r.name}
-              </option>
-            ))}
+          {roles.map((r) => (
+            <option key={r.id} value={r.id}>
+              {r.name}
+            </option>
+          ))}
         </select>
         <span className="spacer" />
         {users && (
@@ -106,7 +100,7 @@ export default function UserManager({ mode }: { mode: "team" | "admin" }) {
           </span>
         )}
         <button className="btn" onClick={() => setCreating(true)}>
-          + {mode === "team" ? "Thêm nhân viên" : "Tạo tài khoản"}
+          + Tạo tài khoản
         </button>
       </div>
 
@@ -120,7 +114,7 @@ export default function UserManager({ mode }: { mode: "team" | "admin" }) {
             <tr>
               <th>Người dùng</th>
               <th>Loại</th>
-              {mode === "admin" && <th>Công ty / NCC</th>}
+              <th>Công ty / NCC</th>
               <th>Role</th>
               <th>Trạng thái</th>
               <th></th>
@@ -146,20 +140,18 @@ export default function UserManager({ mode }: { mode: "team" | "admin" }) {
                   </div>
                 </td>
                 <td>{ACCOUNT_TYPE_LABELS[u.accountType]}</td>
-                {mode === "admin" && (
-                  <td>
-                    {u.companyCode ? companyLabel(u.companyCode) : u.vendorCode ?? "—"}
-                    {u.categories?.length ? (
-                      <div style={{ marginTop: 4 }}>
-                        {u.categories.map((c) => (
-                          <span key={c} className="tag">
-                            {c}
-                          </span>
-                        ))}
-                      </div>
-                    ) : null}
-                  </td>
-                )}
+                <td>
+                  {u.companyCode ? companyLabel(u.companyCode) : u.vendorCode ?? "—"}
+                  {u.categories?.length ? (
+                    <div style={{ marginTop: 4 }}>
+                      {u.categories.map((c) => (
+                        <span key={c} className="tag">
+                          {c}
+                        </span>
+                      ))}
+                    </div>
+                  ) : null}
+                </td>
                 <td>
                   {u.roles.length ? (
                     u.roles.map((r) => (
@@ -201,7 +193,6 @@ export default function UserManager({ mode }: { mode: "team" | "admin" }) {
         <RoleEditor
           user={editing}
           roles={roles}
-          mode={mode}
           onClose={() => setEditing(null)}
           onSaved={(msg) => {
             setEditing(null);
@@ -212,7 +203,6 @@ export default function UserManager({ mode }: { mode: "team" | "admin" }) {
       )}
       {creating && (
         <CreateUser
-          mode={mode}
           roles={roles}
           onClose={() => setCreating(false)}
           onCreated={(msg, link) => {
@@ -226,9 +216,9 @@ export default function UserManager({ mode }: { mode: "team" | "admin" }) {
   );
 }
 
-function assignableRoles(roles: Role[], accountType: string, mode: "team" | "admin") {
+function assignableRoles(roles: Role[], accountType: string) {
   const scope = accountType === "CBNV" ? "INTERNAL" : "SUPPLIER";
-  return roles.filter((r) => r.scope === scope && (r.id !== "SUPPLIER_ADMIN" || (mode === "admin" && accountType === "NCC")));
+  return roles.filter((r) => r.scope === scope && (r.id !== "SUPPLIER_ADMIN" || accountType === "NCC"));
 }
 
 function RoleChecks({ options, value, onChange }: { options: Role[]; value: string[]; onChange: (v: string[]) => void }) {
@@ -254,13 +244,11 @@ function RoleChecks({ options, value, onChange }: { options: Role[]; value: stri
 function RoleEditor({
   user,
   roles,
-  mode,
   onClose,
   onSaved,
 }: {
   user: Row;
   roles: Role[];
-  mode: "team" | "admin";
   onClose: () => void;
   onSaved: (msg: string) => void;
 }) {
@@ -282,7 +270,7 @@ function RoleEditor({
         {user.email} · {ACCOUNT_TYPE_LABELS[user.accountType]}
       </p>
       <Alert kind="error">{error}</Alert>
-      <RoleChecks options={assignableRoles(roles, user.accountType, mode)} value={value} onChange={setValue} />
+      <RoleChecks options={assignableRoles(roles, user.accountType)} value={value} onChange={setValue} />
       <div className="row" style={{ marginTop: 16 }}>
         <span className="spacer" />
         <button className="btn secondary" onClick={onClose}>
@@ -297,17 +285,15 @@ function RoleEditor({
 }
 
 function CreateUser({
-  mode,
   roles,
   onClose,
   onCreated,
 }: {
-  mode: "team" | "admin";
   roles: Role[];
   onClose: () => void;
   onCreated: (msg: string, link?: string) => void;
 }) {
-  const [accountType, setAccountType] = useState(mode === "team" ? "NV" : "CBNV");
+  const [accountType, setAccountType] = useState("CBNV");
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [vendorCode, setVendorCode] = useState("");
@@ -340,11 +326,10 @@ function CreateUser({
   }
 
   return (
-    <Modal title={mode === "team" ? "Thêm tài khoản nhân viên" : "Tạo tài khoản"} onClose={onClose}>
+    <Modal title="Tạo tài khoản" onClose={onClose}>
       <form onSubmit={submit}>
         <Alert kind="error">{error}</Alert>
-        {mode === "admin" && (
-          <div className="field">
+        <div className="field">
             <label>Loại tài khoản</label>
             <select
               value={accountType}
@@ -358,14 +343,13 @@ function CreateUser({
             </select>
             <div className="hint">Tài khoản admin NCC được tạo từ dữ liệu SAP tại mục Vendor SAP.</div>
           </div>
-        )}
-        {mode === "admin" && accountType === "NV" && (
+        {accountType === "NV" && (
           <div className="field">
             <label>Mã vendor</label>
             <input value={vendorCode} onChange={(e) => setVendorCode(e.target.value)} placeholder="V100001" required />
           </div>
         )}
-        {mode === "admin" && accountType === "CBNV" && (
+        {accountType === "CBNV" && (
           <div className="field">
             <label>Công ty</label>
             <select value={companyCode} onChange={(e) => setCompanyCode(e.target.value)}>
@@ -400,7 +384,7 @@ function CreateUser({
         </div>
         <div className="field">
           <label>Role</label>
-          <RoleChecks options={assignableRoles(roles, accountType, mode)} value={value} onChange={setValue} />
+          <RoleChecks options={assignableRoles(roles, accountType)} value={value} onChange={setValue} />
         </div>
         <div className="row">
           <span className="spacer" />

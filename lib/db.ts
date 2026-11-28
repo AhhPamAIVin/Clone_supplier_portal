@@ -42,7 +42,8 @@ async function redis(command: unknown[]): Promise<unknown> {
   return body.result;
 }
 
-type SeedUser = Omit<User, "passwordHash"> & { credential?: "admin" };
+/** credential: "admin" → ADMIN_PASSWORD; "none" → không đăng nhập bằng mật khẩu được (VD: tài khoản API); mặc định → SEED_PASSWORD. */
+type SeedUser = Omit<User, "passwordHash"> & { credential?: "admin" | "none" };
 
 /**
  * Mật khẩu không nằm trong seed:
@@ -65,7 +66,7 @@ export function buildSeed(): DB {
   const hashes = { admin: hashPassword(pw.admin), others: hashPassword(pw.others) };
   const users: User[] = data.users.map(({ credential, ...u }) => ({
     ...u,
-    passwordHash: credential === "admin" ? hashes.admin : hashes.others,
+    passwordHash: credential === "admin" ? hashes.admin : credential === "none" ? hashPassword(randomToken()) : hashes.others,
   }));
   return { ...(data as unknown as DB), users, outbox: [] };
 }

@@ -31,6 +31,7 @@ function Approvals() {
   const company = params.get("company") ?? "";
   const type = params.get("type") ?? "";
   const status = params.get("status") ?? "";
+  const issues = params.get("issues") ?? "";
 
   const [items, setItems] = useState<ApprovalView[] | null>(null);
   const [workflows, setWorkflows] = useState<WorkflowView[]>([]);
@@ -52,11 +53,12 @@ function Approvals() {
     if (company) p.set("company", company);
     if (type) p.set("type", type);
     if (status) p.set("status", status);
+    if (issues) p.set("issues", "1");
     if (q) p.set("q", q);
     api<{ approvals: ApprovalView[] }>(`/api/approvals?${p}`)
       .then((r) => setItems(r.approvals))
       .catch((e) => setError(errorMessage(e)));
-  }, [tab, company, type, status, q]);
+  }, [tab, company, type, status, issues, q]);
 
   useEffect(load, [load]);
   useEffect(() => {
@@ -111,6 +113,12 @@ function Approvals() {
           <option value="APPROVED">Đã duyệt</option>
           <option value="REJECTED">Từ chối</option>
         </select>
+        {can("admin.workflow") && (
+          <label className="row" style={{ fontWeight: 400, margin: 0 }}>
+            <input type="checkbox" checked={!!issues} onChange={(e) => setParam("issues", e.target.checked ? "1" : "")} style={{ width: "auto" }} />
+            ⚠ Nghi chọn nhầm người duyệt
+          </label>
+        )}
         <input placeholder="Tìm mã YC, tiêu đề, số PO/RFQ/HĐ…" value={q} onChange={(e) => setQ(e.target.value)} style={{ minWidth: 260 }} />
         <span className="spacer" />
         {items && (
@@ -154,6 +162,11 @@ function Approvals() {
               <tr key={a.id}>
                 <td>
                   <Link href={`/approvals/${a.id}`}>{a.code}</Link>
+                  {a.issues.length > 0 && (
+                    <span title={a.issues.map((i) => i.message).join(" · ")} style={{ marginLeft: 4 }}>
+                      ⚠
+                    </span>
+                  )}
                 </td>
                 <td>{a.companyName}</td>
                 <td>{a.typeName}</td>
@@ -217,7 +230,7 @@ function CreateApproval({
   onClose: () => void;
   onCreated: (a: ApprovalView) => void;
 }) {
-  const { user } = useSession();
+  const { user, vendorCategory } = useSession();
   const side = user.accountType === "CBNV" ? "INTERNAL" : "SUPPLIER";
   const fixedCompany = side === "INTERNAL" ? user.companyCode ?? "" : "";
   const [companyCode, setCompanyCode] = useState(fixedCompany || companyOptions[0]?.code || "");
@@ -398,6 +411,7 @@ function CreateApproval({
                 .map((p) => (
                   <option key={p.id} value={p.id}>
                     {approverLabel(p)}
+                    {side === "SUPPLIER" && lv.roles.includes("BUYER") && vendorCategory && p.categories?.includes(vendorCategory) ? " ✓ phụ trách ngành hàng của bạn" : ""}
                   </option>
                 ))}
             </select>

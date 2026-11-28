@@ -11,6 +11,7 @@ import type { ApprovalRequest, LineItem } from "@/lib/types";
  * ?scope=mine : tôi tạo (mặc định)
  * ?scope=all  : tất cả tôi được xem (IT Support thấy toàn bộ, CBNV thấy yêu cầu của công ty mình)
  * Lọc thêm: ?status=PENDING|APPROVED|REJECTED  ?company=VHM  ?type=QUOTATION  ?vendor=V100001  ?q=mã/tiêu đề/số tham chiếu
+ *           ?issues=1 : chỉ yêu cầu nghi chọn nhầm người duyệt / người duyệt bị khóa (xem lib/approvalChecks.ts)
  */
 export async function GET(req: Request) {
   return run(async () => {
@@ -22,6 +23,7 @@ export async function GET(req: Request) {
     const type = p.get("type");
     const vendor = p.get("vendor")?.toUpperCase();
     const q = p.get("q")?.trim().toLowerCase();
+    const issuesOnly = p.get("issues") === "1";
 
     const list = db.approvals
       .filter((a) => {
@@ -35,7 +37,8 @@ export async function GET(req: Request) {
       .filter((a) => !vendor || a.vendorCode === vendor)
       .filter((a) => !q || [a.code, a.title, a.reference ?? ""].some((s) => s.toLowerCase().includes(q)))
       .sort((x, y) => y.createdAt.localeCompare(x.createdAt))
-      .map((a) => approvalView(db, a));
+      .map((a) => approvalView(db, a))
+      .filter((a) => !issuesOnly || a.issues.length > 0);
     return { approvals: list };
   });
 }

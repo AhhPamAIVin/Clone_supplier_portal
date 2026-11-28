@@ -1,10 +1,13 @@
 "use client";
 
-import { STATUS_LABELS } from "@/lib/catalog";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { PERMISSION_LABELS, STATUS_LABELS } from "@/lib/catalog";
+import { api, errorMessage } from "./api";
 
 const STATUS_COLORS: Record<string, string> = {
   PENDING: "amber",
+  OPEN: "amber",
+  DONE: "green",
   APPROVED: "green",
   REJECTED: "red",
   ACTIVE: "green",
@@ -56,9 +59,60 @@ export function NoAccess({ permission }: { permission: string }) {
     <div className="card">
       <h2>Bạn chưa được cấp quyền vào chức năng này</h2>
       <p className="muted">
-        Tài khoản cần quyền <code>{permission}</code>. Vui lòng liên hệ IT Support (hoặc admin NCC nếu bạn là nhân viên NCC) để được gán
-        role phù hợp.
+        Tài khoản cần quyền <strong>{PERMISSION_LABELS[permission] ?? permission}</strong>. Việc phân quyền do IT Support thực hiện.
       </p>
+      <RequestAccess permission={permission} />
     </div>
+  );
+}
+
+/** Gửi yêu cầu cấp quyền vào hàng đợi của IT Support (danh tính lấy từ phiên đăng nhập). */
+export function RequestAccess({ permission }: { permission?: string }) {
+  const [open, setOpen] = useState(false);
+  const [message, setMessage] = useState("");
+  const [result, setResult] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function send() {
+    setBusy(true);
+    setError("");
+    try {
+      const r = await api<{ message: string }>("/api/support-requests", { body: { category: "PERMISSION", permission, message } });
+      setResult(r.message);
+      setOpen(false);
+    } catch (e) {
+      setError(errorMessage(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (result) return <Alert kind="success">{result}</Alert>;
+  return (
+    <>
+      <Alert kind="error">{error}</Alert>
+      {open ? (
+        <div style={{ maxWidth: 520 }}>
+          <div className="field">
+            <label>Mô tả công việc cần làm</label>
+            <textarea value={message} onChange={(e) => setMessage(e.target.value)} placeholder="VD: Em mới vào phòng mua hàng, phụ trách ngành Pin & điện, cần xem và duyệt báo giá." />
+            <div className="hint">IT Support sẽ xác nhận với quản lý trực tiếp của bạn trước khi cấp quyền.</div>
+          </div>
+          <div className="row">
+            <button className="btn" disabled={busy} onClick={send}>
+              {busy ? "Đang gửi…" : "Gửi yêu cầu"}
+            </button>
+            <button className="btn secondary" onClick={() => setOpen(false)}>
+              Hủy
+            </button>
+          </div>
+        </div>
+      ) : (
+        <button className="btn" onClick={() => setOpen(true)}>
+          Gửi yêu cầu cấp quyền cho IT Support
+        </button>
+      )}
+    </>
   );
 }

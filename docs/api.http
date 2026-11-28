@@ -1,0 +1,167 @@
+### Supplier Portal — bộ request test nhanh bằng API key
+###
+### Cách dùng: cài extension "REST Client" (humao.rest-client) cho VS Code, chạy `npm run dev`,
+### rồi bấm "Send Request" phía trên từng request.
+### API key được đọc thẳng từ file .env (biến API_KEY) — không cần dán key vào đây.
+### Mọi request chạy dưới tài khoản kỹ thuật api@vingroup.example (quyền IT Support).
+
+@base = http://localhost:3000
+@key = {{$dotenv API_KEY}}
+
+### Kiểm tra key: tài khoản đang dùng là ai, có quyền gì
+GET {{base}}/api/auth/me
+x-api-key: {{key}}
+
+#################################################################
+# SƠ ĐỒ TỔ CHỨC
+#################################################################
+
+### Toàn bộ tập đoàn (dạng cây: công ty → phòng ban → quan hệ báo cáo)
+GET {{base}}/api/org
+x-api-key: {{key}}
+
+### Toàn bộ tập đoàn + tất cả nhà cung cấp
+GET {{base}}/api/org?scope=all
+x-api-key: {{key}}
+
+### Chỉ Vinhomes và VinFast
+GET {{base}}/api/org?company=VHM,VFS
+x-api-key: {{key}}
+
+### Tất cả buyer, dạng danh sách phẳng (kèm quản lý trực tiếp, chuỗi báo cáo)
+GET {{base}}/api/org?role=BUYER&format=flat
+x-api-key: {{key}}
+
+### Buyer phụ trách ngành "Vật liệu xây dựng"
+GET {{base}}/api/org?category=Vật liệu xây dựng&format=flat
+x-api-key: {{key}}
+
+### Ai chưa có role (toàn tập đoàn + NCC)
+GET {{base}}/api/org?scope=all&noRole=1&format=flat
+x-api-key: {{key}}
+
+### Phòng Kế toán của mọi công ty, dạng cây (giữ cấp trên để cây không đứt)
+GET {{base}}/api/org?department=Phòng Kế toán
+x-api-key: {{key}}
+
+### Cây tài khoản của một NCC
+GET {{base}}/api/org?vendor=V100001
+x-api-key: {{key}}
+
+### Tìm theo tên / email / chức danh
+GET {{base}}/api/org?q=trưởng phòng&format=flat
+x-api-key: {{key}}
+
+#################################################################
+# TÀI KHOẢN: XEM / THÊM / SỬA / XÓA / RESET
+#################################################################
+
+### Danh sách tài khoản (lọc: q, company, vendor, type, role, noRole)
+GET {{base}}/api/users?company=VHM
+x-api-key: {{key}}
+
+### Xem 1 tài khoản (id hoặc email) — kèm quyền, quản lý trực tiếp, cấp dưới
+GET {{base}}/api/users/sales@minhphat.example
+x-api-key: {{key}}
+
+### Thêm CBNV (đặt luôn mật khẩu tạm cho dễ test; bỏ temporaryPassword thì hệ thống gửi link đặt mật khẩu)
+POST {{base}}/api/users
+x-api-key: {{key}}
+Content-Type: application/json
+
+{
+  "accountType": "CBNV",
+  "companyCode": "VHM",
+  "email": "test.buyer@vinhomes.example",
+  "name": "Nguyễn Văn Test",
+  "title": "Chuyên viên mua hàng",
+  "department": "Phòng Mua hàng",
+  "roles": ["BUYER"],
+  "categories": ["Nội thất"],
+  "managerId": "cuongtq@vinhomes.example",
+  "temporaryPassword": "test1234"
+}
+
+### Thêm nhân viên NCC (quản lý mặc định là admin NCC)
+POST {{base}}/api/users
+x-api-key: {{key}}
+Content-Type: application/json
+
+{
+  "accountType": "NV",
+  "vendorCode": "V100001",
+  "email": "test.kho@minhphat.example",
+  "name": "Trần Thị Test",
+  "title": "Nhân viên kho",
+  "roles": ["SUPPLIER_SALES"],
+  "temporaryPassword": "test1234"
+}
+
+### Sửa tài khoản: chỉ gửi trường cần đổi
+### (name, title, department, phone, email, roles, status, categories, managerId, companyCode)
+PATCH {{base}}/api/users/test.buyer@vinhomes.example
+x-api-key: {{key}}
+Content-Type: application/json
+
+{
+  "title": "Chuyên viên mua hàng cao cấp",
+  "categories": ["Nội thất", "CNTT"]
+}
+
+### Phân quyền: thay toàn bộ danh sách role
+PATCH {{base}}/api/users/test.buyer@vinhomes.example
+x-api-key: {{key}}
+Content-Type: application/json
+
+{
+  "roles": ["BUYER", "WAREHOUSE_MANAGER"]
+}
+
+### Khóa tài khoản
+PATCH {{base}}/api/users/test.buyer@vinhomes.example
+x-api-key: {{key}}
+Content-Type: application/json
+
+{ "status": "LOCKED" }
+
+### Mở khóa (đồng thời gỡ tạm khóa do đăng nhập sai)
+PATCH {{base}}/api/users/test.buyer@vinhomes.example
+x-api-key: {{key}}
+Content-Type: application/json
+
+{ "status": "ACTIVE" }
+
+### Reset mật khẩu: gửi link đặt lại tới email đăng ký (DEMO_MODE trả kèm link)
+POST {{base}}/api/users/test.buyer@vinhomes.example/reset-password
+x-api-key: {{key}}
+
+### Reset mật khẩu: đặt luôn mật khẩu tạm
+POST {{base}}/api/users/test.buyer@vinhomes.example/reset-password
+x-api-key: {{key}}
+Content-Type: application/json
+
+{ "temporaryPassword": "doimatkhau123" }
+
+### Xóa tài khoản (bị chặn 409 nếu đã có lịch sử phê duyệt / còn người báo cáo cho mình → nên khóa thay vì xóa)
+DELETE {{base}}/api/users/test.buyer@vinhomes.example
+x-api-key: {{key}}
+
+### Thử xóa tài khoản đã có lịch sử → 409
+DELETE {{base}}/api/users/sales@minhphat.example
+x-api-key: {{key}}
+
+### Cấp tài khoản admin NCC từ dữ liệu SAP
+POST {{base}}/api/vendors/V100003/provision
+x-api-key: {{key}}
+
+#################################################################
+# HÀNG ĐỢI HỖ TRỢ / NHẬT KÝ
+#################################################################
+
+### Yêu cầu hỗ trợ đang chờ (kèm tra cứu + gợi ý xử lý)
+GET {{base}}/api/support-requests?status=OPEN
+x-api-key: {{key}}
+
+### Nhật ký: thao tác qua API key ghi dưới tên api@vingroup.example
+GET {{base}}/api/audit?limit=20
+x-api-key: {{key}}

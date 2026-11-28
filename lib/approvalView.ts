@@ -1,3 +1,4 @@
+import { approverIssues } from "./approvalChecks";
 import { currentStep } from "./rules";
 import type { ApprovalRequest, DB } from "./types";
 
@@ -29,5 +30,6 @@ export function approvalView(db: DB, a: ApprovalRequest) {
     creator: personOf(db, a.createdBy),
     steps: a.steps.map((s) => ({ ...s, approver: personOf(db, s.approverId) })),
     nextApprover: step ? { level: step.level, label: step.label, ...personOf(db, step.approverId) } : null,
+    issues: approverIssues(db, a),
   };
 }

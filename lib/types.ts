@@ -64,6 +64,36 @@ export interface User {
   lockUntil?: string;
 }
 
+export type TicketCategory = "FORGOT_PASSWORD" | "NO_ACCOUNT" | "PERMISSION" | "APPROVAL" | "OTHER";
+
+/**
+ * Yêu cầu hỗ trợ tài khoản gửi IT Support. Mọi việc cấp tài khoản, reset mật khẩu, phân quyền
+ * đều đi qua hàng đợi này; người dùng không tự làm được.
+ */
+export interface SupportTicket {
+  id: string;
+  code: string;
+  createdAt: string;
+  category: TicketCategory;
+  /** Người gửi đã đăng nhập (VD: xin cấp quyền) — danh tính tin cậy được. */
+  requesterId?: string;
+  /** Thông tin người gửi tự khai (chưa xác minh nếu không có requesterId). */
+  contactEmail: string;
+  contactName?: string;
+  phone?: string;
+  mst?: string;
+  vendorCode?: string;
+  /** Quyền cần cấp (với yêu cầu PERMISSION). */
+  permission?: string;
+  /** Yêu cầu phê duyệt liên quan (với yêu cầu APPROVAL: chọn sai / cần đổi người duyệt). */
+  approvalId?: string;
+  message?: string;
+  status: "OPEN" | "DONE" | "REJECTED";
+  resolvedBy?: string;
+  resolvedAt?: string;
+  resolution?: string;
+}
+
 /** Email hệ thống "gửi đi". Bản demo không gửi email thật; chỉ IT Support xem được hộp thư này. */
 export interface OutboxEmail {
   id: string;
@@ -160,8 +190,9 @@ export interface DB {
   roles: Role[];
   workflows: Workflow[];
   approvals: ApprovalRequest[];
+  tickets: SupportTicket[];
   resetTokens: ResetToken[];
   outbox: OutboxEmail[];
   audit: AuditEntry[];
-  counters: { approval: number };
+  counters: { approval: number; ticket: number };
 }

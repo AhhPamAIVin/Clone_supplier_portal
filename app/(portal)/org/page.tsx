@@ -39,7 +39,7 @@ export default function OrgPage() {
           <p>
             {internal
               ? "Cơ cấu chức vụ và quan hệ báo cáo trong tập đoàn và các công ty thành viên."
-              : "Cơ cấu tài khoản của nhà cung cấp: admin NCC quản lý các tài khoản nhân viên."}
+              : "Các tài khoản của nhà cung cấp. Muốn thêm, khóa tài khoản hoặc đổi quyền, gửi yêu cầu cho IT Support."}
           </p>
         </div>
       </div>
@@ -69,7 +69,7 @@ export default function OrgPage() {
           <span className="org-swatch head" /> Có cấp dưới
         </span>
         <span>
-          <span className="badge amber">Chưa có role</span> cần IT Support / admin NCC cấp quyền
+          <span className="badge amber">Chưa có role</span> cần IT Support cấp quyền
         </span>
         <span>↗ báo cáo chuyên môn cho cấp trên ở đơn vị khác</span>
       </div>

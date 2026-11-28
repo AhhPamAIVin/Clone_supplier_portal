@@ -5,11 +5,12 @@ import { useEffect, useState } from "react";
 import { api } from "@/components/api";
 import { useSession } from "@/components/session";
 import type { CompanyView } from "@/components/types";
-import { Alert } from "@/components/ui";
+import { Alert, RequestAccess } from "@/components/ui";
 import { ACCOUNT_TYPE_LABELS, formatVnd, MODULES, PERMISSION_LABELS } from "@/lib/catalog";
 
 export default function DashboardPage() {
-  const { user, permissions, vendorName, companyName, vendorCompanies, storage, can, companyLabel } = useSession();
+  const { user, permissions, vendorName, companyName, vendorCompanies, storage, can, companyLabel, openTickets } = useSession();
+  const modules = MODULES.filter((m) => can(m.permission));
   const [todo, setTodo] = useState<number | null>(null);
   const [mine, setMine] = useState<number | null>(null);
   const [companies, setCompanies] = useState<CompanyView[]>([]);
@@ -44,21 +45,32 @@ export default function DashboardPage() {
         </Alert>
       )}
       {user.roles.length === 0 && (
-        <Alert kind="warn">
-          Tài khoản chưa được gán role nào nên chưa vào được chức năng nghiệp vụ.{" "}
-          {user.accountType === "NV" ? "Vui lòng liên hệ admin NCC của bạn." : "Vui lòng liên hệ IT Support."}
-        </Alert>
+        <div className="card">
+          <h2>Tài khoản chưa được phân quyền</h2>
+          <p className="muted">Tài khoản chưa được gán role nào nên chưa dùng được chức năng nghiệp vụ. Việc phân quyền do IT Support thực hiện.</p>
+          <RequestAccess />
+        </div>
       )}
 
       <div className="grid grid-4" style={{ marginBottom: 16 }}>
-        <Link href="/approvals?tab=todo" className="card" style={{ marginBottom: 0 }}>
-          <div className="stat">{todo ?? "…"}</div>
-          <div className="stat-label">Yêu cầu chờ tôi duyệt</div>
-        </Link>
-        <Link href="/approvals?tab=mine" className="card" style={{ marginBottom: 0 }}>
-          <div className="stat">{mine ?? "…"}</div>
-          <div className="stat-label">Yêu cầu của tôi đang chờ duyệt</div>
-        </Link>
+        {can("admin.users") && (
+          <Link href="/admin/tickets" className="card" style={{ marginBottom: 0 }}>
+            <div className="stat">{openTickets}</div>
+            <div className="stat-label">Yêu cầu hỗ trợ tài khoản đang chờ</div>
+          </Link>
+        )}
+        {can("approval.approve") && (
+          <Link href="/approvals?tab=todo" className="card" style={{ marginBottom: 0 }}>
+            <div className="stat">{todo ?? "…"}</div>
+            <div className="stat-label">Yêu cầu chờ tôi duyệt</div>
+          </Link>
+        )}
+        {can("approval.create") && (
+          <Link href="/approvals?tab=mine" className="card" style={{ marginBottom: 0 }}>
+            <div className="stat">{mine ?? "…"}</div>
+            <div className="stat-label">Yêu cầu của tôi đang chờ duyệt</div>
+          </Link>
+        )}
       </div>
 
       {visibleCompanies.length > 0 && (
@@ -160,21 +172,22 @@ export default function DashboardPage() {
           </dl>
         </div>
 
-        <div className="card">
-          <h2>Nghiệp vụ</h2>
-          <table>
-            <tbody>
-              {MODULES.map((m) => (
-                <tr key={m.slug}>
-                  <td>
-                    <Link href={`/modules/${m.slug}`}>{m.name}</Link>
-                  </td>
-                  <td className="num">{can(m.permission) ? <span className="badge green">Có quyền</span> : <span className="badge">Chưa được cấp quyền</span>}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        {modules.length > 0 && (
+          <div className="card">
+            <h2>Nghiệp vụ</h2>
+            <table>
+              <tbody>
+                {modules.map((m) => (
+                  <tr key={m.slug}>
+                    <td>
+                      <Link href={`/modules/${m.slug}`}>{m.name}</Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
     </>
   );

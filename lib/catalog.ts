@@ -3,7 +3,6 @@
 export const PERMISSION_LABELS: Record<string, string> = {
   "approval.create": "Tạo yêu cầu phê duyệt",
   "approval.approve": "Phê duyệt",
-  "team.manage": "Quản lý tài khoản nhân viên NCC",
   "quotation.view": "Báo giá",
   "po.view": "Đơn hàng",
   "delivery.view": "Giao hàng, nhập kho",
@@ -28,7 +27,17 @@ export const MODULES = [
   { slug: "invoice", name: "Hóa đơn", permission: "invoice.view" },
 ] as const;
 
+export const TICKET_CATEGORY_LABELS: Record<string, string> = {
+  FORGOT_PASSWORD: "Quên mật khẩu / email",
+  NO_ACCOUNT: "Chưa có tài khoản",
+  PERMISSION: "Xin cấp quyền",
+  APPROVAL: "Luồng duyệt",
+  OTHER: "Khác",
+};
+
 export const STATUS_LABELS: Record<string, string> = {
+  OPEN: "Chờ xử lý",
+  DONE: "Đã xử lý",
   PENDING: "Đang chờ duyệt",
   APPROVED: "Đã duyệt",
   REJECTED: "Từ chối",

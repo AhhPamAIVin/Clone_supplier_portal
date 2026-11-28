@@ -72,6 +72,18 @@ export default function ApprovalDetailPage() {
       <Alert kind="error">{error}</Alert>
       <Alert kind="success">{notice}</Alert>
 
+      {a.status === "PENDING" && (
+        <ApproverIssuesPanel
+          approval={a}
+          canChange={canChange}
+          onChanged={(updated, message) => {
+            setA(updated);
+            setNotice(message);
+          }}
+          onError={setError}
+        />
+      )}
+
       <div className="grid grid-2">
         <div>
           <div className="card">
@@ -165,12 +177,6 @@ export default function ApprovalDetailPage() {
                 Cấp {a.nextApprover.level}: {a.nextApprover.label}
                 {a.nextApprover.title ? ` · ${a.nextApprover.title}` : ""}
               </div>
-              {a.nextApprover.categories?.length && a.vendorCategory && !a.nextApprover.categories.includes(a.vendorCategory) ? (
-                <div className="alert warn" style={{ marginTop: 8, marginBottom: 0 }}>
-                  Người duyệt này không phụ trách ngành hàng <strong>{a.vendorCategory}</strong> (phụ trách: {a.nextApprover.categories.join(", ")}). Có thể user
-                  đã chọn nhầm approver.
-                </div>
-              ) : null}
             </div>
           )}
           <ol className="steps">
@@ -218,6 +224,134 @@ export default function ApprovalDetailPage() {
         />
       )}
     </>
+  );
+}
+
+/**
+ * Vấn đề về người duyệt (phát hiện tự động ở server) và cách xử lý:
+ * - IT Support: đổi sang người đề xuất bằng một cú bấm.
+ * - Người khác (người tạo, người duyệt, admin NCC): báo IT Support qua hàng đợi hỗ trợ.
+ */
+function ApproverIssuesPanel({
+  approval,
+  canChange,
+  onChanged,
+  onError,
+}: {
+  approval: ApprovalView;
+  canChange: boolean;
+  onChanged: (a: ApprovalView, message: string) => void;
+  onError: (msg: string) => void;
+}) {
+  const [reporting, setReporting] = useState(false);
+  const [message, setMessage] = useState("");
+  const [sent, setSent] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function change(level: number, approverId: string, reason: string) {
+    setBusy(true);
+    try {
+      const r = await api<{ approval: ApprovalView; message: string }>(`/api/approvals/${approval.id}/approver`, {
+        method: "PATCH",
+        body: { level, approverId, reason },
+      });
+      onChanged(r.approval, r.message);
+    } catch (e) {
+      onError(errorMessage(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function report() {
+    setBusy(true);
+    try {
+      const r = await api<{ message: string }>("/api/support-requests", { body: { category: "APPROVAL", approvalId: approval.id, message } });
+      setSent(r.message);
+      setReporting(false);
+    } catch (e) {
+      onError(errorMessage(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const issues = approval.issues;
+  if (!issues.length && canChange) return null;
+
+  return (
+    <div className={`card ${issues.length ? "issue-card" : ""}`}>
+      {issues.length > 0 && (
+        <>
+          <h2>⚠ Người duyệt có vấn đề</h2>
+          {issues.map((i) => (
+            <div key={i.level} style={{ marginBottom: 10 }}>
+              <div>
+                <strong>
+                  Cấp {i.level} — {i.label}:
+                </strong>{" "}
+                {i.message}
+              </div>
+              {i.suggestions.length > 0 ? (
+                <div className="row" style={{ marginTop: 6 }}>
+                  <span className="muted">Đề xuất:</span>
+                  {i.suggestions.map((s) =>
+                    canChange ? (
+                      <button
+                        key={s.id}
+                        className="btn small"
+                        disabled={busy}
+                        onClick={() => change(i.level, s.id, i.kind === "WRONG_CATEGORY" ? "Chọn nhầm buyer không phụ trách ngành hàng" : "Người duyệt bị khóa")}
+                      >
+                        Đổi sang {s.name}
+                      </button>
+                    ) : (
+                      <span key={s.id} className="tag">
+                        {approverLabel(s)}
+                      </span>
+                    ),
+                  )}
+                </div>
+              ) : (
+                <div className="muted">Không có người thay thế hợp lệ — IT Support cần cấp role cho người phù hợp trước.</div>
+              )}
+            </div>
+          ))}
+        </>
+      )}
+
+      {!canChange &&
+        (sent ? (
+          <Alert kind="success">{sent}</Alert>
+        ) : reporting ? (
+          <div style={{ maxWidth: 560 }}>
+            <div className="field">
+              <label>Nội dung báo IT Support</label>
+              <textarea
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="VD: Tôi chọn nhầm người duyệt cấp 1, nhờ đổi sang buyer phụ trách ngành thép."
+              />
+              <div className="hint">Chỉ IT Support đổi được người duyệt. Bạn sẽ nhận thông báo khi IT xử lý xong.</div>
+            </div>
+            <div className="row">
+              <button className="btn" disabled={busy} onClick={report}>
+                Gửi IT Support
+              </button>
+              <button className="btn secondary" onClick={() => setReporting(false)}>
+                Hủy
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="row">
+            {!issues.length && <span className="muted">Chọn nhầm người duyệt hoặc người duyệt vắng mặt?</span>}
+            <button className="btn secondary" onClick={() => setReporting(true)}>
+              Báo IT Support đổi người duyệt
+            </button>
+          </div>
+        ))}
+    </div>
   );
 }
 

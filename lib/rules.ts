@@ -3,26 +3,22 @@ import type { AccountType, ApprovalRequest, DB, User } from "./types";
 
 // ---------- Tài khoản & phân quyền ----------
 
-/** IT Support quản lý mọi tài khoản; admin NCC chỉ quản lý nhân viên (NV) thuộc NCC của mình. */
+/**
+ * Cấp tài khoản, reset mật khẩu, phân quyền: CHỈ IT Support (quyền admin.users) được làm,
+ * với mọi loại tài khoản (CBNV, admin NCC, nhân viên NCC). Người dùng gửi yêu cầu qua hàng đợi hỗ trợ.
+ */
 export function canManageUser(db: DB, actor: User, target: User): boolean {
   // Tài khoản kỹ thuật (quản trị hệ thống) chỉ tự quản lý được chính nó.
   if (target.system) return actor.id === target.id;
-  if (can(db, actor, "admin.users")) return true;
-  return (
-    can(db, actor, "team.manage") &&
-    target.accountType === "NV" &&
-    !!actor.vendorCode &&
-    target.vendorCode === actor.vendorCode
-  );
+  return can(db, actor, "admin.users");
 }
 
-/** Kiểm tra danh sách role có hợp lệ với loại tài khoản và quyền của người gán hay không. */
-export function validateRoles(db: DB, actor: User, accountType: AccountType, roles: unknown): string[] {
+/** Kiểm tra danh sách role có hợp lệ với loại tài khoản hay không. */
+export function validateRoles(db: DB, accountType: AccountType, roles: unknown): string[] {
   if (!Array.isArray(roles) || roles.some((r) => typeof r !== "string")) {
     throw new HttpError(400, "roles phải là mảng mã role");
   }
   const unique = [...new Set(roles as string[])];
-  const isItSupport = can(db, actor, "admin.users");
   for (const id of unique) {
     const role = db.roles.find((r) => r.id === id);
     if (!role) throw new HttpError(400, `Role không tồn tại: ${id}`);
@@ -32,9 +28,6 @@ export function validateRoles(db: DB, actor: User, accountType: AccountType, rol
     }
     if (id === "SUPPLIER_ADMIN" && accountType !== "NCC") {
       throw new HttpError(400, "Mỗi NCC chỉ có 1 tài khoản admin; không gán SUPPLIER_ADMIN cho nhân viên");
-    }
-    if (!isItSupport && id === "SUPPLIER_ADMIN") {
-      throw new HttpError(403, "Chỉ IT Support được gán role SUPPLIER_ADMIN");
     }
   }
   return unique;

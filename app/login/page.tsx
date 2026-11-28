@@ -45,7 +45,7 @@ export default function LoginPage() {
             {busy ? "Đang đăng nhập…" : "Đăng nhập"}
           </button>
           <p style={{ marginTop: 14, textAlign: "center" }}>
-            <Link href="/forgot-password">Quên mật khẩu / quên email đăng nhập?</Link>
+            <Link href="/forgot-password">Quên mật khẩu, chưa có tài khoản? Gửi yêu cầu cho IT Support</Link>
           </p>
         </form>
       </div>

@@ -16,9 +16,13 @@ export interface SessionInfo {
   vendorName?: string;
   /** Công ty thành viên mà NCC của user đang cung cấp. */
   vendorCompanies: string[];
+  /** Ngành hàng của NCC (để đánh dấu buyer phụ trách đúng khi tạo yêu cầu). */
+  vendorCategory?: string;
   companyName?: string;
   companies: CompanyRef[];
   storage: string;
+  /** Số yêu cầu hỗ trợ đang chờ (chỉ tính cho IT Support). */
+  openTickets: number;
 }
 
 type SessionValue = SessionInfo & {

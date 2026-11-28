@@ -1,4 +1,7 @@
+import type { ApproverIssue } from "@/lib/approvalChecks";
 import type { ApprovalRequest, ApprovalStep } from "@/lib/types";
+
+export type { ApproverIssue };
 
 export interface Person {
   id: string;
@@ -18,6 +21,7 @@ export interface ApprovalView extends Omit<ApprovalRequest, "steps"> {
   creator: Person;
   steps: (ApprovalStep & { approver: Person })[];
   nextApprover: (Person & { level: number; label: string }) | null;
+  issues: ApproverIssue[];
 }
 
 export interface WorkflowView {
@@ -62,6 +66,11 @@ export interface OrgNode {
   name: string;
   email: string;
   title?: string;
+  department?: string;
+  accountType: string;
+  managerId?: string;
+  /** false khi node chỉ được giữ lại làm cấp trên của người khớp bộ lọc. */
+  matched: boolean;
   roles: string[];
   categories?: string[];
   status: string;
@@ -78,5 +87,32 @@ export interface OrgGroup {
   subtitle: string;
   kind: "COMPANY" | "VENDOR";
   headcount: number;
+  /** Số người khớp bộ lọc trong nhóm. */
+  matched: number;
   departments: { name: string; headcount: number; roots: OrgNode[] }[];
+}
+
+/** Một người trong sơ đồ tổ chức dạng phẳng (GET /api/org?format=flat). */
+export interface OrgPerson {
+  id: string;
+  name: string;
+  email: string;
+  title?: string;
+  department?: string;
+  accountType: string;
+  companyCode?: string;
+  vendorCode?: string;
+  /** Tên công ty / NCC. */
+  group?: string;
+  roles: string[];
+  categories?: string[];
+  status: string;
+  managerId?: string;
+  managerName?: string;
+  managerEmail?: string;
+  directReports: number;
+  /** Số cấp quản lý phía trên (0 = cấp cao nhất). */
+  level: number;
+  /** Chuỗi báo cáo từ cấp cao nhất tới người này. */
+  path: string[];
 }
