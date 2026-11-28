@@ -1,0 +1,47 @@
+"use client";
+
+import { createContext, useContext, useMemo } from "react";
+import type { PublicUser } from "@/lib/types";
+
+export interface CompanyRef {
+  code: string;
+  shortName: string;
+  sector: string;
+  isHolding: boolean;
+}
+
+export interface SessionInfo {
+  user: PublicUser;
+  permissions: string[];
+  vendorName?: string;
+  /** Công ty thành viên mà NCC của user đang cung cấp. */
+  vendorCompanies: string[];
+  companyName?: string;
+  companies: CompanyRef[];
+  storage: string;
+}
+
+type SessionValue = SessionInfo & {
+  can: (permission: string) => boolean;
+  companyLabel: (code?: string) => string;
+};
+
+const Ctx = createContext<SessionValue | null>(null);
+
+export function SessionProvider({ value, children }: { value: SessionInfo; children: React.ReactNode }) {
+  const memo = useMemo(
+    () => ({
+      ...value,
+      can: (p: string) => value.permissions.includes(p),
+      companyLabel: (code?: string) => value.companies.find((c) => c.code === code)?.shortName ?? code ?? "—",
+    }),
+    [value],
+  );
+  return <Ctx.Provider value={memo}>{children}</Ctx.Provider>;
+}
+
+export function useSession(): SessionValue {
+  const s = useContext(Ctx);
+  if (!s) throw new Error("useSession must be used inside SessionProvider");
+  return s;
+}

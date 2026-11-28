@@ -1,0 +1,4651 @@
+{
+  "version": 3,
+  "companies": [
+    {
+      "code": "VIC",
+      "sapCode": "1000",
+      "shortName": "Vingroup",
+      "name": "Tập đoàn Vingroup",
+      "sector": "Tập đoàn (công ty mẹ)",
+      "isHolding": true,
+      "address": "Hà Nội",
+      "categories": []
+    },
+    {
+      "code": "VHM",
+      "sapCode": "2000",
+      "shortName": "Vinhomes",
+      "name": "Vinhomes",
+      "sector": "Bất động sản",
+      "address": "Hà Nội",
+      "categories": [
+        "Vật liệu xây dựng",
+        "Thiết bị điện - cơ điện (MEP)",
+        "Nội thất",
+        "Cáp & thiết bị điện",
+        "CNTT"
+      ]
+    },
+    {
+      "code": "VFS",
+      "sapCode": "3000",
+      "shortName": "VinFast",
+      "name": "VinFast",
+      "sector": "Sản xuất ô tô, xe máy điện",
+      "address": "Hải Phòng",
+      "categories": [
+        "Linh kiện ô tô",
+        "Pin & điện",
+        "Bao bì - logistics",
+        "Cáp & thiết bị điện",
+        "Bảo hộ lao động - đồng phục"
+      ]
+    },
+    {
+      "code": "VPL",
+      "sapCode": "4000",
+      "shortName": "Vinpearl",
+      "name": "Vinpearl",
+      "sector": "Du lịch, khách sạn, vui chơi giải trí",
+      "address": "Nha Trang, Khánh Hòa",
+      "categories": [
+        "Thực phẩm & đồ uống",
+        "Đồ vải - amenities khách sạn",
+        "Hóa chất & dịch vụ vệ sinh",
+        "Thiết bị điện - cơ điện (MEP)",
+        "Bao bì - logistics"
+      ]
+    },
+    {
+      "code": "VMC",
+      "sapCode": "5000",
+      "shortName": "Vinmec",
+      "name": "Hệ thống Y tế Vinmec",
+      "sector": "Y tế",
+      "address": "Hà Nội",
+      "categories": [
+        "Dược phẩm",
+        "Vật tư - thiết bị y tế",
+        "Đồ vải - amenities khách sạn",
+        "CNTT"
+      ]
+    },
+    {
+      "code": "VSC",
+      "sapCode": "6000",
+      "shortName": "Vinschool",
+      "name": "Hệ thống Giáo dục Vinschool",
+      "sector": "Giáo dục phổ thông",
+      "address": "Hà Nội",
+      "categories": [
+        "Thiết bị giáo dục",
+        "CNTT",
+        "Nội thất",
+        "Thực phẩm & đồ uống"
+      ]
+    },
+    {
+      "code": "VUNI",
+      "sapCode": "6100",
+      "shortName": "VinUni",
+      "name": "Trường Đại học VinUni",
+      "sector": "Giáo dục đại học",
+      "address": "Gia Lâm, Hà Nội",
+      "categories": [
+        "Thiết bị phòng thí nghiệm",
+        "Vật tư - thiết bị y tế",
+        "CNTT",
+        "Thiết bị giáo dục"
+      ]
+    },
+    {
+      "code": "GSM",
+      "sapCode": "7000",
+      "shortName": "Xanh SM",
+      "name": "Xanh SM (GSM)",
+      "sector": "Vận tải - taxi điện",
+      "address": "Hà Nội",
+      "categories": [
+        "Lốp & phụ tùng",
+        "Bảo hộ lao động - đồng phục"
+      ]
+    },
+    {
+      "code": "VGR",
+      "sapCode": "7100",
+      "shortName": "V-Green",
+      "name": "V-Green",
+      "sector": "Hạ tầng trạm sạc xe điện",
+      "address": "Hà Nội",
+      "categories": [
+        "Xây lắp trạm sạc",
+        "Vật liệu xây dựng",
+        "Cáp & thiết bị điện",
+        "Bảo hộ lao động - đồng phục"
+      ]
+    }
+  ],
+  "vendors": [
+    {
+      "code": "V100001",
+      "mst": "0101234567",
+      "name": "Công ty TNHH Thép Minh Phát",
+      "shortName": "Thép Minh Phát",
+      "category": "Vật liệu xây dựng",
+      "companies": [
+        "VHM",
+        "VGR"
+      ],
+      "address": "KCN Phố Nối A, Hưng Yên",
+      "contactName": "Võ Văn Toàn",
+      "contactEmail": "admin@minhphat.example",
+      "phone": "02435661341",
+      "bankName": "VietinBank",
+      "bankAccount": "****6312",
+      "paymentTerm": "Thanh toán 2 đợt 50/50",
+      "since": "2021-03-15",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "V100002",
+      "mst": "0309876543",
+      "name": "Công ty CP Bao Bì Sài Gòn",
+      "shortName": "Bao Bì Sài Gòn",
+      "category": "Bao bì - logistics",
+      "companies": [
+        "VFS",
+        "VPL"
+      ],
+      "address": "KCX Tân Thuận, Quận 7, TP.HCM",
+      "contactName": "Ngô Ngọc Giang",
+      "contactEmail": "contact@baobisg.example",
+      "phone": "02109243008",
+      "bankName": "Vietcombank",
+      "bankAccount": "****7503",
+      "paymentTerm": "Thanh toán 2 đợt 50/50",
+      "since": "2020-08-01",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "V100003",
+      "mst": "0401122334",
+      "name": "Công ty TNHH Hóa Chất Đông Á",
+      "shortName": "Hóa Chất Đông Á",
+      "category": "Hóa chất & dịch vụ vệ sinh",
+      "companies": [
+        "VPL"
+      ],
+      "address": "KCN Liên Chiểu, Đà Nẵng",
+      "contactName": "Trần Hải Toàn",
+      "contactEmail": "sales@dongachem.example",
+      "phone": "02009283894",
+      "bankName": "VPBank",
+      "bankAccount": "****7536",
+      "paymentTerm": "Thanh toán 2 đợt 50/50",
+      "since": "2026-10-20",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "V100004",
+      "mst": "0201555666",
+      "name": "Công ty TNHH Vận Tải Hải Phong",
+      "shortName": "Vận Tải Hải Phong",
+      "category": "Bao bì - logistics",
+      "companies": [
+        "VFS"
+      ],
+      "address": "Quận Ngô Quyền, Hải Phòng",
+      "contactName": "Vũ Thanh Nam",
+      "contactEmail": "info@haiphong-logistics.example",
+      "phone": "02995735189",
+      "bankName": "Vietcombank",
+      "bankAccount": "****8710",
+      "paymentTerm": "45 ngày",
+      "since": "2019-05-10",
+      "status": "BLOCKED"
+    },
+    {
+      "code": "V100005",
+      "mst": "0106789012",
+      "name": "Công ty CP Bê Tông Tân Long",
+      "shortName": "Bê Tông Tân Long",
+      "category": "Vật liệu xây dựng",
+      "companies": [
+        "VHM"
+      ],
+      "address": "Gia Lâm, Hà Nội",
+      "contactName": "Tạ Thanh Hương",
+      "contactEmail": "admin@tanlongconcrete.example",
+      "phone": "02307267770",
+      "bankName": "Vietcombank",
+      "bankAccount": "****2809",
+      "paymentTerm": "Thanh toán 2 đợt 50/50",
+      "since": "2022-01-12",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "V100006",
+      "mst": "0312345098",
+      "name": "Công ty CP Cơ Điện Ánh Dương",
+      "shortName": "Cơ Điện Ánh Dương",
+      "category": "Thiết bị điện - cơ điện (MEP)",
+      "companies": [
+        "VHM",
+        "VPL"
+      ],
+      "address": "Thủ Đức, TP.HCM",
+      "contactName": "Đặng Kim Ngân",
+      "contactEmail": "admin@anhduongmep.example",
+      "phone": "02469784036",
+      "bankName": "ACB",
+      "bankAccount": "****5844",
+      "paymentTerm": "60 ngày",
+      "since": "2020-11-03",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "V100007",
+      "mst": "0108765432",
+      "name": "Công ty TNHH Nội Thất Hoa Sen",
+      "shortName": "Nội Thất Hoa Sen",
+      "category": "Nội thất",
+      "companies": [
+        "VHM",
+        "VSC"
+      ],
+      "address": "Thạch Thất, Hà Nội",
+      "contactName": "Đỗ Thanh Yến",
+      "contactEmail": "admin@hoasenfurniture.example",
+      "phone": "02659163195",
+      "bankName": "BIDV",
+      "bankAccount": "****6077",
+      "paymentTerm": "45 ngày",
+      "since": "2021-07-19",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "V100008",
+      "mst": "0202468135",
+      "name": "Công ty TNHH Linh Kiện Ô Tô Đại Việt",
+      "shortName": "Linh Kiện Ô Tô Đại Việt",
+      "category": "Linh kiện ô tô",
+      "companies": [
+        "VFS"
+      ],
+      "address": "KCN Đình Vũ, Hải Phòng",
+      "contactName": "Trần Minh Phong",
+      "contactEmail": "admin@daivietauto.example",
+      "phone": "02896307393",
+      "bankName": "Vietcombank",
+      "bankAccount": "****8878",
+      "paymentTerm": "30 ngày kể từ ngày nhận hóa đơn hợp lệ",
+      "since": "2019-09-25",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "V100009",
+      "mst": "2300987654",
+      "name": "Công ty CP Cơ Khí Chính Xác Sao Bắc",
+      "shortName": "Cơ Khí Sao Bắc",
+      "category": "Linh kiện ô tô",
+      "companies": [
+        "VFS"
+      ],
+      "address": "KCN Yên Phong, Bắc Ninh",
+      "contactName": "Vũ Hải Quân",
+      "contactEmail": "admin@saobacmech.example",
+      "phone": "02356271174",
+      "bankName": "Vietcombank",
+      "bankAccount": "****0248",
+      "paymentTerm": "30 ngày kể từ ngày nhận hóa đơn hợp lệ",
+      "since": "2020-02-14",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "V100010",
+      "mst": "0105551234",
+      "name": "Công ty CP Cáp Điện Thành Công",
+      "shortName": "Cáp Điện Thành Công",
+      "category": "Cáp & thiết bị điện",
+      "companies": [
+        "VGR",
+        "VFS",
+        "VHM"
+      ],
+      "address": "Đông Anh, Hà Nội",
+      "contactName": "Ngô Thị Mai",
+      "contactEmail": "admin@thanhcongcable.example",
+      "phone": "02000047901",
+      "bankName": "ACB",
+      "bankAccount": "****8698",
+      "paymentTerm": "45 ngày",
+      "since": "2021-04-08",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "V100011",
+      "mst": "0304445566",
+      "name": "Công ty CP Dược Phẩm An Khang",
+      "shortName": "Dược Phẩm An Khang",
+      "category": "Dược phẩm",
+      "companies": [
+        "VMC"
+      ],
+      "address": "Quận 10, TP.HCM",
+      "contactName": "Trịnh Văn Tuấn",
+      "contactEmail": "admin@ankhangpharma.example",
+      "phone": "02867897411",
+      "bankName": "Techcombank",
+      "bankAccount": "****5179",
+      "paymentTerm": "Thanh toán 2 đợt 50/50",
+      "since": "2020-06-30",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "V100012",
+      "mst": "0107778899",
+      "name": "Công ty TNHH Vật Tư Y Tế Phúc An",
+      "shortName": "Vật Tư Y Tế Phúc An",
+      "category": "Vật tư - thiết bị y tế",
+      "companies": [
+        "VMC",
+        "VUNI"
+      ],
+      "address": "Cầu Giấy, Hà Nội",
+      "contactName": "Đinh Thanh Giang",
+      "contactEmail": "admin@phucanmedical.example",
+      "phone": "02468458345",
+      "bankName": "Sacombank",
+      "bankAccount": "****6895",
+      "paymentTerm": "60 ngày",
+      "since": "2021-12-01",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "V100013",
+      "mst": "0109990011",
+      "name": "Công ty CP Thiết Bị Giáo Dục Trí Việt",
+      "shortName": "Thiết Bị Giáo Dục Trí Việt",
+      "category": "Thiết bị giáo dục",
+      "companies": [
+        "VSC",
+        "VUNI"
+      ],
+      "address": "Thanh Xuân, Hà Nội",
+      "contactName": "Phạm Thu Hoa",
+      "contactEmail": "admin@trivietedu.example",
+      "phone": "02393302922",
+      "bankName": "Techcombank",
+      "bankAccount": "****5594",
+      "paymentTerm": "30 ngày kể từ ngày nhận hóa đơn hợp lệ",
+      "since": "2022-05-17",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "V100014",
+      "mst": "4201234321",
+      "name": "Công ty TNHH Dệt May Ngọc Lan",
+      "shortName": "Dệt May Ngọc Lan",
+      "category": "Đồ vải - amenities khách sạn",
+      "companies": [
+        "VPL",
+        "VMC"
+      ],
+      "address": "Diên Khánh, Khánh Hòa",
+      "contactName": "Vũ Ngọc Anh",
+      "contactEmail": "admin@ngoclantextile.example",
+      "phone": "02063629078",
+      "bankName": "ACB",
+      "bankAccount": "****4905",
+      "paymentTerm": "30 ngày kể từ ngày nhận hóa đơn hợp lệ",
+      "since": "2020-03-09",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "V100015",
+      "mst": "4209876123",
+      "name": "Công ty CP Thực Phẩm Sạch Đồng Xanh",
+      "shortName": "Thực Phẩm Đồng Xanh",
+      "category": "Thực phẩm & đồ uống",
+      "companies": [
+        "VPL",
+        "VSC"
+      ],
+      "address": "Cam Lâm, Khánh Hòa",
+      "contactName": "Lý Phương Ngân",
+      "contactEmail": "admin@dongxanhfood.example",
+      "phone": "02676650757",
+      "bankName": "BIDV",
+      "bankAccount": "****9772",
+      "paymentTerm": "45 ngày",
+      "since": "2021-01-22",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "V100016",
+      "mst": "0316543210",
+      "name": "Công ty CP Giải Pháp CNTT Sao Mai",
+      "shortName": "CNTT Sao Mai",
+      "category": "CNTT",
+      "companies": [
+        "VUNI",
+        "VSC",
+        "VMC",
+        "VHM"
+      ],
+      "address": "Quận 3, TP.HCM",
+      "contactName": "Tạ Phương Hương",
+      "contactEmail": "admin@saomaiit.example",
+      "phone": "02069569506",
+      "bankName": "VietinBank",
+      "bankAccount": "****5463",
+      "paymentTerm": "Thanh toán 2 đợt 50/50",
+      "since": "2022-09-05",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "V100017",
+      "mst": "3701112223",
+      "name": "Công ty TNHH Lốp Xe Phương Nam",
+      "shortName": "Lốp Xe Phương Nam",
+      "category": "Lốp & phụ tùng",
+      "companies": [
+        "GSM"
+      ],
+      "address": "Thuận An, Bình Dương",
+      "contactName": "Võ Phương Hà",
+      "contactEmail": "admin@phuongnamtire.example",
+      "phone": "02809436292",
+      "bankName": "Vietcombank",
+      "bankAccount": "****2858",
+      "paymentTerm": "60 ngày",
+      "since": "2023-04-11",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "V100018",
+      "mst": "0103334445",
+      "name": "Công ty TNHH Bảo Hộ Lao Động An Toàn Việt",
+      "shortName": "Bảo Hộ An Toàn Việt",
+      "category": "Bảo hộ lao động - đồng phục",
+      "companies": [
+        "GSM",
+        "VFS",
+        "VGR"
+      ],
+      "address": "Hoàng Mai, Hà Nội",
+      "contactName": "Tạ Thu Quyên",
+      "contactEmail": "admin@antoanviet.example",
+      "phone": "02721664497",
+      "bankName": "Sacombank",
+      "bankAccount": "****9601",
+      "paymentTerm": "60 ngày",
+      "since": "2022-02-28",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "V100019",
+      "mst": "0110002233",
+      "name": "Công ty CP Xây Lắp Điện Năng Xanh",
+      "shortName": "Xây Lắp Điện Năng Xanh",
+      "category": "Xây lắp trạm sạc",
+      "companies": [
+        "VGR"
+      ],
+      "address": "Long Biên, Hà Nội",
+      "contactName": "Hoàng Thị Thảo",
+      "contactEmail": "admin@nangxanh.example",
+      "phone": "02016878993",
+      "bankName": "Vietcombank",
+      "bankAccount": "****9889",
+      "paymentTerm": "45 ngày",
+      "since": "2026-11-02",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "V100020",
+      "mst": "0204445556",
+      "name": "Công ty TNHH Thiết Bị Pin Lithium Bắc Hà",
+      "shortName": "Pin Lithium Bắc Hà",
+      "category": "Pin & điện",
+      "companies": [
+        "VFS"
+      ],
+      "address": "KCN Tràng Duệ, Hải Phòng",
+      "contactName": "Phan Tiến Phong",
+      "contactEmail": "admin@bachabattery.example",
+      "phone": "02046281987",
+      "bankName": "VPBank",
+      "bankAccount": "****4577",
+      "paymentTerm": "60 ngày",
+      "since": "2022-10-10",
+      "status": "ACTIVE"
+    },
+    {
+      "code": "V100021",
+      "mst": "0111234987",
+      "name": "Công ty TNHH Thiết Bị Thí Nghiệm Khoa Nguyên",
+      "shortName": "Thiết Bị Thí Nghiệm Khoa Nguyên",
+      "category": "Thiết bị phòng thí nghiệm",
+      "companies": [
+        "VUNI"
+      ],
+      "address": "Bắc Từ Liêm, Hà Nội",
+      "contactName": "Đỗ Hữu Khánh",
+      "contactEmail": "admin@khoanguyenlab.example",
+      "phone": "02817250888",
+      "bankName": "Vietcombank",
+      "bankAccount": "****0500",
+      "paymentTerm": "60 ngày",
+      "since": "2026-11-18",
+      "status": "ACTIVE"
+    }
+  ],
+  "roles": [
+    {
+      "id": "SUPPLIER_ADMIN",
+      "name": "Admin nhà cung cấp",
+      "description": "Quản lý tài khoản nhân viên NCC và toàn bộ nghiệp vụ của NCC",
+      "scope": "SUPPLIER",
+      "permissions": [
+        "team.manage",
+        "approval.create",
+        "quotation.view",
+        "po.view",
+        "delivery.view",
+        "invoice.view"
+      ]
+    },
+    {
+      "id": "SUPPLIER_SALES",
+      "name": "NCC - Kinh doanh",
+      "description": "Gửi báo giá, xem đơn hàng, cập nhật giao hàng",
+      "scope": "SUPPLIER",
+      "permissions": [
+        "approval.create",
+        "quotation.view",
+        "po.view",
+        "delivery.view"
+      ]
+    },
+    {
+      "id": "SUPPLIER_ACCOUNTANT",
+      "name": "NCC - Kế toán",
+      "description": "Nộp và theo dõi hóa đơn, thanh toán",
+      "scope": "SUPPLIER",
+      "permissions": [
+        "approval.create",
+        "invoice.view"
+      ]
+    },
+    {
+      "id": "BUYER",
+      "name": "Chuyên viên mua hàng (Buyer)",
+      "description": "Phụ trách ngành hàng; duyệt cấp 1 báo giá, điều chỉnh đơn hàng, lịch giao hàng",
+      "scope": "INTERNAL",
+      "permissions": [
+        "approval.create",
+        "approval.approve",
+        "quotation.view",
+        "po.view",
+        "delivery.view"
+      ]
+    },
+    {
+      "id": "PROCUREMENT_MANAGER",
+      "name": "Trưởng phòng Mua hàng",
+      "description": "Duyệt báo giá, điều chỉnh đơn hàng, hợp đồng của công ty",
+      "scope": "INTERNAL",
+      "permissions": [
+        "approval.create",
+        "approval.approve",
+        "quotation.view",
+        "po.view",
+        "delivery.view",
+        "invoice.view"
+      ]
+    },
+    {
+      "id": "WAREHOUSE_MANAGER",
+      "name": "Quản lý kho",
+      "description": "Xác nhận nhập kho, duyệt thay đổi lịch giao hàng",
+      "scope": "INTERNAL",
+      "permissions": [
+        "approval.approve",
+        "delivery.view",
+        "po.view"
+      ]
+    },
+    {
+      "id": "AP_ACCOUNTANT",
+      "name": "Kế toán công nợ",
+      "description": "Đối chiếu hóa đơn với PO và phiếu nhập kho",
+      "scope": "INTERNAL",
+      "permissions": [
+        "approval.approve",
+        "invoice.view",
+        "po.view"
+      ]
+    },
+    {
+      "id": "CHIEF_ACCOUNTANT",
+      "name": "Kế toán trưởng",
+      "description": "Duyệt cuối hóa đơn, thay đổi thông tin thanh toán của NCC",
+      "scope": "INTERNAL",
+      "permissions": [
+        "approval.approve",
+        "invoice.view",
+        "po.view"
+      ]
+    },
+    {
+      "id": "PROCUREMENT_DIRECTOR",
+      "name": "Giám đốc Mua hàng Tập đoàn",
+      "description": "Duyệt cấp cuối hợp đồng nguyên tắc của các công ty thành viên",
+      "scope": "INTERNAL",
+      "permissions": [
+        "approval.approve",
+        "quotation.view",
+        "po.view",
+        "delivery.view",
+        "invoice.view"
+      ]
+    },
+    {
+      "id": "IT_SUPPORT",
+      "name": "IT Support",
+      "description": "Quản trị tài khoản, phân quyền, luồng duyệt, tra cứu vendor SAP",
+      "scope": "INTERNAL",
+      "permissions": [
+        "admin.users",
+        "admin.workflow",
+        "admin.vendors",
+        "admin.audit"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "type": "QUOTATION",
+      "name": "Báo giá",
+      "description": "NCC gửi báo giá theo RFQ của công ty thành viên",
+      "creators": [
+        "SUPPLIER"
+      ],
+      "levels": [
+        {
+          "label": "Buyer phụ trách ngành hàng",
+          "roles": [
+            "BUYER"
+          ],
+          "scope": "COMPANY"
+        },
+        {
+          "label": "Trưởng phòng Mua hàng",
+          "roles": [
+            "PROCUREMENT_MANAGER"
+          ],
+          "scope": "COMPANY"
+        }
+      ]
+    },
+    {
+      "type": "PO_CHANGE",
+      "name": "Điều chỉnh đơn hàng",
+      "description": "Thay đổi số lượng, đơn giá, quy cách trên PO đã phát hành",
+      "creators": [
+        "SUPPLIER",
+        "INTERNAL"
+      ],
+      "levels": [
+        {
+          "label": "Buyer phụ trách ngành hàng",
+          "roles": [
+            "BUYER"
+          ],
+          "scope": "COMPANY"
+        },
+        {
+          "label": "Trưởng phòng Mua hàng",
+          "roles": [
+            "PROCUREMENT_MANAGER"
+          ],
+          "scope": "COMPANY"
+        }
+      ]
+    },
+    {
+      "type": "DELIVERY_SCHEDULE",
+      "name": "Thay đổi lịch giao hàng",
+      "description": "Dời ngày giao, chia đợt giao, đổi kho nhận",
+      "creators": [
+        "SUPPLIER"
+      ],
+      "levels": [
+        {
+          "label": "Buyer phụ trách ngành hàng",
+          "roles": [
+            "BUYER"
+          ],
+          "scope": "COMPANY"
+        },
+        {
+          "label": "Quản lý kho",
+          "roles": [
+            "WAREHOUSE_MANAGER"
+          ],
+          "scope": "COMPANY"
+        }
+      ]
+    },
+    {
+      "type": "INVOICE",
+      "name": "Hóa đơn",
+      "description": "NCC nộp hóa đơn để đối chiếu với PO và phiếu nhập kho",
+      "creators": [
+        "SUPPLIER"
+      ],
+      "levels": [
+        {
+          "label": "Kế toán công nợ",
+          "roles": [
+            "AP_ACCOUNTANT"
+          ],
+          "scope": "COMPANY"
+        },
+        {
+          "label": "Kế toán trưởng",
+          "roles": [
+            "CHIEF_ACCOUNTANT"
+          ],
+          "scope": "COMPANY"
+        }
+      ]
+    },
+    {
+      "type": "CONTRACT",
+      "name": "Hợp đồng nguyên tắc",
+      "description": "Hợp đồng khung năm với NCC, cần duyệt cấp tập đoàn",
+      "creators": [
+        "INTERNAL"
+      ],
+      "levels": [
+        {
+          "label": "Trưởng phòng Mua hàng",
+          "roles": [
+            "PROCUREMENT_MANAGER"
+          ],
+          "scope": "COMPANY"
+        },
+        {
+          "label": "Kế toán trưởng",
+          "roles": [
+            "CHIEF_ACCOUNTANT"
+          ],
+          "scope": "COMPANY"
+        },
+        {
+          "label": "Giám đốc Mua hàng Tập đoàn",
+          "roles": [
+            "PROCUREMENT_DIRECTOR"
+          ],
+          "scope": "GROUP"
+        }
+      ]
+    },
+    {
+      "type": "VENDOR_UPDATE",
+      "name": "Cập nhật thông tin NCC",
+      "description": "Đổi tài khoản ngân hàng, địa chỉ, người liên hệ (thông tin nhạy cảm cần duyệt)",
+      "creators": [
+        "SUPPLIER"
+      ],
+      "levels": [
+        {
+          "label": "Buyer phụ trách ngành hàng",
+          "roles": [
+            "BUYER"
+          ],
+          "scope": "COMPANY"
+        },
+        {
+          "label": "Kế toán trưởng",
+          "roles": [
+            "CHIEF_ACCOUNTANT"
+          ],
+          "scope": "COMPANY"
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "id": "u-admin",
+      "status": "ACTIVE",
+      "email": "admin@vingroup.example",
+      "name": "Quản trị hệ thống",
+      "accountType": "CBNV",
+      "companyCode": "VIC",
+      "title": "Tài khoản quản trị hệ thống",
+      "department": "Ban Công nghệ thông tin",
+      "roles": [
+        "IT_SUPPORT"
+      ],
+      "system": true,
+      "credential": "admin",
+      "createdAt": "2023-01-01T01:00:00.000Z"
+    },
+    {
+      "id": "u-001",
+      "status": "ACTIVE",
+      "email": "it.support@vingroup.example",
+      "name": "Phạm Ngọc Dung",
+      "accountType": "CBNV",
+      "companyCode": "VIC",
+      "title": "Trưởng nhóm IT Support",
+      "department": "Ban Công nghệ thông tin",
+      "phone": "0985474252",
+      "roles": [
+        "IT_SUPPORT"
+      ],
+      "createdAt": "2023-03-01T01:00:00.000Z"
+    },
+    {
+      "id": "u-002",
+      "status": "ACTIVE",
+      "email": "huylt@vingroup.example",
+      "name": "Lê Thanh Huy",
+      "accountType": "CBNV",
+      "companyCode": "VIC",
+      "title": "Chuyên viên IT Support",
+      "department": "Ban Công nghệ thông tin",
+      "phone": "0936569914",
+      "roles": [
+        "IT_SUPPORT"
+      ],
+      "createdAt": "2023-08-14T01:00:00.000Z",
+      "managerId": "u-001"
+    },
+    {
+      "id": "u-003",
+      "status": "ACTIVE",
+      "email": "tuandm@vingroup.example",
+      "name": "Đinh Minh Tuấn",
+      "accountType": "CBNV",
+      "companyCode": "VIC",
+      "title": "Giám đốc Mua hàng Tập đoàn",
+      "department": "Khối Mua hàng Tập đoàn",
+      "phone": "0965184825",
+      "roles": [
+        "PROCUREMENT_DIRECTOR"
+      ],
+      "createdAt": "2023-08-14T01:00:00.000Z"
+    },
+    {
+      "id": "u-004",
+      "status": "ACTIVE",
+      "email": "phucth@vingroup.example",
+      "name": "Trần Hữu Phúc",
+      "accountType": "CBNV",
+      "companyCode": "VIC",
+      "title": "Chuyên viên phân tích mua hàng",
+      "department": "Khối Mua hàng Tập đoàn",
+      "phone": "0950605894",
+      "roles": [],
+      "createdAt": "2026-11-24T01:00:00.000Z",
+      "managerId": "u-003"
+    },
+    {
+      "id": "u-005",
+      "status": "ACTIVE",
+      "email": "thaovk@vinhomes.example",
+      "name": "Vũ Kim Thảo",
+      "accountType": "CBNV",
+      "companyCode": "VHM",
+      "title": "Chuyên viên mua hàng",
+      "department": "Phòng Mua hàng",
+      "phone": "0978360901",
+      "roles": [
+        "BUYER"
+      ],
+      "createdAt": "2023-03-01T01:00:00.000Z",
+      "categories": [
+        "Vật liệu xây dựng"
+      ],
+      "managerId": "u-007"
+    },
+    {
+      "id": "u-006",
+      "status": "ACTIVE",
+      "email": "sonht@vinhomes.example",
+      "name": "Hoàng Tiến Sơn",
+      "accountType": "CBNV",
+      "companyCode": "VHM",
+      "title": "Chuyên viên mua hàng",
+      "department": "Phòng Mua hàng",
+      "phone": "0984948603",
+      "roles": [
+        "BUYER"
+      ],
+      "createdAt": "2024-01-08T01:00:00.000Z",
+      "categories": [
+        "Thiết bị điện - cơ điện (MEP)",
+        "Nội thất",
+        "Cáp & thiết bị điện",
+        "CNTT"
+      ],
+      "managerId": "u-007"
+    },
+    {
+      "id": "u-007",
+      "status": "ACTIVE",
+      "email": "cuongtq@vinhomes.example",
+      "name": "Trịnh Quốc Cường",
+      "accountType": "CBNV",
+      "companyCode": "VHM",
+      "title": "Trưởng phòng Mua hàng",
+      "department": "Phòng Mua hàng",
+      "phone": "0900602623",
+      "roles": [
+        "PROCUREMENT_MANAGER"
+      ],
+      "createdAt": "2023-03-01T01:00:00.000Z",
+      "managerId": "u-003"
+    },
+    {
+      "id": "u-008",
+      "status": "ACTIVE",
+      "email": "vandb@vinhomes.example",
+      "name": "Đỗ Bảo Vân",
+      "accountType": "CBNV",
+      "companyCode": "VHM",
+      "title": "Quản lý kho",
+      "department": "Kho vận",
+      "phone": "0990291975",
+      "roles": [
+        "WAREHOUSE_MANAGER"
+      ],
+      "createdAt": "2024-01-08T01:00:00.000Z"
+    },
+    {
+      "id": "u-009",
+      "status": "ACTIVE",
+      "email": "phucth@vinhomes.example",
+      "name": "Trần Hải Phúc",
+      "accountType": "CBNV",
+      "companyCode": "VHM",
+      "title": "Kế toán công nợ",
+      "department": "Phòng Kế toán",
+      "phone": "0996067290",
+      "roles": [
+        "AP_ACCOUNTANT"
+      ],
+      "createdAt": "2023-08-14T01:00:00.000Z",
+      "managerId": "u-010"
+    },
+    {
+      "id": "u-010",
+      "status": "ACTIVE",
+      "email": "longvv@vinhomes.example",
+      "name": "Võ Văn Long",
+      "accountType": "CBNV",
+      "companyCode": "VHM",
+      "title": "Kế toán trưởng",
+      "department": "Phòng Kế toán",
+      "phone": "0905442621",
+      "roles": [
+        "CHIEF_ACCOUNTANT"
+      ],
+      "createdAt": "2023-03-01T01:00:00.000Z"
+    },
+    {
+      "id": "u-011",
+      "status": "ACTIVE",
+      "email": "quangpq@vinfast.example",
+      "name": "Phạm Quốc Quang",
+      "accountType": "CBNV",
+      "companyCode": "VFS",
+      "title": "Chuyên viên mua hàng",
+      "department": "Phòng Mua hàng",
+      "phone": "0939853489",
+      "roles": [
+        "BUYER"
+      ],
+      "createdAt": "2024-06-17T01:00:00.000Z",
+      "categories": [
+        "Linh kiện ô tô"
+      ],
+      "managerId": "u-013"
+    },
+    {
+      "id": "u-012",
+      "status": "ACTIVE",
+      "email": "namnq@vinfast.example",
+      "name": "Ngô Quốc Nam",
+      "accountType": "CBNV",
+      "companyCode": "VFS",
+      "title": "Chuyên viên mua hàng",
+      "department": "Phòng Mua hàng",
+      "phone": "0946718102",
+      "roles": [
+        "BUYER"
+      ],
+      "createdAt": "2025-02-10T01:00:00.000Z",
+      "categories": [
+        "Pin & điện",
+        "Bao bì - logistics",
+        "Cáp & thiết bị điện",
+        "Bảo hộ lao động - đồng phục"
+      ],
+      "managerId": "u-013"
+    },
+    {
+      "id": "u-013",
+      "status": "ACTIVE",
+      "email": "hunglc@vinfast.example",
+      "name": "Lý Công Hùng",
+      "accountType": "CBNV",
+      "companyCode": "VFS",
+      "title": "Trưởng phòng Mua hàng",
+      "department": "Phòng Mua hàng",
+      "phone": "0992527031",
+      "roles": [
+        "PROCUREMENT_MANAGER"
+      ],
+      "createdAt": "2025-02-10T01:00:00.000Z",
+      "managerId": "u-003"
+    },
+    {
+      "id": "u-014",
+      "status": "ACTIVE",
+      "email": "anhvb@vinfast.example",
+      "name": "Vũ Bảo Anh",
+      "accountType": "CBNV",
+      "companyCode": "VFS",
+      "title": "Quản lý kho",
+      "department": "Kho vận",
+      "phone": "0990579237",
+      "roles": [
+        "WAREHOUSE_MANAGER"
+      ],
+      "createdAt": "2024-01-08T01:00:00.000Z"
+    },
+    {
+      "id": "u-015",
+      "status": "ACTIVE",
+      "email": "lantb@vinfast.example",
+      "name": "Trần Bảo Lan",
+      "accountType": "CBNV",
+      "companyCode": "VFS",
+      "title": "Kế toán công nợ",
+      "department": "Phòng Kế toán",
+      "phone": "0933340939",
+      "roles": [
+        "AP_ACCOUNTANT"
+      ],
+      "createdAt": "2025-02-10T01:00:00.000Z",
+      "managerId": "u-016"
+    },
+    {
+      "id": "u-016",
+      "status": "ACTIVE",
+      "email": "toanvt@vinfast.example",
+      "name": "Võ Thanh Toàn",
+      "accountType": "CBNV",
+      "companyCode": "VFS",
+      "title": "Kế toán trưởng",
+      "department": "Phòng Kế toán",
+      "phone": "0982622022",
+      "roles": [
+        "CHIEF_ACCOUNTANT"
+      ],
+      "createdAt": "2024-01-08T01:00:00.000Z"
+    },
+    {
+      "id": "u-017",
+      "status": "ACTIVE",
+      "email": "cuongnv@vinfast.example",
+      "name": "Ngô Văn Cường",
+      "accountType": "CBNV",
+      "companyCode": "VFS",
+      "title": "Chuyên viên mua hàng (mới)",
+      "department": "Phòng Mua hàng",
+      "phone": "0949614353",
+      "roles": [],
+      "createdAt": "2026-11-25T01:00:00.000Z",
+      "managerId": "u-013"
+    },
+    {
+      "id": "u-018",
+      "status": "ACTIVE",
+      "email": "hapt@vinpearl.example",
+      "name": "Phạm Thanh Hà",
+      "accountType": "CBNV",
+      "companyCode": "VPL",
+      "title": "Chuyên viên mua hàng",
+      "department": "Phòng Mua hàng",
+      "phone": "0957515707",
+      "roles": [
+        "BUYER"
+      ],
+      "createdAt": "2025-02-10T01:00:00.000Z",
+      "categories": [
+        "Thực phẩm & đồ uống"
+      ],
+      "managerId": "u-020"
+    },
+    {
+      "id": "u-019",
+      "status": "ACTIVE",
+      "email": "viettt@vinpearl.example",
+      "name": "Trịnh Tiến Việt",
+      "accountType": "CBNV",
+      "companyCode": "VPL",
+      "title": "Chuyên viên mua hàng",
+      "department": "Phòng Mua hàng",
+      "phone": "0900803254",
+      "roles": [
+        "BUYER"
+      ],
+      "createdAt": "2023-08-14T01:00:00.000Z",
+      "categories": [
+        "Đồ vải - amenities khách sạn",
+        "Hóa chất & dịch vụ vệ sinh",
+        "Thiết bị điện - cơ điện (MEP)",
+        "Bao bì - logistics"
+      ],
+      "managerId": "u-020"
+    },
+    {
+      "id": "u-020",
+      "status": "ACTIVE",
+      "email": "khanhlv@vinpearl.example",
+      "name": "Lê Văn Khánh",
+      "accountType": "CBNV",
+      "companyCode": "VPL",
+      "title": "Trưởng phòng Mua hàng",
+      "department": "Phòng Mua hàng",
+      "phone": "0954228845",
+      "roles": [
+        "PROCUREMENT_MANAGER"
+      ],
+      "createdAt": "2023-03-01T01:00:00.000Z",
+      "managerId": "u-003"
+    },
+    {
+      "id": "u-021",
+      "status": "ACTIVE",
+      "email": "binhvm@vinpearl.example",
+      "name": "Vũ Minh Bình",
+      "accountType": "CBNV",
+      "companyCode": "VPL",
+      "title": "Quản lý kho",
+      "department": "Kho vận",
+      "phone": "0973933020",
+      "roles": [
+        "WAREHOUSE_MANAGER"
+      ],
+      "createdAt": "2023-08-14T01:00:00.000Z"
+    },
+    {
+      "id": "u-022",
+      "status": "ACTIVE",
+      "email": "landp@vinpearl.example",
+      "name": "Đỗ Phương Lan",
+      "accountType": "CBNV",
+      "companyCode": "VPL",
+      "title": "Kế toán công nợ",
+      "department": "Phòng Kế toán",
+      "phone": "0917710072",
+      "roles": [
+        "AP_ACCOUNTANT"
+      ],
+      "createdAt": "2025-02-10T01:00:00.000Z",
+      "managerId": "u-023"
+    },
+    {
+      "id": "u-023",
+      "status": "ACTIVE",
+      "email": "linhpk@vinpearl.example",
+      "name": "Phạm Kim Linh",
+      "accountType": "CBNV",
+      "companyCode": "VPL",
+      "title": "Kế toán trưởng",
+      "department": "Phòng Kế toán",
+      "phone": "0954149169",
+      "roles": [
+        "CHIEF_ACCOUNTANT"
+      ],
+      "createdAt": "2023-08-14T01:00:00.000Z"
+    },
+    {
+      "id": "u-024",
+      "status": "ACTIVE",
+      "email": "hunghd@vinmec.example",
+      "name": "Hồ Đức Hùng",
+      "accountType": "CBNV",
+      "companyCode": "VMC",
+      "title": "Chuyên viên mua hàng",
+      "department": "Phòng Mua hàng",
+      "phone": "0964076441",
+      "roles": [
+        "BUYER"
+      ],
+      "createdAt": "2023-03-01T01:00:00.000Z",
+      "categories": [
+        "Dược phẩm"
+      ],
+      "managerId": "u-026"
+    },
+    {
+      "id": "u-025",
+      "status": "ACTIVE",
+      "email": "thangpm@vinmec.example",
+      "name": "Phan Minh Thắng",
+      "accountType": "CBNV",
+      "companyCode": "VMC",
+      "title": "Chuyên viên mua hàng",
+      "department": "Phòng Mua hàng",
+      "phone": "0930064463",
+      "roles": [
+        "BUYER"
+      ],
+      "createdAt": "2024-01-08T01:00:00.000Z",
+      "categories": [
+        "Vật tư - thiết bị y tế",
+        "Đồ vải - amenities khách sạn",
+        "CNTT"
+      ],
+      "managerId": "u-026"
+    },
+    {
+      "id": "u-026",
+      "status": "ACTIVE",
+      "email": "hatt@vinmec.example",
+      "name": "Trần Thu Hà",
+      "accountType": "CBNV",
+      "companyCode": "VMC",
+      "title": "Trưởng phòng Mua hàng",
+      "department": "Phòng Mua hàng",
+      "phone": "0983626635",
+      "roles": [
+        "PROCUREMENT_MANAGER"
+      ],
+      "createdAt": "2024-01-08T01:00:00.000Z",
+      "managerId": "u-003"
+    },
+    {
+      "id": "u-027",
+      "status": "ACTIVE",
+      "email": "tuanmt@vinmec.example",
+      "name": "Mai Thanh Tuấn",
+      "accountType": "CBNV",
+      "companyCode": "VMC",
+      "title": "Quản lý kho",
+      "department": "Kho vận",
+      "phone": "0968593866",
+      "roles": [
+        "WAREHOUSE_MANAGER"
+      ],
+      "createdAt": "2024-06-17T01:00:00.000Z"
+    },
+    {
+      "id": "u-028",
+      "status": "ACTIVE",
+      "email": "nammq@vinmec.example",
+      "name": "Mai Quốc Nam",
+      "accountType": "CBNV",
+      "companyCode": "VMC",
+      "title": "Kế toán công nợ",
+      "department": "Phòng Kế toán",
+      "phone": "0912732125",
+      "roles": [
+        "AP_ACCOUNTANT"
+      ],
+      "createdAt": "2024-01-08T01:00:00.000Z",
+      "managerId": "u-029"
+    },
+    {
+      "id": "u-029",
+      "status": "ACTIVE",
+      "email": "phongtm@vinmec.example",
+      "name": "Trịnh Minh Phong",
+      "accountType": "CBNV",
+      "companyCode": "VMC",
+      "title": "Kế toán trưởng",
+      "department": "Phòng Kế toán",
+      "phone": "0911250835",
+      "roles": [
+        "CHIEF_ACCOUNTANT"
+      ],
+      "createdAt": "2023-08-14T01:00:00.000Z"
+    },
+    {
+      "id": "u-030",
+      "status": "ACTIVE",
+      "email": "hungph@vinschool.example",
+      "name": "Phạm Hữu Hùng",
+      "accountType": "CBNV",
+      "companyCode": "VSC",
+      "title": "Chuyên viên mua hàng",
+      "department": "Phòng Mua hàng",
+      "phone": "0963856862",
+      "roles": [
+        "BUYER"
+      ],
+      "createdAt": "2025-02-10T01:00:00.000Z",
+      "categories": [
+        "Thiết bị giáo dục",
+        "CNTT"
+      ],
+      "managerId": "u-032"
+    },
+    {
+      "id": "u-031",
+      "status": "ACTIVE",
+      "email": "hanhpt@vinschool.example",
+      "name": "Phạm Thu Hạnh",
+      "accountType": "CBNV",
+      "companyCode": "VSC",
+      "title": "Chuyên viên mua hàng",
+      "department": "Phòng Mua hàng",
+      "phone": "0977188102",
+      "roles": [
+        "BUYER"
+      ],
+      "createdAt": "2024-06-17T01:00:00.000Z",
+      "categories": [
+        "Nội thất",
+        "Thực phẩm & đồ uống"
+      ],
+      "managerId": "u-032"
+    },
+    {
+      "id": "u-032",
+      "status": "ACTIVE",
+      "email": "dungnm@vinschool.example",
+      "name": "Ngô Minh Dung",
+      "accountType": "CBNV",
+      "companyCode": "VSC",
+      "title": "Trưởng phòng Mua hàng",
+      "department": "Phòng Mua hàng",
+      "phone": "0930500869",
+      "roles": [
+        "PROCUREMENT_MANAGER"
+      ],
+      "createdAt": "2024-06-17T01:00:00.000Z",
+      "managerId": "u-003"
+    },
+    {
+      "id": "u-033",
+      "status": "ACTIVE",
+      "email": "hadk@vinschool.example",
+      "name": "Đinh Kim Hà",
+      "accountType": "CBNV",
+      "companyCode": "VSC",
+      "title": "Quản lý kho",
+      "department": "Kho vận",
+      "phone": "0980676696",
+      "roles": [
+        "WAREHOUSE_MANAGER"
+      ],
+      "createdAt": "2024-06-17T01:00:00.000Z"
+    },
+    {
+      "id": "u-034",
+      "status": "ACTIVE",
+      "email": "quangdh@vinschool.example",
+      "name": "Đinh Hữu Quang",
+      "accountType": "CBNV",
+      "companyCode": "VSC",
+      "title": "Kế toán công nợ",
+      "department": "Phòng Kế toán",
+      "phone": "0923173825",
+      "roles": [
+        "AP_ACCOUNTANT"
+      ],
+      "createdAt": "2025-02-10T01:00:00.000Z",
+      "managerId": "u-035"
+    },
+    {
+      "id": "u-035",
+      "status": "ACTIVE",
+      "email": "longnt@vinschool.example",
+      "name": "Nguyễn Tiến Long",
+      "accountType": "CBNV",
+      "companyCode": "VSC",
+      "title": "Kế toán trưởng",
+      "department": "Phòng Kế toán",
+      "phone": "0953184242",
+      "roles": [
+        "CHIEF_ACCOUNTANT"
+      ],
+      "createdAt": "2023-03-01T01:00:00.000Z"
+    },
+    {
+      "id": "u-036",
+      "status": "ACTIVE",
+      "email": "giangtk@vinuni.example",
+      "name": "Trịnh Kim Giang",
+      "accountType": "CBNV",
+      "companyCode": "VUNI",
+      "title": "Chuyên viên mua hàng",
+      "department": "Phòng Mua hàng",
+      "phone": "0921359616",
+      "roles": [
+        "BUYER"
+      ],
+      "createdAt": "2023-03-01T01:00:00.000Z",
+      "categories": [
+        "Thiết bị phòng thí nghiệm",
+        "Vật tư - thiết bị y tế"
+      ],
+      "managerId": "u-038"
+    },
+    {
+      "id": "u-037",
+      "status": "ACTIVE",
+      "email": "thangbh@vinuni.example",
+      "name": "Bùi Hữu Thắng",
+      "accountType": "CBNV",
+      "companyCode": "VUNI",
+      "title": "Chuyên viên mua hàng",
+      "department": "Phòng Mua hàng",
+      "phone": "0919992496",
+      "roles": [
+        "BUYER"
+      ],
+      "createdAt": "2023-03-01T01:00:00.000Z",
+      "categories": [
+        "CNTT",
+        "Thiết bị giáo dục"
+      ],
+      "managerId": "u-038"
+    },
+    {
+      "id": "u-038",
+      "status": "ACTIVE",
+      "email": "dunghq@vinuni.example",
+      "name": "Huỳnh Quốc Dũng",
+      "accountType": "CBNV",
+      "companyCode": "VUNI",
+      "title": "Trưởng phòng Mua hàng",
+      "department": "Phòng Mua hàng",
+      "phone": "0900833087",
+      "roles": [
+        "PROCUREMENT_MANAGER"
+      ],
+      "createdAt": "2023-03-01T01:00:00.000Z",
+      "managerId": "u-003"
+    },
+    {
+      "id": "u-039",
+      "status": "ACTIVE",
+      "email": "trungdc@vinuni.example",
+      "name": "Dương Công Trung",
+      "accountType": "CBNV",
+      "companyCode": "VUNI",
+      "title": "Quản lý kho",
+      "department": "Kho vận",
+      "phone": "0967562671",
+      "roles": [
+        "WAREHOUSE_MANAGER"
+      ],
+      "createdAt": "2024-06-17T01:00:00.000Z"
+    },
+    {
+      "id": "u-040",
+      "status": "ACTIVE",
+      "email": "dunght@vinuni.example",
+      "name": "Hồ Thị Dung",
+      "accountType": "CBNV",
+      "companyCode": "VUNI",
+      "title": "Kế toán công nợ",
+      "department": "Phòng Kế toán",
+      "phone": "0912407106",
+      "roles": [
+        "AP_ACCOUNTANT"
+      ],
+      "createdAt": "2023-03-01T01:00:00.000Z",
+      "managerId": "u-041"
+    },
+    {
+      "id": "u-041",
+      "status": "ACTIVE",
+      "email": "phucdh@vinuni.example",
+      "name": "Dương Hữu Phúc",
+      "accountType": "CBNV",
+      "companyCode": "VUNI",
+      "title": "Kế toán trưởng",
+      "department": "Phòng Kế toán",
+      "phone": "0985720136",
+      "roles": [
+        "CHIEF_ACCOUNTANT"
+      ],
+      "createdAt": "2024-01-08T01:00:00.000Z"
+    },
+    {
+      "id": "u-042",
+      "status": "ACTIVE",
+      "email": "quyentk@xanhsm.example",
+      "name": "Trần Kim Quyên",
+      "accountType": "CBNV",
+      "companyCode": "GSM",
+      "title": "Chuyên viên mua hàng",
+      "department": "Phòng Mua hàng",
+      "phone": "0932078282",
+      "roles": [
+        "BUYER"
+      ],
+      "createdAt": "2024-06-17T01:00:00.000Z",
+      "categories": [
+        "Lốp & phụ tùng"
+      ],
+      "managerId": "u-044"
+    },
+    {
+      "id": "u-043",
+      "status": "ACTIVE",
+      "email": "anvh@xanhsm.example",
+      "name": "Vũ Hải An",
+      "accountType": "CBNV",
+      "companyCode": "GSM",
+      "title": "Chuyên viên mua hàng",
+      "department": "Phòng Mua hàng",
+      "phone": "0913699481",
+      "roles": [
+        "BUYER"
+      ],
+      "createdAt": "2023-08-14T01:00:00.000Z",
+      "categories": [
+        "Bảo hộ lao động - đồng phục"
+      ],
+      "managerId": "u-044"
+    },
+    {
+      "id": "u-044",
+      "status": "ACTIVE",
+      "email": "nhunght@xanhsm.example",
+      "name": "Hồ Thu Nhung",
+      "accountType": "CBNV",
+      "companyCode": "GSM",
+      "title": "Trưởng phòng Mua hàng",
+      "department": "Phòng Mua hàng",
+      "phone": "0999938582",
+      "roles": [
+        "PROCUREMENT_MANAGER"
+      ],
+      "createdAt": "2023-08-14T01:00:00.000Z",
+      "managerId": "u-003"
+    },
+    {
+      "id": "u-045",
+      "status": "ACTIVE",
+      "email": "binhdm@xanhsm.example",
+      "name": "Dương Minh Bình",
+      "accountType": "CBNV",
+      "companyCode": "GSM",
+      "title": "Quản lý kho",
+      "department": "Kho vận",
+      "phone": "0998141633",
+      "roles": [
+        "WAREHOUSE_MANAGER"
+      ],
+      "createdAt": "2024-01-08T01:00:00.000Z"
+    },
+    {
+      "id": "u-046",
+      "status": "ACTIVE",
+      "email": "vannt@xanhsm.example",
+      "name": "Ngô Thị Vân",
+      "accountType": "CBNV",
+      "companyCode": "GSM",
+      "title": "Kế toán công nợ",
+      "department": "Phòng Kế toán",
+      "phone": "0966800696",
+      "roles": [
+        "AP_ACCOUNTANT"
+      ],
+      "createdAt": "2023-03-01T01:00:00.000Z",
+      "managerId": "u-047"
+    },
+    {
+      "id": "u-047",
+      "status": "ACTIVE",
+      "email": "binhpt@xanhsm.example",
+      "name": "Phan Thanh Bình",
+      "accountType": "CBNV",
+      "companyCode": "GSM",
+      "title": "Kế toán trưởng",
+      "department": "Phòng Kế toán",
+      "phone": "0972719093",
+      "roles": [
+        "CHIEF_ACCOUNTANT"
+      ],
+      "createdAt": "2023-03-01T01:00:00.000Z"
+    },
+    {
+      "id": "u-048",
+      "status": "ACTIVE",
+      "email": "dungph@vgreen.example",
+      "name": "Phan Hải Dũng",
+      "accountType": "CBNV",
+      "companyCode": "VGR",
+      "title": "Chuyên viên mua hàng",
+      "department": "Phòng Mua hàng",
+      "phone": "0994566067",
+      "roles": [
+        "BUYER"
+      ],
+      "createdAt": "2025-02-10T01:00:00.000Z",
+      "categories": [
+        "Xây lắp trạm sạc",
+        "Vật liệu xây dựng"
+      ],
+      "managerId": "u-050"
+    },
+    {
+      "id": "u-049",
+      "status": "ACTIVE",
+      "email": "nhungnb@vgreen.example",
+      "name": "Ngô Bảo Nhung",
+      "accountType": "CBNV",
+      "companyCode": "VGR",
+      "title": "Chuyên viên mua hàng",
+      "department": "Phòng Mua hàng",
+      "phone": "0991857414",
+      "roles": [
+        "BUYER"
+      ],
+      "createdAt": "2024-06-17T01:00:00.000Z",
+      "categories": [
+        "Cáp & thiết bị điện",
+        "Bảo hộ lao động - đồng phục"
+      ],
+      "managerId": "u-050"
+    },
+    {
+      "id": "u-050",
+      "status": "ACTIVE",
+      "email": "quyennm@vgreen.example",
+      "name": "Nguyễn Minh Quyên",
+      "accountType": "CBNV",
+      "companyCode": "VGR",
+      "title": "Trưởng phòng Mua hàng",
+      "department": "Phòng Mua hàng",
+      "phone": "0964076175",
+      "roles": [
+        "PROCUREMENT_MANAGER"
+      ],
+      "createdAt": "2023-08-14T01:00:00.000Z",
+      "managerId": "u-003"
+    },
+    {
+      "id": "u-051",
+      "status": "ACTIVE",
+      "email": "trangnp@vgreen.example",
+      "name": "Nguyễn Phương Trang",
+      "accountType": "CBNV",
+      "companyCode": "VGR",
+      "title": "Quản lý kho",
+      "department": "Kho vận",
+      "phone": "0989248363",
+      "roles": [
+        "WAREHOUSE_MANAGER"
+      ],
+      "createdAt": "2024-01-08T01:00:00.000Z"
+    },
+    {
+      "id": "u-052",
+      "status": "ACTIVE",
+      "email": "phuctt@vgreen.example",
+      "name": "Trần Tiến Phúc",
+      "accountType": "CBNV",
+      "companyCode": "VGR",
+      "title": "Kế toán công nợ",
+      "department": "Phòng Kế toán",
+      "phone": "0992063611",
+      "roles": [
+        "AP_ACCOUNTANT"
+      ],
+      "createdAt": "2024-01-08T01:00:00.000Z",
+      "managerId": "u-053"
+    },
+    {
+      "id": "u-053",
+      "status": "ACTIVE",
+      "email": "vietph@vgreen.example",
+      "name": "Phan Hữu Việt",
+      "accountType": "CBNV",
+      "companyCode": "VGR",
+      "title": "Kế toán trưởng",
+      "department": "Phòng Kế toán",
+      "phone": "0966861229",
+      "roles": [
+        "CHIEF_ACCOUNTANT"
+      ],
+      "createdAt": "2023-03-01T01:00:00.000Z"
+    },
+    {
+      "id": "u-054",
+      "status": "ACTIVE",
+      "email": "admin@minhphat.example",
+      "name": "Võ Văn Toàn",
+      "accountType": "NCC",
+      "vendorCode": "V100001",
+      "title": "Đại diện nhà cung cấp",
+      "phone": "0923919597",
+      "roles": [
+        "SUPPLIER_ADMIN"
+      ],
+      "createdAt": "2021-03-15T01:00:00.000Z"
+    },
+    {
+      "id": "u-055",
+      "status": "ACTIVE",
+      "email": "sales@minhphat.example",
+      "name": "Trịnh Thanh Khánh",
+      "accountType": "NV",
+      "vendorCode": "V100001",
+      "title": "Nhân viên kinh doanh",
+      "phone": "0934884330",
+      "roles": [
+        "SUPPLIER_SALES"
+      ],
+      "managerId": "u-054",
+      "createdAt": "2021-03-15T03:00:00.000Z"
+    },
+    {
+      "id": "u-056",
+      "status": "ACTIVE",
+      "email": "ketoan@minhphat.example",
+      "name": "Tạ Hải Quân",
+      "accountType": "NV",
+      "vendorCode": "V100001",
+      "title": "Nhân viên mới",
+      "phone": "0925530333",
+      "roles": [],
+      "managerId": "u-054",
+      "createdAt": "2026-11-25T02:30:00.000Z"
+    },
+    {
+      "id": "u-057",
+      "status": "ACTIVE",
+      "email": "contact@baobisg.example",
+      "name": "Ngô Ngọc Giang",
+      "accountType": "NCC",
+      "vendorCode": "V100002",
+      "title": "Đại diện nhà cung cấp",
+      "phone": "0975472468",
+      "roles": [
+        "SUPPLIER_ADMIN"
+      ],
+      "createdAt": "2020-08-01T01:00:00.000Z"
+    },
+    {
+      "id": "u-058",
+      "status": "ACTIVE",
+      "email": "ngantm@baobisg.example",
+      "name": "Tạ Minh Ngân",
+      "accountType": "NV",
+      "vendorCode": "V100002",
+      "title": "Nhân viên kinh doanh",
+      "phone": "0969690288",
+      "roles": [
+        "SUPPLIER_SALES"
+      ],
+      "managerId": "u-057",
+      "createdAt": "2020-08-01T03:00:00.000Z"
+    },
+    {
+      "id": "u-059",
+      "status": "ACTIVE",
+      "email": "trungmc@baobisg.example",
+      "name": "Mai Công Trung",
+      "accountType": "NV",
+      "vendorCode": "V100002",
+      "title": "Kế toán",
+      "phone": "0911392265",
+      "roles": [
+        "SUPPLIER_ACCOUNTANT"
+      ],
+      "managerId": "u-057",
+      "createdAt": "2020-08-01T03:00:00.000Z"
+    },
+    {
+      "id": "u-060",
+      "status": "ACTIVE",
+      "email": "info@haiphong-logistics.example",
+      "name": "Vũ Thanh Nam",
+      "accountType": "NCC",
+      "vendorCode": "V100004",
+      "title": "Đại diện nhà cung cấp",
+      "phone": "0949671526",
+      "roles": [
+        "SUPPLIER_ADMIN"
+      ],
+      "createdAt": "2019-05-10T01:00:00.000Z"
+    },
+    {
+      "id": "u-061",
+      "status": "ACTIVE",
+      "email": "tuanvd@haiphong-logistics.example",
+      "name": "Võ Đức Tuấn",
+      "accountType": "NV",
+      "vendorCode": "V100004",
+      "title": "Nhân viên kinh doanh",
+      "phone": "0957921382",
+      "roles": [
+        "SUPPLIER_SALES"
+      ],
+      "managerId": "u-060",
+      "createdAt": "2019-05-10T03:00:00.000Z"
+    },
+    {
+      "id": "u-062",
+      "status": "ACTIVE",
+      "email": "admin@tanlongconcrete.example",
+      "name": "Tạ Thanh Hương",
+      "accountType": "NCC",
+      "vendorCode": "V100005",
+      "title": "Đại diện nhà cung cấp",
+      "phone": "0972912589",
+      "roles": [
+        "SUPPLIER_ADMIN"
+      ],
+      "createdAt": "2022-01-12T01:00:00.000Z"
+    },
+    {
+      "id": "u-063",
+      "status": "ACTIVE",
+      "email": "cuongvv@tanlongconcrete.example",
+      "name": "Võ Văn Cường",
+      "accountType": "NV",
+      "vendorCode": "V100005",
+      "title": "Nhân viên kinh doanh",
+      "phone": "0993207705",
+      "roles": [
+        "SUPPLIER_SALES"
+      ],
+      "managerId": "u-062",
+      "createdAt": "2022-01-12T03:00:00.000Z"
+    },
+    {
+      "id": "u-064",
+      "status": "ACTIVE",
+      "email": "linhhm@tanlongconcrete.example",
+      "name": "Huỳnh Minh Linh",
+      "accountType": "NV",
+      "vendorCode": "V100005",
+      "title": "Kế toán",
+      "phone": "0952240447",
+      "roles": [
+        "SUPPLIER_ACCOUNTANT"
+      ],
+      "managerId": "u-062",
+      "createdAt": "2022-01-12T03:00:00.000Z"
+    },
+    {
+      "id": "u-065",
+      "status": "ACTIVE",
+      "email": "admin@anhduongmep.example",
+      "name": "Đặng Kim Ngân",
+      "accountType": "NCC",
+      "vendorCode": "V100006",
+      "title": "Đại diện nhà cung cấp",
+      "phone": "0948075332",
+      "roles": [
+        "SUPPLIER_ADMIN"
+      ],
+      "createdAt": "2020-11-03T01:00:00.000Z"
+    },
+    {
+      "id": "u-066",
+      "status": "ACTIVE",
+      "email": "trangdt@anhduongmep.example",
+      "name": "Đặng Thanh Trang",
+      "accountType": "NV",
+      "vendorCode": "V100006",
+      "title": "Nhân viên kinh doanh",
+      "phone": "0943654949",
+      "roles": [
+        "SUPPLIER_SALES"
+      ],
+      "managerId": "u-065",
+      "createdAt": "2020-11-03T03:00:00.000Z"
+    },
+    {
+      "id": "u-067",
+      "status": "ACTIVE",
+      "email": "toandh@anhduongmep.example",
+      "name": "Đinh Hữu Toàn",
+      "accountType": "NV",
+      "vendorCode": "V100006",
+      "title": "Kế toán",
+      "phone": "0961841569",
+      "roles": [
+        "SUPPLIER_ACCOUNTANT"
+      ],
+      "managerId": "u-065",
+      "createdAt": "2020-11-03T03:00:00.000Z"
+    },
+    {
+      "id": "u-068",
+      "status": "ACTIVE",
+      "email": "thangtc@anhduongmep.example",
+      "name": "Trịnh Công Thắng",
+      "accountType": "NV",
+      "vendorCode": "V100006",
+      "title": "Nhân viên mới",
+      "phone": "0991690527",
+      "roles": [],
+      "managerId": "u-065",
+      "createdAt": "2026-11-25T02:30:00.000Z"
+    },
+    {
+      "id": "u-069",
+      "status": "ACTIVE",
+      "email": "admin@hoasenfurniture.example",
+      "name": "Đỗ Thanh Yến",
+      "accountType": "NCC",
+      "vendorCode": "V100007",
+      "title": "Đại diện nhà cung cấp",
+      "phone": "0906911437",
+      "roles": [
+        "SUPPLIER_ADMIN"
+      ],
+      "createdAt": "2021-07-19T01:00:00.000Z"
+    },
+    {
+      "id": "u-070",
+      "status": "ACTIVE",
+      "email": "namdt@hoasenfurniture.example",
+      "name": "Dương Tiến Nam",
+      "accountType": "NV",
+      "vendorCode": "V100007",
+      "title": "Nhân viên kinh doanh",
+      "phone": "0921935251",
+      "roles": [
+        "SUPPLIER_SALES"
+      ],
+      "managerId": "u-069",
+      "createdAt": "2021-07-19T03:00:00.000Z"
+    },
+    {
+      "id": "u-071",
+      "status": "ACTIVE",
+      "email": "anhhm@hoasenfurniture.example",
+      "name": "Hồ Minh Anh",
+      "accountType": "NV",
+      "vendorCode": "V100007",
+      "title": "Kế toán",
+      "phone": "0980965774",
+      "roles": [
+        "SUPPLIER_ACCOUNTANT"
+      ],
+      "managerId": "u-069",
+      "createdAt": "2021-07-19T03:00:00.000Z"
+    },
+    {
+      "id": "u-072",
+      "status": "ACTIVE",
+      "email": "admin@daivietauto.example",
+      "name": "Trần Minh Phong",
+      "accountType": "NCC",
+      "vendorCode": "V100008",
+      "title": "Đại diện nhà cung cấp",
+      "phone": "0999200406",
+      "roles": [
+        "SUPPLIER_ADMIN"
+      ],
+      "createdAt": "2019-09-25T01:00:00.000Z"
+    },
+    {
+      "id": "u-073",
+      "status": "ACTIVE",
+      "email": "tuanvt@daivietauto.example",
+      "name": "Võ Thanh Tuấn",
+      "accountType": "NV",
+      "vendorCode": "V100008",
+      "title": "Nhân viên kinh doanh",
+      "phone": "0936838687",
+      "roles": [
+        "SUPPLIER_SALES"
+      ],
+      "managerId": "u-072",
+      "createdAt": "2019-09-25T03:00:00.000Z"
+    },
+    {
+      "id": "u-074",
+      "status": "ACTIVE",
+      "email": "quanhm@daivietauto.example",
+      "name": "Hoàng Minh Quân",
+      "accountType": "NV",
+      "vendorCode": "V100008",
+      "title": "Nhân viên kinh doanh",
+      "phone": "0914284164",
+      "roles": [
+        "SUPPLIER_SALES"
+      ],
+      "managerId": "u-072",
+      "createdAt": "2019-09-25T03:00:00.000Z"
+    },
+    {
+      "id": "u-075",
+      "status": "ACTIVE",
+      "email": "huongbt@daivietauto.example",
+      "name": "Bùi Thanh Hương",
+      "accountType": "NV",
+      "vendorCode": "V100008",
+      "title": "Kế toán",
+      "phone": "0972439212",
+      "roles": [
+        "SUPPLIER_ACCOUNTANT"
+      ],
+      "managerId": "u-072",
+      "createdAt": "2019-09-25T03:00:00.000Z"
+    },
+    {
+      "id": "u-076",
+      "status": "ACTIVE",
+      "email": "admin@saobacmech.example",
+      "name": "Vũ Hải Quân",
+      "accountType": "NCC",
+      "vendorCode": "V100009",
+      "title": "Đại diện nhà cung cấp",
+      "phone": "0993950170",
+      "roles": [
+        "SUPPLIER_ADMIN"
+      ],
+      "createdAt": "2020-02-14T01:00:00.000Z"
+    },
+    {
+      "id": "u-077",
+      "status": "ACTIVE",
+      "email": "phucph@saobacmech.example",
+      "name": "Phan Hải Phúc",
+      "accountType": "NV",
+      "vendorCode": "V100009",
+      "title": "Nhân viên kinh doanh",
+      "phone": "0965529661",
+      "roles": [
+        "SUPPLIER_SALES"
+      ],
+      "managerId": "u-076",
+      "createdAt": "2020-02-14T03:00:00.000Z"
+    },
+    {
+      "id": "u-078",
+      "status": "ACTIVE",
+      "email": "ngantp@saobacmech.example",
+      "name": "Trần Phương Ngân",
+      "accountType": "NV",
+      "vendorCode": "V100009",
+      "title": "Kế toán",
+      "phone": "0970026570",
+      "roles": [
+        "SUPPLIER_ACCOUNTANT"
+      ],
+      "managerId": "u-076",
+      "createdAt": "2020-02-14T03:00:00.000Z"
+    },
+    {
+      "id": "u-079",
+      "status": "ACTIVE",
+      "email": "admin@thanhcongcable.example",
+      "name": "Ngô Thị Mai",
+      "accountType": "NCC",
+      "vendorCode": "V100010",
+      "title": "Đại diện nhà cung cấp",
+      "phone": "0991159533",
+      "roles": [
+        "SUPPLIER_ADMIN"
+      ],
+      "createdAt": "2021-04-08T01:00:00.000Z"
+    },
+    {
+      "id": "u-080",
+      "status": "ACTIVE",
+      "email": "tuandt@thanhcongcable.example",
+      "name": "Đỗ Thanh Tuấn",
+      "accountType": "NV",
+      "vendorCode": "V100010",
+      "title": "Nhân viên kinh doanh",
+      "phone": "0995477065",
+      "roles": [
+        "SUPPLIER_SALES"
+      ],
+      "managerId": "u-079",
+      "createdAt": "2021-04-08T03:00:00.000Z"
+    },
+    {
+      "id": "u-081",
+      "status": "ACTIVE",
+      "email": "landt@thanhcongcable.example",
+      "name": "Đặng Thị Lan",
+      "accountType": "NV",
+      "vendorCode": "V100010",
+      "title": "Kế toán",
+      "phone": "0924082648",
+      "roles": [
+        "SUPPLIER_ACCOUNTANT"
+      ],
+      "managerId": "u-079",
+      "createdAt": "2021-04-08T03:00:00.000Z"
+    },
+    {
+      "id": "u-082",
+      "status": "ACTIVE",
+      "email": "admin@ankhangpharma.example",
+      "name": "Trịnh Văn Tuấn",
+      "accountType": "NCC",
+      "vendorCode": "V100011",
+      "title": "Đại diện nhà cung cấp",
+      "phone": "0921024526",
+      "roles": [
+        "SUPPLIER_ADMIN"
+      ],
+      "createdAt": "2020-06-30T01:00:00.000Z"
+    },
+    {
+      "id": "u-083",
+      "status": "ACTIVE",
+      "email": "hungdv@ankhangpharma.example",
+      "name": "Đinh Văn Hùng",
+      "accountType": "NV",
+      "vendorCode": "V100011",
+      "title": "Nhân viên kinh doanh",
+      "phone": "0956098845",
+      "roles": [
+        "SUPPLIER_SALES"
+      ],
+      "managerId": "u-082",
+      "createdAt": "2020-06-30T03:00:00.000Z"
+    },
+    {
+      "id": "u-084",
+      "status": "ACTIVE",
+      "email": "thangnt@ankhangpharma.example",
+      "name": "Ngô Thanh Thắng",
+      "accountType": "NV",
+      "vendorCode": "V100011",
+      "title": "Kế toán",
+      "phone": "0949115938",
+      "roles": [
+        "SUPPLIER_ACCOUNTANT"
+      ],
+      "managerId": "u-082",
+      "createdAt": "2020-06-30T03:00:00.000Z"
+    },
+    {
+      "id": "u-085",
+      "status": "ACTIVE",
+      "email": "admin@phucanmedical.example",
+      "name": "Đinh Thanh Giang",
+      "accountType": "NCC",
+      "vendorCode": "V100012",
+      "title": "Đại diện nhà cung cấp",
+      "phone": "0908387596",
+      "roles": [
+        "SUPPLIER_ADMIN"
+      ],
+      "createdAt": "2021-12-01T01:00:00.000Z"
+    },
+    {
+      "id": "u-086",
+      "status": "ACTIVE",
+      "email": "nambc@phucanmedical.example",
+      "name": "Bùi Công Nam",
+      "accountType": "NV",
+      "vendorCode": "V100012",
+      "title": "Nhân viên kinh doanh",
+      "phone": "0945909923",
+      "roles": [
+        "SUPPLIER_SALES"
+      ],
+      "managerId": "u-085",
+      "createdAt": "2021-12-01T03:00:00.000Z"
+    },
+    {
+      "id": "u-087",
+      "status": "ACTIVE",
+      "email": "toanhq@phucanmedical.example",
+      "name": "Hoàng Quốc Toàn",
+      "accountType": "NV",
+      "vendorCode": "V100012",
+      "title": "Kế toán",
+      "phone": "0980807110",
+      "roles": [
+        "SUPPLIER_ACCOUNTANT"
+      ],
+      "managerId": "u-085",
+      "createdAt": "2021-12-01T03:00:00.000Z"
+    },
+    {
+      "id": "u-088",
+      "status": "ACTIVE",
+      "email": "admin@trivietedu.example",
+      "name": "Phạm Thu Hoa",
+      "accountType": "NCC",
+      "vendorCode": "V100013",
+      "title": "Đại diện nhà cung cấp",
+      "phone": "0993096980",
+      "roles": [
+        "SUPPLIER_ADMIN"
+      ],
+      "createdAt": "2022-05-17T01:00:00.000Z"
+    },
+    {
+      "id": "u-089",
+      "status": "ACTIVE",
+      "email": "lanpt@trivietedu.example",
+      "name": "Phan Thu Lan",
+      "accountType": "NV",
+      "vendorCode": "V100013",
+      "title": "Nhân viên kinh doanh",
+      "phone": "0979224735",
+      "roles": [
+        "SUPPLIER_SALES"
+      ],
+      "managerId": "u-088",
+      "createdAt": "2022-05-17T03:00:00.000Z"
+    },
+    {
+      "id": "u-090",
+      "status": "ACTIVE",
+      "email": "lanlp@trivietedu.example",
+      "name": "Lê Phương Lan",
+      "accountType": "NV",
+      "vendorCode": "V100013",
+      "title": "Kế toán",
+      "phone": "0944132532",
+      "roles": [
+        "SUPPLIER_ACCOUNTANT"
+      ],
+      "managerId": "u-088",
+      "createdAt": "2022-05-17T03:00:00.000Z"
+    },
+    {
+      "id": "u-091",
+      "status": "ACTIVE",
+      "email": "admin@ngoclantextile.example",
+      "name": "Vũ Ngọc Anh",
+      "accountType": "NCC",
+      "vendorCode": "V100014",
+      "title": "Đại diện nhà cung cấp",
+      "phone": "0987380355",
+      "roles": [
+        "SUPPLIER_ADMIN"
+      ],
+      "createdAt": "2020-03-09T01:00:00.000Z"
+    },
+    {
+      "id": "u-092",
+      "status": "ACTIVE",
+      "email": "anhlt@ngoclantextile.example",
+      "name": "Lý Thanh Anh",
+      "accountType": "NV",
+      "vendorCode": "V100014",
+      "title": "Nhân viên kinh doanh",
+      "phone": "0969671646",
+      "roles": [
+        "SUPPLIER_SALES"
+      ],
+      "managerId": "u-091",
+      "createdAt": "2020-03-09T03:00:00.000Z"
+    },
+    {
+      "id": "u-093",
+      "status": "ACTIVE",
+      "email": "huongpn@ngoclantextile.example",
+      "name": "Phan Ngọc Hương",
+      "accountType": "NV",
+      "vendorCode": "V100014",
+      "title": "Kế toán",
+      "phone": "0959705672",
+      "roles": [
+        "SUPPLIER_ACCOUNTANT"
+      ],
+      "managerId": "u-091",
+      "createdAt": "2020-03-09T03:00:00.000Z"
+    },
+    {
+      "id": "u-094",
+      "status": "ACTIVE",
+      "email": "admin@dongxanhfood.example",
+      "name": "Lý Phương Ngân",
+      "accountType": "NCC",
+      "vendorCode": "V100015",
+      "title": "Đại diện nhà cung cấp",
+      "phone": "0910907496",
+      "roles": [
+        "SUPPLIER_ADMIN"
+      ],
+      "createdAt": "2021-01-22T01:00:00.000Z"
+    },
+    {
+      "id": "u-095",
+      "status": "ACTIVE",
+      "email": "anhdb@dongxanhfood.example",
+      "name": "Đỗ Bảo Anh",
+      "accountType": "NV",
+      "vendorCode": "V100015",
+      "title": "Nhân viên kinh doanh",
+      "phone": "0997992782",
+      "roles": [
+        "SUPPLIER_SALES"
+      ],
+      "managerId": "u-094",
+      "createdAt": "2021-01-22T03:00:00.000Z"
+    },
+    {
+      "id": "u-096",
+      "status": "ACTIVE",
+      "email": "giangvt@dongxanhfood.example",
+      "name": "Vũ Thu Giang",
+      "accountType": "NV",
+      "vendorCode": "V100015",
+      "title": "Kế toán",
+      "phone": "0957306233",
+      "roles": [
+        "SUPPLIER_ACCOUNTANT"
+      ],
+      "managerId": "u-094",
+      "createdAt": "2021-01-22T03:00:00.000Z"
+    },
+    {
+      "id": "u-097",
+      "status": "ACTIVE",
+      "email": "longdh@dongxanhfood.example",
+      "name": "Đinh Hữu Long",
+      "accountType": "NV",
+      "vendorCode": "V100015",
+      "title": "Nhân viên mới",
+      "phone": "0960145139",
+      "roles": [],
+      "managerId": "u-094",
+      "createdAt": "2026-11-25T02:30:00.000Z"
+    },
+    {
+      "id": "u-098",
+      "status": "ACTIVE",
+      "email": "admin@saomaiit.example",
+      "name": "Tạ Phương Hương",
+      "accountType": "NCC",
+      "vendorCode": "V100016",
+      "title": "Đại diện nhà cung cấp",
+      "phone": "0960109191",
+      "roles": [
+        "SUPPLIER_ADMIN"
+      ],
+      "createdAt": "2022-09-05T01:00:00.000Z"
+    },
+    {
+      "id": "u-099",
+      "status": "ACTIVE",
+      "email": "anpd@saomaiit.example",
+      "name": "Phan Đức An",
+      "accountType": "NV",
+      "vendorCode": "V100016",
+      "title": "Nhân viên kinh doanh",
+      "phone": "0964967873",
+      "roles": [
+        "SUPPLIER_SALES"
+      ],
+      "managerId": "u-098",
+      "createdAt": "2022-09-05T03:00:00.000Z"
+    },
+    {
+      "id": "u-100",
+      "status": "ACTIVE",
+      "email": "anhtt@saomaiit.example",
+      "name": "Trịnh Thị Anh",
+      "accountType": "NV",
+      "vendorCode": "V100016",
+      "title": "Kế toán",
+      "phone": "0949667985",
+      "roles": [
+        "SUPPLIER_ACCOUNTANT"
+      ],
+      "managerId": "u-098",
+      "createdAt": "2022-09-05T03:00:00.000Z"
+    },
+    {
+      "id": "u-101",
+      "status": "ACTIVE",
+      "email": "admin@phuongnamtire.example",
+      "name": "Võ Phương Hà",
+      "accountType": "NCC",
+      "vendorCode": "V100017",
+      "title": "Đại diện nhà cung cấp",
+      "phone": "0922513138",
+      "roles": [
+        "SUPPLIER_ADMIN"
+      ],
+      "createdAt": "2023-04-11T01:00:00.000Z"
+    },
+    {
+      "id": "u-102",
+      "status": "ACTIVE",
+      "email": "dungmd@phuongnamtire.example",
+      "name": "Mai Đức Dũng",
+      "accountType": "NV",
+      "vendorCode": "V100017",
+      "title": "Nhân viên kinh doanh",
+      "phone": "0962861134",
+      "roles": [
+        "SUPPLIER_SALES"
+      ],
+      "managerId": "u-101",
+      "createdAt": "2023-04-11T03:00:00.000Z"
+    },
+    {
+      "id": "u-103",
+      "status": "ACTIVE",
+      "email": "toanmt@phuongnamtire.example",
+      "name": "Mai Thanh Toàn",
+      "accountType": "NV",
+      "vendorCode": "V100017",
+      "title": "Kế toán",
+      "phone": "0959896454",
+      "roles": [
+        "SUPPLIER_ACCOUNTANT"
+      ],
+      "managerId": "u-101",
+      "createdAt": "2023-04-11T03:00:00.000Z"
+    },
+    {
+      "id": "u-104",
+      "status": "ACTIVE",
+      "email": "admin@antoanviet.example",
+      "name": "Tạ Thu Quyên",
+      "accountType": "NCC",
+      "vendorCode": "V100018",
+      "title": "Đại diện nhà cung cấp",
+      "phone": "0952403913",
+      "roles": [
+        "SUPPLIER_ADMIN"
+      ],
+      "createdAt": "2022-02-28T01:00:00.000Z"
+    },
+    {
+      "id": "u-105",
+      "status": "ACTIVE",
+      "email": "trangpt@antoanviet.example",
+      "name": "Phan Thanh Trang",
+      "accountType": "NV",
+      "vendorCode": "V100018",
+      "title": "Nhân viên kinh doanh",
+      "phone": "0913316949",
+      "roles": [
+        "SUPPLIER_SALES"
+      ],
+      "managerId": "u-104",
+      "createdAt": "2022-02-28T03:00:00.000Z"
+    },
+    {
+      "id": "u-106",
+      "status": "ACTIVE",
+      "email": "phucdt@antoanviet.example",
+      "name": "Đinh Thanh Phúc",
+      "accountType": "NV",
+      "vendorCode": "V100018",
+      "title": "Kế toán",
+      "phone": "0941184668",
+      "roles": [
+        "SUPPLIER_ACCOUNTANT"
+      ],
+      "managerId": "u-104",
+      "createdAt": "2022-02-28T03:00:00.000Z"
+    },
+    {
+      "id": "u-107",
+      "status": "LOCKED",
+      "email": "admin@bachabattery.example",
+      "name": "Phan Tiến Phong",
+      "accountType": "NCC",
+      "vendorCode": "V100020",
+      "title": "Đại diện nhà cung cấp",
+      "phone": "0949031116",
+      "roles": [
+        "SUPPLIER_ADMIN"
+      ],
+      "createdAt": "2022-10-10T01:00:00.000Z"
+    },
+    {
+      "id": "u-108",
+      "status": "ACTIVE",
+      "email": "binhdv@bachabattery.example",
+      "name": "Đỗ Văn Bình",
+      "accountType": "NV",
+      "vendorCode": "V100020",
+      "title": "Nhân viên kinh doanh",
+      "phone": "0920157141",
+      "roles": [
+        "SUPPLIER_SALES"
+      ],
+      "managerId": "u-107",
+      "createdAt": "2022-10-10T03:00:00.000Z"
+    }
+  ],
+  "approvals": [
+    {
+      "id": "a-001",
+      "code": "YC-0001",
+      "type": "CONTRACT",
+      "companyCode": "VFS",
+      "title": "Hợp đồng khung cáp điện hạ thế nhà máy Hải Phòng năm 2027",
+      "reference": "HĐNT-VFS-2027-015",
+      "amount": 12600000000,
+      "vendorCode": "V100010",
+      "createdBy": "u-012",
+      "createdAt": "2026-10-28T02:00:00.000Z",
+      "status": "APPROVED",
+      "currentLevel": 3,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Trưởng phòng Mua hàng",
+          "approverId": "u-013",
+          "status": "APPROVED",
+          "decidedAt": "2026-10-28T16:00:00.000Z",
+          "comment": "Điều khoản thanh toán phù hợp"
+        },
+        {
+          "level": 2,
+          "label": "Kế toán trưởng",
+          "approverId": "u-016",
+          "status": "APPROVED",
+          "decidedAt": "2026-10-29T01:00:00.000Z",
+          "comment": "Đồng ý"
+        },
+        {
+          "level": 3,
+          "label": "Giám đốc Mua hàng Tập đoàn",
+          "approverId": "u-003",
+          "status": "APPROVED",
+          "decidedAt": "2026-10-30T10:00:00.000Z",
+          "comment": "Điều khoản thanh toán phù hợp"
+        }
+      ]
+    },
+    {
+      "id": "a-002",
+      "code": "YC-0002",
+      "type": "QUOTATION",
+      "companyCode": "VSC",
+      "title": "Báo giá bàn ghế học sinh tiểu học chống gù",
+      "reference": "RFQ-VSC-2026-0188",
+      "amount": 4230000000,
+      "items": [
+        {
+          "name": "Bộ bàn ghế điều chỉnh độ cao",
+          "quantity": 1800,
+          "unit": "bộ",
+          "unitPrice": 2350000
+        }
+      ],
+      "vendorCode": "V100007",
+      "createdBy": "u-070",
+      "createdAt": "2026-10-30T02:00:00.000Z",
+      "status": "APPROVED",
+      "currentLevel": 2,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Buyer phụ trách ngành hàng",
+          "approverId": "u-031",
+          "status": "APPROVED",
+          "decidedAt": "2026-10-30T09:00:00.000Z",
+          "comment": "Đồng ý, chuyển cấp tiếp theo"
+        },
+        {
+          "level": 2,
+          "label": "Trưởng phòng Mua hàng",
+          "approverId": "u-032",
+          "status": "APPROVED",
+          "decidedAt": "2026-10-30T20:00:00.000Z",
+          "comment": "Đồng ý, chuyển cấp tiếp theo"
+        }
+      ]
+    },
+    {
+      "id": "a-003",
+      "code": "YC-0003",
+      "type": "INVOICE",
+      "companyCode": "VGR",
+      "title": "Hóa đơn 0000690 – bảo hộ lao động đội thi công",
+      "reference": "HĐ 0000690 / PO 4500801155",
+      "amount": 344000000,
+      "items": [
+        {
+          "name": "Mũ bảo hộ",
+          "quantity": 800,
+          "unit": "cái",
+          "unitPrice": 85000
+        },
+        {
+          "name": "Dây đai an toàn toàn thân",
+          "quantity": 400,
+          "unit": "bộ",
+          "unitPrice": 690000
+        }
+      ],
+      "vendorCode": "V100018",
+      "createdBy": "u-106",
+      "createdAt": "2026-11-02T02:00:00.000Z",
+      "status": "APPROVED",
+      "currentLevel": 2,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Kế toán công nợ",
+          "approverId": "u-052",
+          "status": "APPROVED",
+          "decidedAt": "2026-11-03T12:00:00.000Z",
+          "comment": "Đã đối chiếu, khớp PO và phiếu nhập kho"
+        },
+        {
+          "level": 2,
+          "label": "Kế toán trưởng",
+          "approverId": "u-053",
+          "status": "APPROVED",
+          "decidedAt": "2026-11-05T06:00:00.000Z",
+          "comment": "Đã đối chiếu, khớp PO và phiếu nhập kho"
+        }
+      ]
+    },
+    {
+      "id": "a-004",
+      "code": "YC-0004",
+      "type": "PO_CHANGE",
+      "companyCode": "VFS",
+      "title": "Tăng số lượng PO 4500234411 thêm 2.000 bộ ghế VF 5",
+      "reference": "PO 4500234411",
+      "amount": 10400000000,
+      "items": [
+        {
+          "name": "Cụm ghế VF 5 (bổ sung)",
+          "quantity": 2000,
+          "unit": "bộ",
+          "unitPrice": 5200000
+        }
+      ],
+      "vendorCode": "V100008",
+      "createdBy": "u-072",
+      "createdAt": "2026-11-03T02:20:00.000Z",
+      "status": "APPROVED",
+      "currentLevel": 2,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Buyer phụ trách ngành hàng",
+          "approverId": "u-011",
+          "status": "APPROVED",
+          "decidedAt": "2026-11-04T16:20:00.000Z"
+        },
+        {
+          "level": 2,
+          "label": "Trưởng phòng Mua hàng",
+          "approverId": "u-013",
+          "status": "APPROVED",
+          "decidedAt": "2026-11-05T04:20:00.000Z",
+          "comment": "Đã kiểm tra nhu cầu sản xuất, đồng ý"
+        }
+      ]
+    },
+    {
+      "id": "a-005",
+      "code": "YC-0005",
+      "type": "INVOICE",
+      "companyCode": "VPL",
+      "title": "Hóa đơn 0001302 – bảo trì hệ thống điều hòa khu vui chơi",
+      "reference": "HĐ 0001302 / PO 4500405120",
+      "amount": 235000000,
+      "items": [
+        {
+          "name": "Bảo trì chiller quý 4",
+          "quantity": 1,
+          "unit": "gói",
+          "unitPrice": 235000000
+        }
+      ],
+      "vendorCode": "V100006",
+      "createdBy": "u-067",
+      "createdAt": "2026-11-05T02:40:00.000Z",
+      "status": "APPROVED",
+      "currentLevel": 2,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Kế toán công nợ",
+          "approverId": "u-022",
+          "status": "APPROVED",
+          "decidedAt": "2026-11-06T10:40:00.000Z",
+          "comment": "Đồng ý thanh toán"
+        },
+        {
+          "level": 2,
+          "label": "Kế toán trưởng",
+          "approverId": "u-023",
+          "status": "APPROVED",
+          "decidedAt": "2026-11-07T12:40:00.000Z",
+          "comment": "Đã đối chiếu, khớp PO và phiếu nhập kho"
+        }
+      ]
+    },
+    {
+      "id": "a-006",
+      "code": "YC-0006",
+      "type": "INVOICE",
+      "companyCode": "VUNI",
+      "title": "Hóa đơn 0000877 – thiết bị thực hành vật lý",
+      "reference": "HĐ 0000877 / PO 4500650310",
+      "amount": 555000000,
+      "items": [
+        {
+          "name": "Bộ thí nghiệm quang học",
+          "quantity": 30,
+          "unit": "bộ",
+          "unitPrice": 18500000
+        }
+      ],
+      "vendorCode": "V100013",
+      "createdBy": "u-090",
+      "createdAt": "2026-11-06T08:00:00.000Z",
+      "status": "APPROVED",
+      "currentLevel": 2,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Kế toán công nợ",
+          "approverId": "u-040",
+          "status": "APPROVED",
+          "decidedAt": "2026-11-08T02:00:00.000Z"
+        },
+        {
+          "level": 2,
+          "label": "Kế toán trưởng",
+          "approverId": "u-041",
+          "status": "APPROVED",
+          "decidedAt": "2026-11-09T01:00:00.000Z",
+          "comment": "Đã đối chiếu, khớp PO và phiếu nhập kho"
+        }
+      ]
+    },
+    {
+      "id": "a-007",
+      "code": "YC-0007",
+      "type": "INVOICE",
+      "companyCode": "VMC",
+      "title": "Hóa đơn 0000415 – đồng phục y bác sĩ",
+      "reference": "HĐ 0000415 / PO 4500502019",
+      "amount": 1440000000,
+      "items": [
+        {
+          "name": "Bộ blouse bác sĩ",
+          "quantity": 1200,
+          "unit": "bộ",
+          "unitPrice": 420000
+        },
+        {
+          "name": "Bộ đồng phục điều dưỡng",
+          "quantity": 2600,
+          "unit": "bộ",
+          "unitPrice": 360000
+        }
+      ],
+      "vendorCode": "V100014",
+      "createdBy": "u-093",
+      "createdAt": "2026-11-07T07:00:00.000Z",
+      "status": "APPROVED",
+      "currentLevel": 2,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Kế toán công nợ",
+          "approverId": "u-028",
+          "status": "APPROVED",
+          "decidedAt": "2026-11-07T20:00:00.000Z",
+          "comment": "Đồng ý thanh toán"
+        },
+        {
+          "level": 2,
+          "label": "Kế toán trưởng",
+          "approverId": "u-029",
+          "status": "APPROVED",
+          "decidedAt": "2026-11-08T08:00:00.000Z",
+          "comment": "Đồng ý thanh toán"
+        }
+      ]
+    },
+    {
+      "id": "a-008",
+      "code": "YC-0008",
+      "type": "QUOTATION",
+      "companyCode": "VFS",
+      "title": "Báo giá đồng phục và giày bảo hộ công nhân xưởng lắp ráp",
+      "reference": "RFQ-VFS-2026-1031",
+      "amount": 5430000000,
+      "items": [
+        {
+          "name": "Bộ đồng phục kỹ thuật",
+          "quantity": 6000,
+          "unit": "bộ",
+          "unitPrice": 385000
+        },
+        {
+          "name": "Giày bảo hộ S3",
+          "quantity": 6000,
+          "unit": "đôi",
+          "unitPrice": 520000
+        }
+      ],
+      "vendorCode": "V100018",
+      "createdBy": "u-105",
+      "createdAt": "2026-11-08T03:00:00.000Z",
+      "status": "REJECTED",
+      "currentLevel": 2,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Buyer phụ trách ngành hàng",
+          "approverId": "u-012",
+          "status": "APPROVED",
+          "decidedAt": "2026-11-08T11:00:00.000Z",
+          "comment": "Đồng ý"
+        },
+        {
+          "level": 2,
+          "label": "Trưởng phòng Mua hàng",
+          "approverId": "u-013",
+          "status": "REJECTED",
+          "decidedAt": "2026-11-09T11:00:00.000Z",
+          "comment": "Giá giày bảo hộ cao hơn 12% so với kỳ trước, đề nghị đàm phán lại."
+        }
+      ]
+    },
+    {
+      "id": "a-009",
+      "code": "YC-0009",
+      "type": "DELIVERY_SCHEDULE",
+      "companyCode": "VHM",
+      "title": "Lùi lịch giao thép D25 sang 12/12 do tàu nhập phôi trễ",
+      "reference": "PO 4500123456",
+      "amount": 0,
+      "note": "Đợt 1 vẫn giao đúng hạn 30/11.",
+      "vendorCode": "V100001",
+      "createdBy": "u-054",
+      "createdAt": "2026-11-10T03:30:00.000Z",
+      "status": "APPROVED",
+      "currentLevel": 2,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Buyer phụ trách ngành hàng",
+          "approverId": "u-005",
+          "status": "APPROVED",
+          "decidedAt": "2026-11-11T02:30:00.000Z"
+        },
+        {
+          "level": 2,
+          "label": "Quản lý kho",
+          "approverId": "u-008",
+          "status": "APPROVED",
+          "decidedAt": "2026-11-12T12:30:00.000Z",
+          "comment": "Đồng ý"
+        }
+      ]
+    },
+    {
+      "id": "a-010",
+      "code": "YC-0010",
+      "type": "INVOICE",
+      "companyCode": "GSM",
+      "title": "Hóa đơn 0001455 – lốp xe đợt 3",
+      "reference": "HĐ 0001455 / PO 4500702210",
+      "amount": 4875000000,
+      "items": [
+        {
+          "name": "Lốp 215/55R17",
+          "quantity": 2500,
+          "unit": "chiếc",
+          "unitPrice": 1950000
+        }
+      ],
+      "vendorCode": "V100017",
+      "createdBy": "u-103",
+      "createdAt": "2026-11-11T03:30:00.000Z",
+      "status": "REJECTED",
+      "currentLevel": 2,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Kế toán công nợ",
+          "approverId": "u-046",
+          "status": "APPROVED",
+          "decidedAt": "2026-11-11T16:30:00.000Z",
+          "comment": "Đồng ý thanh toán"
+        },
+        {
+          "level": 2,
+          "label": "Kế toán trưởng",
+          "approverId": "u-047",
+          "status": "REJECTED",
+          "decidedAt": "2026-11-13T12:30:00.000Z",
+          "comment": "Đơn giá trên hóa đơn chưa áp dụng chiết khấu 3% theo hợp đồng nguyên tắc."
+        }
+      ]
+    },
+    {
+      "id": "a-011",
+      "code": "YC-0011",
+      "type": "CONTRACT",
+      "companyCode": "VHM",
+      "title": "Hợp đồng nguyên tắc nội thất bàn giao căn hộ năm 2027",
+      "reference": "HĐNT-VHM-2027-007",
+      "amount": 38500000000,
+      "note": "Áp dụng cho các dự án Vinhomes miền Bắc.",
+      "vendorCode": "V100007",
+      "createdBy": "u-006",
+      "createdAt": "2026-11-12T02:00:00.000Z",
+      "status": "PENDING",
+      "currentLevel": 3,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Trưởng phòng Mua hàng",
+          "approverId": "u-007",
+          "status": "APPROVED",
+          "decidedAt": "2026-11-13T17:00:00.000Z",
+          "comment": "Điều khoản thanh toán phù hợp"
+        },
+        {
+          "level": 2,
+          "label": "Kế toán trưởng",
+          "approverId": "u-010",
+          "status": "APPROVED",
+          "decidedAt": "2026-11-15T10:00:00.000Z",
+          "comment": "Đồng ý"
+        },
+        {
+          "level": 3,
+          "label": "Giám đốc Mua hàng Tập đoàn",
+          "approverId": "u-003",
+          "status": "PENDING"
+        }
+      ]
+    },
+    {
+      "id": "a-012",
+      "code": "YC-0012",
+      "type": "INVOICE",
+      "companyCode": "VPL",
+      "title": "Hóa đơn 0000951 – túi giấy và hộp quà lưu niệm",
+      "reference": "HĐ 0000951 / PO 4500401222",
+      "amount": 666000000,
+      "items": [
+        {
+          "name": "Túi giấy kraft in logo",
+          "quantity": 30000,
+          "unit": "cái",
+          "unitPrice": 6200
+        },
+        {
+          "name": "Hộp quà lưu niệm",
+          "quantity": 20000,
+          "unit": "hộp",
+          "unitPrice": 24000
+        }
+      ],
+      "vendorCode": "V100002",
+      "createdBy": "u-059",
+      "createdAt": "2026-11-14T03:10:00.000Z",
+      "status": "REJECTED",
+      "currentLevel": 1,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Kế toán công nợ",
+          "approverId": "u-022",
+          "status": "REJECTED",
+          "decidedAt": "2026-11-15T04:10:00.000Z",
+          "comment": "Số lượng hộp quà trên hóa đơn không khớp phiếu nhập kho (GRN 5000331 ghi nhận 18.000 hộp)."
+        },
+        {
+          "level": 2,
+          "label": "Kế toán trưởng",
+          "approverId": "u-023",
+          "status": "WAITING"
+        }
+      ]
+    },
+    {
+      "id": "a-013",
+      "code": "YC-0013",
+      "type": "CONTRACT",
+      "companyCode": "VMC",
+      "title": "Hợp đồng nguyên tắc vật tư y tế tiêu hao năm 2027",
+      "reference": "HĐNT-VMC-2027-003",
+      "amount": 21000000000,
+      "vendorCode": "V100012",
+      "createdBy": "u-025",
+      "createdAt": "2026-11-16T03:00:00.000Z",
+      "status": "PENDING",
+      "currentLevel": 2,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Trưởng phòng Mua hàng",
+          "approverId": "u-026",
+          "status": "APPROVED",
+          "decidedAt": "2026-11-17T12:00:00.000Z",
+          "comment": "Điều khoản thanh toán phù hợp"
+        },
+        {
+          "level": 2,
+          "label": "Kế toán trưởng",
+          "approverId": "u-029",
+          "status": "PENDING"
+        },
+        {
+          "level": 3,
+          "label": "Giám đốc Mua hàng Tập đoàn",
+          "approverId": "u-003",
+          "status": "WAITING"
+        }
+      ]
+    },
+    {
+      "id": "a-014",
+      "code": "YC-0014",
+      "type": "VENDOR_UPDATE",
+      "companyCode": "VHM",
+      "title": "Đổi tài khoản ngân hàng nhận thanh toán sang Vietcombank",
+      "amount": 0,
+      "vendorCode": "V100010",
+      "createdBy": "u-079",
+      "createdAt": "2026-11-18T04:45:00.000Z",
+      "status": "REJECTED",
+      "currentLevel": 1,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Buyer phụ trách ngành hàng",
+          "approverId": "u-006",
+          "status": "REJECTED",
+          "decidedAt": "2026-11-18T14:45:00.000Z",
+          "comment": "Thiếu công văn xác nhận của ngân hàng, đề nghị NCC bổ sung."
+        },
+        {
+          "level": 2,
+          "label": "Kế toán trưởng",
+          "approverId": "u-010",
+          "status": "WAITING"
+        }
+      ]
+    },
+    {
+      "id": "a-015",
+      "code": "YC-0015",
+      "type": "INVOICE",
+      "companyCode": "VFS",
+      "title": "Hóa đơn 0000932 – thùng carton 5 lớp đóng gói phụ tùng",
+      "reference": "HĐ 0000932 / PO 4500231877",
+      "amount": 925000000,
+      "items": [
+        {
+          "name": "Thùng carton 5 lớp 60x40x40",
+          "quantity": 50000,
+          "unit": "cái",
+          "unitPrice": 18500
+        }
+      ],
+      "vendorCode": "V100002",
+      "createdBy": "u-059",
+      "createdAt": "2026-11-19T06:10:00.000Z",
+      "status": "PENDING",
+      "currentLevel": 2,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Kế toán công nợ",
+          "approverId": "u-015",
+          "status": "APPROVED",
+          "decidedAt": "2026-11-20T11:10:00.000Z",
+          "comment": "Đã đối chiếu, khớp PO và phiếu nhập kho"
+        },
+        {
+          "level": 2,
+          "label": "Kế toán trưởng",
+          "approverId": "u-016",
+          "status": "PENDING"
+        }
+      ]
+    },
+    {
+      "id": "a-016",
+      "code": "YC-0016",
+      "type": "QUOTATION",
+      "companyCode": "VUNI",
+      "title": "Báo giá vật tư phòng thí nghiệm sinh học phân tử",
+      "reference": "RFQ-VUNI-2026-0091",
+      "amount": 1263000000,
+      "items": [
+        {
+          "name": "Bộ kit tách chiết DNA",
+          "quantity": 400,
+          "unit": "bộ",
+          "unitPrice": 2850000
+        },
+        {
+          "name": "Đầu côn có lọc 200µl",
+          "quantity": 300,
+          "unit": "hộp",
+          "unitPrice": 410000
+        }
+      ],
+      "vendorCode": "V100012",
+      "createdBy": "u-086",
+      "createdAt": "2026-11-19T06:45:00.000Z",
+      "status": "PENDING",
+      "currentLevel": 2,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Buyer phụ trách ngành hàng",
+          "approverId": "u-036",
+          "status": "APPROVED",
+          "decidedAt": "2026-11-20T09:45:00.000Z",
+          "comment": "Đồng ý"
+        },
+        {
+          "level": 2,
+          "label": "Trưởng phòng Mua hàng",
+          "approverId": "u-038",
+          "status": "PENDING"
+        }
+      ]
+    },
+    {
+      "id": "a-017",
+      "code": "YC-0017",
+      "type": "PO_CHANGE",
+      "companyCode": "VSC",
+      "title": "Đổi model máy chiếu theo PO 4500611200 do model cũ ngừng sản xuất",
+      "reference": "PO 4500611200",
+      "amount": 0,
+      "vendorCode": "V100013",
+      "createdBy": "u-088",
+      "createdAt": "2026-11-20T03:50:00.000Z",
+      "status": "PENDING",
+      "currentLevel": 2,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Buyer phụ trách ngành hàng",
+          "approverId": "u-030",
+          "status": "APPROVED",
+          "decidedAt": "2026-11-21T14:50:00.000Z",
+          "comment": "Đồng ý"
+        },
+        {
+          "level": 2,
+          "label": "Trưởng phòng Mua hàng",
+          "approverId": "u-032",
+          "status": "PENDING"
+        }
+      ]
+    },
+    {
+      "id": "a-018",
+      "code": "YC-0018",
+      "type": "QUOTATION",
+      "companyCode": "VHM",
+      "title": "Báo giá bê tông thương phẩm M350 – tháp T5",
+      "reference": "RFQ-VHM-2026-0398",
+      "amount": 3564000000,
+      "items": [
+        {
+          "name": "Bê tông thương phẩm M350 R28",
+          "quantity": 2400,
+          "unit": "m³",
+          "unitPrice": 1420000
+        },
+        {
+          "name": "Phụ gia chống thấm",
+          "quantity": 2400,
+          "unit": "m³",
+          "unitPrice": 65000
+        }
+      ],
+      "vendorCode": "V100005",
+      "createdBy": "u-063",
+      "createdAt": "2026-11-20T07:00:00.000Z",
+      "status": "PENDING",
+      "currentLevel": 2,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Buyer phụ trách ngành hàng",
+          "approverId": "u-005",
+          "status": "APPROVED",
+          "decidedAt": "2026-11-21T03:00:00.000Z",
+          "comment": "Đồng ý, chuyển cấp tiếp theo"
+        },
+        {
+          "level": 2,
+          "label": "Trưởng phòng Mua hàng",
+          "approverId": "u-007",
+          "status": "PENDING"
+        }
+      ]
+    },
+    {
+      "id": "a-019",
+      "code": "YC-0019",
+      "type": "QUOTATION",
+      "companyCode": "GSM",
+      "title": "Báo giá lốp xe cho đội taxi điện",
+      "reference": "RFQ-GSM-2026-0402",
+      "amount": 24120000000,
+      "items": [
+        {
+          "name": "Lốp 215/55R17",
+          "quantity": 8000,
+          "unit": "chiếc",
+          "unitPrice": 1950000
+        },
+        {
+          "name": "Lốp 185/55R16",
+          "quantity": 6000,
+          "unit": "chiếc",
+          "unitPrice": 1420000
+        }
+      ],
+      "vendorCode": "V100017",
+      "createdBy": "u-102",
+      "createdAt": "2026-11-21T02:10:00.000Z",
+      "status": "PENDING",
+      "currentLevel": 2,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Buyer phụ trách ngành hàng",
+          "approverId": "u-042",
+          "status": "APPROVED",
+          "decidedAt": "2026-11-21T18:10:00.000Z",
+          "comment": "Giá phù hợp khảo sát thị trường"
+        },
+        {
+          "level": 2,
+          "label": "Trưởng phòng Mua hàng",
+          "approverId": "u-044",
+          "status": "PENDING"
+        }
+      ]
+    },
+    {
+      "id": "a-020",
+      "code": "YC-0020",
+      "type": "QUOTATION",
+      "companyCode": "VFS",
+      "title": "Báo giá chi tiết dập khung sườn – part 51100-VF3",
+      "reference": "RFQ-VFS-2026-1088",
+      "amount": 10300000000,
+      "items": [
+        {
+          "name": "Khung sườn dập 51100-VF3",
+          "quantity": 25000,
+          "unit": "cái",
+          "unitPrice": 412000
+        }
+      ],
+      "vendorCode": "V100009",
+      "createdBy": "u-077",
+      "createdAt": "2026-11-21T08:30:00.000Z",
+      "status": "PENDING",
+      "currentLevel": 2,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Buyer phụ trách ngành hàng",
+          "approverId": "u-011",
+          "status": "APPROVED",
+          "decidedAt": "2026-11-22T06:30:00.000Z",
+          "comment": "Đồng ý"
+        },
+        {
+          "level": 2,
+          "label": "Trưởng phòng Mua hàng",
+          "approverId": "u-013",
+          "status": "PENDING"
+        }
+      ]
+    },
+    {
+      "id": "a-021",
+      "code": "YC-0021",
+      "type": "QUOTATION",
+      "companyCode": "VGR",
+      "title": "Báo giá thép hình làm khung mái che trạm sạc",
+      "reference": "RFQ-VGR-2026-0301",
+      "amount": 2408000000,
+      "items": [
+        {
+          "name": "Thép hình H200",
+          "quantity": 140,
+          "unit": "tấn",
+          "unitPrice": 17200000
+        }
+      ],
+      "vendorCode": "V100001",
+      "createdBy": "u-055",
+      "createdAt": "2026-11-22T03:15:00.000Z",
+      "status": "PENDING",
+      "currentLevel": 2,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Buyer phụ trách ngành hàng",
+          "approverId": "u-048",
+          "status": "APPROVED",
+          "decidedAt": "2026-11-23T10:15:00.000Z",
+          "comment": "Giá phù hợp khảo sát thị trường"
+        },
+        {
+          "level": 2,
+          "label": "Trưởng phòng Mua hàng",
+          "approverId": "u-050",
+          "status": "PENDING"
+        }
+      ]
+    },
+    {
+      "id": "a-022",
+      "code": "YC-0022",
+      "type": "QUOTATION",
+      "companyCode": "VPL",
+      "title": "Báo giá bộ đồ vải phòng – thay mới 1.200 phòng",
+      "reference": "RFQ-VPL-2026-0761",
+      "amount": 2316000000,
+      "items": [
+        {
+          "name": "Ga trải giường cotton 300TC",
+          "quantity": 2400,
+          "unit": "chiếc",
+          "unitPrice": 465000
+        },
+        {
+          "name": "Vỏ gối",
+          "quantity": 4800,
+          "unit": "chiếc",
+          "unitPrice": 98000
+        },
+        {
+          "name": "Khăn tắm 70x140",
+          "quantity": 4800,
+          "unit": "chiếc",
+          "unitPrice": 152000
+        }
+      ],
+      "vendorCode": "V100014",
+      "createdBy": "u-092",
+      "createdAt": "2026-11-22T07:25:00.000Z",
+      "status": "PENDING",
+      "currentLevel": 2,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Buyer phụ trách ngành hàng",
+          "approverId": "u-019",
+          "status": "APPROVED",
+          "decidedAt": "2026-11-23T17:25:00.000Z",
+          "comment": "Đồng ý"
+        },
+        {
+          "level": 2,
+          "label": "Trưởng phòng Mua hàng",
+          "approverId": "u-020",
+          "status": "PENDING"
+        }
+      ]
+    },
+    {
+      "id": "a-023",
+      "code": "YC-0023",
+      "type": "QUOTATION",
+      "companyCode": "VMC",
+      "title": "Báo giá vật tư tiêu hao phòng mổ",
+      "reference": "RFQ-VMC-2026-0521",
+      "amount": 2025000000,
+      "items": [
+        {
+          "name": "Bộ áo choàng phẫu thuật vô trùng",
+          "quantity": 15000,
+          "unit": "bộ",
+          "unitPrice": 78000
+        },
+        {
+          "name": "Găng tay phẫu thuật tiệt trùng",
+          "quantity": 90000,
+          "unit": "đôi",
+          "unitPrice": 9500
+        }
+      ],
+      "vendorCode": "V100012",
+      "createdBy": "u-086",
+      "createdAt": "2026-11-23T02:35:00.000Z",
+      "status": "PENDING",
+      "currentLevel": 2,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Buyer phụ trách ngành hàng",
+          "approverId": "u-025",
+          "status": "APPROVED",
+          "decidedAt": "2026-11-24T22:35:00.000Z"
+        },
+        {
+          "level": 2,
+          "label": "Trưởng phòng Mua hàng",
+          "approverId": "u-026",
+          "status": "PENDING"
+        }
+      ]
+    },
+    {
+      "id": "a-024",
+      "code": "YC-0024",
+      "type": "DELIVERY_SCHEDULE",
+      "companyCode": "VFS",
+      "title": "Dời đợt giao 2 của PO 4500233100 sang 05/12",
+      "reference": "PO 4500233100",
+      "amount": 0,
+      "note": "Khuôn dập bảo trì đột xuất 5 ngày.",
+      "vendorCode": "V100009",
+      "createdBy": "u-077",
+      "createdAt": "2026-11-24T10:00:00.000Z",
+      "status": "PENDING",
+      "currentLevel": 1,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Buyer phụ trách ngành hàng",
+          "approverId": "u-012",
+          "status": "PENDING"
+        },
+        {
+          "level": 2,
+          "label": "Quản lý kho",
+          "approverId": "u-014",
+          "status": "WAITING"
+        }
+      ]
+    },
+    {
+      "id": "a-025",
+      "code": "YC-0025",
+      "type": "QUOTATION",
+      "companyCode": "VSC",
+      "title": "Báo giá bảng tương tác cho 45 lớp học",
+      "reference": "RFQ-VSC-2026-0219",
+      "amount": 2407500000,
+      "items": [
+        {
+          "name": "Bảng tương tác 86 inch",
+          "quantity": 45,
+          "unit": "bộ",
+          "unitPrice": 52000000
+        },
+        {
+          "name": "Lắp đặt, đi dây",
+          "quantity": 45,
+          "unit": "phòng",
+          "unitPrice": 1500000
+        }
+      ],
+      "vendorCode": "V100013",
+      "createdBy": "u-089",
+      "createdAt": "2026-11-25T01:30:00.000Z",
+      "status": "PENDING",
+      "currentLevel": 1,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Buyer phụ trách ngành hàng",
+          "approverId": "u-031",
+          "status": "PENDING"
+        },
+        {
+          "level": 2,
+          "label": "Trưởng phòng Mua hàng",
+          "approverId": "u-032",
+          "status": "WAITING"
+        }
+      ]
+    },
+    {
+      "id": "a-026",
+      "code": "YC-0026",
+      "type": "CONTRACT",
+      "companyCode": "GSM",
+      "title": "Hợp đồng nguyên tắc lốp xe và dịch vụ cân chỉnh năm 2027",
+      "reference": "HĐNT-GSM-2027-002",
+      "amount": 64000000000,
+      "vendorCode": "V100017",
+      "createdBy": "u-042",
+      "createdAt": "2026-11-25T02:30:00.000Z",
+      "status": "PENDING",
+      "currentLevel": 1,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Trưởng phòng Mua hàng",
+          "approverId": "u-044",
+          "status": "PENDING"
+        },
+        {
+          "level": 2,
+          "label": "Kế toán trưởng",
+          "approverId": "u-047",
+          "status": "WAITING"
+        },
+        {
+          "level": 3,
+          "label": "Giám đốc Mua hàng Tập đoàn",
+          "approverId": "u-003",
+          "status": "WAITING"
+        }
+      ]
+    },
+    {
+      "id": "a-027",
+      "code": "YC-0027",
+      "type": "INVOICE",
+      "companyCode": "VHM",
+      "title": "Hóa đơn 0001287 – tủ điện tổng MSB tòa S2.01",
+      "reference": "HĐ 0001287 / PO 4500122890",
+      "amount": 1418000000,
+      "items": [
+        {
+          "name": "Tủ điện tổng MSB 4000A",
+          "quantity": 2,
+          "unit": "bộ",
+          "unitPrice": 685000000
+        },
+        {
+          "name": "Lắp đặt và thử nghiệm",
+          "quantity": 1,
+          "unit": "gói",
+          "unitPrice": 48000000
+        }
+      ],
+      "vendorCode": "V100006",
+      "createdBy": "u-067",
+      "createdAt": "2026-11-25T09:20:00.000Z",
+      "status": "PENDING",
+      "currentLevel": 1,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Kế toán công nợ",
+          "approverId": "u-009",
+          "status": "PENDING"
+        },
+        {
+          "level": 2,
+          "label": "Kế toán trưởng",
+          "approverId": "u-010",
+          "status": "WAITING"
+        }
+      ]
+    },
+    {
+      "id": "a-028",
+      "code": "YC-0028",
+      "type": "QUOTATION",
+      "companyCode": "VHM",
+      "title": "Báo giá thép cho dự án Vinhomes Ocean Park 3 – đợt 1",
+      "reference": "RFQ-VHM-2026-0412",
+      "amount": 4239500000,
+      "items": [
+        {
+          "name": "Thép cuộn CB400-V D10",
+          "quantity": 120,
+          "unit": "tấn",
+          "unitPrice": 15800000
+        },
+        {
+          "name": "Thép thanh vằn CB400-V D16",
+          "quantity": 85,
+          "unit": "tấn",
+          "unitPrice": 16100000
+        },
+        {
+          "name": "Thép thanh vằn CB400-V D25",
+          "quantity": 60,
+          "unit": "tấn",
+          "unitPrice": 16250000
+        }
+      ],
+      "note": "Giá giao tại chân công trình, đã gồm VAT. Hiệu lực báo giá 15 ngày.",
+      "vendorCode": "V100001",
+      "createdBy": "u-055",
+      "createdAt": "2026-11-26T02:15:00.000Z",
+      "status": "PENDING",
+      "currentLevel": 1,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Buyer phụ trách ngành hàng",
+          "approverId": "u-006",
+          "status": "PENDING"
+        },
+        {
+          "level": 2,
+          "label": "Trưởng phòng Mua hàng",
+          "approverId": "u-007",
+          "status": "WAITING"
+        }
+      ]
+    },
+    {
+      "id": "a-029",
+      "code": "YC-0029",
+      "type": "DELIVERY_SCHEDULE",
+      "companyCode": "VGR",
+      "title": "Chia PO 4500810022 thành 3 đợt giao về 3 kho miền",
+      "reference": "PO 4500810022",
+      "amount": 0,
+      "vendorCode": "V100010",
+      "createdBy": "u-079",
+      "createdAt": "2026-11-26T03:00:00.000Z",
+      "status": "PENDING",
+      "currentLevel": 1,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Buyer phụ trách ngành hàng",
+          "approverId": "u-048",
+          "status": "PENDING"
+        },
+        {
+          "level": 2,
+          "label": "Quản lý kho",
+          "approverId": "u-051",
+          "status": "WAITING"
+        }
+      ]
+    },
+    {
+      "id": "a-030",
+      "code": "YC-0030",
+      "type": "QUOTATION",
+      "companyCode": "VMC",
+      "title": "Báo giá kháng sinh nhóm Cephalosporin – quý 1/2027",
+      "reference": "RFQ-VMC-2026-0533",
+      "amount": 2106000000,
+      "items": [
+        {
+          "name": "Ceftriaxone 1g",
+          "quantity": 60000,
+          "unit": "lọ",
+          "unitPrice": 21500
+        },
+        {
+          "name": "Cefuroxime 500mg",
+          "quantity": 120000,
+          "unit": "viên",
+          "unitPrice": 6800
+        }
+      ],
+      "vendorCode": "V100011",
+      "createdBy": "u-083",
+      "createdAt": "2026-11-26T04:00:00.000Z",
+      "status": "PENDING",
+      "currentLevel": 1,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Buyer phụ trách ngành hàng",
+          "approverId": "u-024",
+          "status": "PENDING"
+        },
+        {
+          "level": 2,
+          "label": "Trưởng phòng Mua hàng",
+          "approverId": "u-026",
+          "status": "WAITING"
+        }
+      ]
+    },
+    {
+      "id": "a-031",
+      "code": "YC-0031",
+      "type": "QUOTATION",
+      "companyCode": "GSM",
+      "title": "Báo giá áo khoác đồng phục tài xế mùa đông",
+      "reference": "RFQ-GSM-2026-0415",
+      "amount": 3540000000,
+      "items": [
+        {
+          "name": "Áo khoác gió 2 lớp in logo",
+          "quantity": 12000,
+          "unit": "chiếc",
+          "unitPrice": 295000
+        }
+      ],
+      "vendorCode": "V100018",
+      "createdBy": "u-105",
+      "createdAt": "2026-11-26T07:00:00.000Z",
+      "status": "PENDING",
+      "currentLevel": 1,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Buyer phụ trách ngành hàng",
+          "approverId": "u-043",
+          "status": "PENDING"
+        },
+        {
+          "level": 2,
+          "label": "Trưởng phòng Mua hàng",
+          "approverId": "u-044",
+          "status": "WAITING"
+        }
+      ]
+    },
+    {
+      "id": "a-032",
+      "code": "YC-0032",
+      "type": "VENDOR_UPDATE",
+      "companyCode": "VPL",
+      "title": "Cập nhật địa chỉ kho giao hàng mới tại Cam Ranh",
+      "amount": 0,
+      "vendorCode": "V100015",
+      "createdBy": "u-094",
+      "createdAt": "2026-11-26T08:15:00.000Z",
+      "status": "PENDING",
+      "currentLevel": 1,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Buyer phụ trách ngành hàng",
+          "approverId": "u-019",
+          "status": "PENDING"
+        },
+        {
+          "level": 2,
+          "label": "Kế toán trưởng",
+          "approverId": "u-023",
+          "status": "WAITING"
+        }
+      ]
+    },
+    {
+      "id": "a-033",
+      "code": "YC-0033",
+      "type": "QUOTATION",
+      "companyCode": "VPL",
+      "title": "Báo giá rau củ quả sạch cho resort Nha Trang – tháng 12",
+      "reference": "RFQ-VPL-2026-0777",
+      "amount": 500100000,
+      "items": [
+        {
+          "name": "Rau ăn lá VietGAP",
+          "quantity": 4800,
+          "unit": "kg",
+          "unitPrice": 32000
+        },
+        {
+          "name": "Củ quả các loại",
+          "quantity": 6500,
+          "unit": "kg",
+          "unitPrice": 27000
+        },
+        {
+          "name": "Trái cây nhiệt đới",
+          "quantity": 3800,
+          "unit": "kg",
+          "unitPrice": 45000
+        }
+      ],
+      "vendorCode": "V100015",
+      "createdBy": "u-095",
+      "createdAt": "2026-11-27T00:50:00.000Z",
+      "status": "PENDING",
+      "currentLevel": 1,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Buyer phụ trách ngành hàng",
+          "approverId": "u-018",
+          "status": "PENDING"
+        },
+        {
+          "level": 2,
+          "label": "Trưởng phòng Mua hàng",
+          "approverId": "u-020",
+          "status": "WAITING"
+        }
+      ]
+    },
+    {
+      "id": "a-034",
+      "code": "YC-0034",
+      "type": "PO_CHANGE",
+      "companyCode": "VHM",
+      "title": "Đổi mã gỗ công nghiệp tủ bếp theo PO 4500124001",
+      "reference": "PO 4500124001",
+      "amount": 0,
+      "note": "Mã MDF chống ẩm cũ ngừng sản xuất, đề xuất mã tương đương, giữ nguyên đơn giá.",
+      "vendorCode": "V100007",
+      "createdBy": "u-069",
+      "createdAt": "2026-11-27T01:40:00.000Z",
+      "status": "PENDING",
+      "currentLevel": 1,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Buyer phụ trách ngành hàng",
+          "approverId": "u-006",
+          "status": "PENDING"
+        },
+        {
+          "level": 2,
+          "label": "Trưởng phòng Mua hàng",
+          "approverId": "u-007",
+          "status": "WAITING"
+        }
+      ]
+    },
+    {
+      "id": "a-035",
+      "code": "YC-0035",
+      "type": "QUOTATION",
+      "companyCode": "VFS",
+      "title": "Báo giá cụm ghế trước VF 7 cho năm 2027",
+      "reference": "RFQ-VFS-2026-1102",
+      "amount": 232200000000,
+      "items": [
+        {
+          "name": "Cụm ghế trước trái VF 7",
+          "quantity": 18000,
+          "unit": "bộ",
+          "unitPrice": 6450000
+        },
+        {
+          "name": "Cụm ghế trước phải VF 7",
+          "quantity": 18000,
+          "unit": "bộ",
+          "unitPrice": 6450000
+        }
+      ],
+      "vendorCode": "V100008",
+      "createdBy": "u-073",
+      "createdAt": "2026-11-27T03:05:00.000Z",
+      "status": "PENDING",
+      "currentLevel": 1,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Buyer phụ trách ngành hàng",
+          "approverId": "u-011",
+          "status": "PENDING"
+        },
+        {
+          "level": 2,
+          "label": "Trưởng phòng Mua hàng",
+          "approverId": "u-013",
+          "status": "WAITING"
+        }
+      ]
+    },
+    {
+      "id": "a-036",
+      "code": "YC-0036",
+      "type": "QUOTATION",
+      "companyCode": "VUNI",
+      "title": "Báo giá 120 máy trạm cho phòng lab AI",
+      "reference": "RFQ-VUNI-2026-0097",
+      "amount": 10680000000,
+      "items": [
+        {
+          "name": "Máy trạm GPU",
+          "quantity": 120,
+          "unit": "bộ",
+          "unitPrice": 89000000
+        }
+      ],
+      "vendorCode": "V100016",
+      "createdBy": "u-099",
+      "createdAt": "2026-11-27T04:20:00.000Z",
+      "status": "PENDING",
+      "currentLevel": 1,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Buyer phụ trách ngành hàng",
+          "approverId": "u-037",
+          "status": "PENDING"
+        },
+        {
+          "level": 2,
+          "label": "Trưởng phòng Mua hàng",
+          "approverId": "u-038",
+          "status": "WAITING"
+        }
+      ]
+    },
+    {
+      "id": "a-037",
+      "code": "YC-0037",
+      "type": "QUOTATION",
+      "companyCode": "VGR",
+      "title": "Báo giá cáp sạc DC 150kW cho 300 trạm",
+      "reference": "RFQ-VGR-2026-0310",
+      "amount": 11340000000,
+      "items": [
+        {
+          "name": "Bộ cáp sạc DC 150kW",
+          "quantity": 600,
+          "unit": "bộ",
+          "unitPrice": 18900000
+        }
+      ],
+      "vendorCode": "V100010",
+      "createdBy": "u-080",
+      "createdAt": "2026-11-27T06:30:00.000Z",
+      "status": "PENDING",
+      "currentLevel": 1,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Buyer phụ trách ngành hàng",
+          "approverId": "u-049",
+          "status": "PENDING"
+        },
+        {
+          "level": 2,
+          "label": "Trưởng phòng Mua hàng",
+          "approverId": "u-050",
+          "status": "WAITING"
+        }
+      ]
+    },
+    {
+      "id": "a-038",
+      "code": "YC-0038",
+      "type": "DELIVERY_SCHEDULE",
+      "companyCode": "VMC",
+      "title": "Giao bổ sung khẩn 5.000 lọ Ceftriaxone cho bệnh viện Times City",
+      "reference": "PO 4500503300",
+      "amount": 0,
+      "vendorCode": "V100011",
+      "createdBy": "u-082",
+      "createdAt": "2026-11-27T09:40:00.000Z",
+      "status": "PENDING",
+      "currentLevel": 2,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Buyer phụ trách ngành hàng",
+          "approverId": "u-024",
+          "status": "APPROVED",
+          "decidedAt": "2026-11-27T16:40:00.000Z",
+          "comment": "Đồng ý"
+        },
+        {
+          "level": 2,
+          "label": "Quản lý kho",
+          "approverId": "u-027",
+          "status": "PENDING"
+        }
+      ]
+    },
+    {
+      "id": "a-039",
+      "code": "YC-0039",
+      "type": "INVOICE",
+      "companyCode": "VSC",
+      "title": "Hóa đơn 0002210 – suất ăn bán trú tháng 11",
+      "reference": "HĐ 0002210 / PO 4500601044",
+      "amount": 3648000000,
+      "items": [
+        {
+          "name": "Suất ăn bán trú",
+          "quantity": 96000,
+          "unit": "suất",
+          "unitPrice": 38000
+        }
+      ],
+      "vendorCode": "V100015",
+      "createdBy": "u-096",
+      "createdAt": "2026-11-28T01:10:00.000Z",
+      "status": "PENDING",
+      "currentLevel": 1,
+      "steps": [
+        {
+          "level": 1,
+          "label": "Kế toán công nợ",
+          "approverId": "u-034",
+          "status": "PENDING"
+        },
+        {
+          "level": 2,
+          "label": "Kế toán trưởng",
+          "approverId": "u-035",
+          "status": "WAITING"
+        }
+      ]
+    }
+  ],
+  "resetTokens": [],
+  "outbox": [],
+  "audit": [
+    {
+      "id": "log-0075",
+      "at": "2026-11-28T01:10:00.000Z",
+      "actorId": "u-096",
+      "action": "approval.create",
+      "target": "YC-0039",
+      "detail": "Hóa đơn: Hóa đơn 0002210 – suất ăn bán trú tháng 11"
+    },
+    {
+      "id": "log-0074",
+      "at": "2026-11-27T16:40:00.000Z",
+      "actorId": "u-024",
+      "action": "approval.approve",
+      "target": "YC-0038",
+      "detail": "Cấp 1: Đồng ý"
+    },
+    {
+      "id": "log-0073",
+      "at": "2026-11-27T09:40:00.000Z",
+      "actorId": "u-082",
+      "action": "approval.create",
+      "target": "YC-0038",
+      "detail": "Thay đổi lịch giao hàng: Giao bổ sung khẩn 5.000 lọ Ceftriaxone cho bệnh viện Times City"
+    },
+    {
+      "id": "log-0072",
+      "at": "2026-11-27T06:30:00.000Z",
+      "actorId": "u-080",
+      "action": "approval.create",
+      "target": "YC-0037",
+      "detail": "Báo giá: Báo giá cáp sạc DC 150kW cho 300 trạm"
+    },
+    {
+      "id": "log-0071",
+      "at": "2026-11-27T04:20:00.000Z",
+      "actorId": "u-099",
+      "action": "approval.create",
+      "target": "YC-0036",
+      "detail": "Báo giá: Báo giá 120 máy trạm cho phòng lab AI"
+    },
+    {
+      "id": "log-0070",
+      "at": "2026-11-27T03:05:00.000Z",
+      "actorId": "u-073",
+      "action": "approval.create",
+      "target": "YC-0035",
+      "detail": "Báo giá: Báo giá cụm ghế trước VF 7 cho năm 2027"
+    },
+    {
+      "id": "log-0069",
+      "at": "2026-11-27T01:40:00.000Z",
+      "actorId": "u-069",
+      "action": "approval.create",
+      "target": "YC-0034",
+      "detail": "Điều chỉnh đơn hàng: Đổi mã gỗ công nghiệp tủ bếp theo PO 4500124001"
+    },
+    {
+      "id": "log-0068",
+      "at": "2026-11-27T00:50:00.000Z",
+      "actorId": "u-095",
+      "action": "approval.create",
+      "target": "YC-0033",
+      "detail": "Báo giá: Báo giá rau củ quả sạch cho resort Nha Trang – tháng 12"
+    },
+    {
+      "id": "log-0067",
+      "at": "2026-11-26T08:15:00.000Z",
+      "actorId": "u-094",
+      "action": "approval.create",
+      "target": "YC-0032",
+      "detail": "Cập nhật thông tin NCC: Cập nhật địa chỉ kho giao hàng mới tại Cam Ranh"
+    },
+    {
+      "id": "log-0066",
+      "at": "2026-11-26T07:00:00.000Z",
+      "actorId": "u-105",
+      "action": "approval.create",
+      "target": "YC-0031",
+      "detail": "Báo giá: Báo giá áo khoác đồng phục tài xế mùa đông"
+    },
+    {
+      "id": "log-0065",
+      "at": "2026-11-26T04:00:00.000Z",
+      "actorId": "u-083",
+      "action": "approval.create",
+      "target": "YC-0030",
+      "detail": "Báo giá: Báo giá kháng sinh nhóm Cephalosporin – quý 1/2027"
+    },
+    {
+      "id": "log-0064",
+      "at": "2026-11-26T03:00:00.000Z",
+      "actorId": "u-079",
+      "action": "approval.create",
+      "target": "YC-0029",
+      "detail": "Thay đổi lịch giao hàng: Chia PO 4500810022 thành 3 đợt giao về 3 kho miền"
+    },
+    {
+      "id": "log-0063",
+      "at": "2026-11-26T02:15:00.000Z",
+      "actorId": "u-055",
+      "action": "approval.create",
+      "target": "YC-0028",
+      "detail": "Báo giá: Báo giá thép cho dự án Vinhomes Ocean Park 3 – đợt 1"
+    },
+    {
+      "id": "log-0062",
+      "at": "2026-11-25T09:20:00.000Z",
+      "actorId": "u-067",
+      "action": "approval.create",
+      "target": "YC-0027",
+      "detail": "Hóa đơn: Hóa đơn 0001287 – tủ điện tổng MSB tòa S2.01"
+    },
+    {
+      "id": "log-0061",
+      "at": "2026-11-25T02:30:00.000Z",
+      "actorId": "u-042",
+      "action": "approval.create",
+      "target": "YC-0026",
+      "detail": "Hợp đồng nguyên tắc: Hợp đồng nguyên tắc lốp xe và dịch vụ cân chỉnh năm 2027"
+    },
+    {
+      "id": "log-0060",
+      "at": "2026-11-25T01:30:00.000Z",
+      "actorId": "u-089",
+      "action": "approval.create",
+      "target": "YC-0025",
+      "detail": "Báo giá: Báo giá bảng tương tác cho 45 lớp học"
+    },
+    {
+      "id": "log-0058",
+      "at": "2026-11-24T22:35:00.000Z",
+      "actorId": "u-025",
+      "action": "approval.approve",
+      "target": "YC-0023",
+      "detail": "Cấp 1"
+    },
+    {
+      "id": "log-0059",
+      "at": "2026-11-24T10:00:00.000Z",
+      "actorId": "u-077",
+      "action": "approval.create",
+      "target": "YC-0024",
+      "detail": "Thay đổi lịch giao hàng: Dời đợt giao 2 của PO 4500233100 sang 05/12"
+    },
+    {
+      "id": "log-0056",
+      "at": "2026-11-23T17:25:00.000Z",
+      "actorId": "u-019",
+      "action": "approval.approve",
+      "target": "YC-0022",
+      "detail": "Cấp 1: Đồng ý"
+    },
+    {
+      "id": "log-0054",
+      "at": "2026-11-23T10:15:00.000Z",
+      "actorId": "u-048",
+      "action": "approval.approve",
+      "target": "YC-0021",
+      "detail": "Cấp 1: Giá phù hợp khảo sát thị trường"
+    },
+    {
+      "id": "log-0057",
+      "at": "2026-11-23T02:35:00.000Z",
+      "actorId": "u-086",
+      "action": "approval.create",
+      "target": "YC-0023",
+      "detail": "Báo giá: Báo giá vật tư tiêu hao phòng mổ"
+    },
+    {
+      "id": "log-0055",
+      "at": "2026-11-22T07:25:00.000Z",
+      "actorId": "u-092",
+      "action": "approval.create",
+      "target": "YC-0022",
+      "detail": "Báo giá: Báo giá bộ đồ vải phòng – thay mới 1.200 phòng"
+    },
+    {
+      "id": "log-0052",
+      "at": "2026-11-22T06:30:00.000Z",
+      "actorId": "u-011",
+      "action": "approval.approve",
+      "target": "YC-0020",
+      "detail": "Cấp 1: Đồng ý"
+    },
+    {
+      "id": "log-0053",
+      "at": "2026-11-22T03:15:00.000Z",
+      "actorId": "u-055",
+      "action": "approval.create",
+      "target": "YC-0021",
+      "detail": "Báo giá: Báo giá thép hình làm khung mái che trạm sạc"
+    },
+    {
+      "id": "log-0050",
+      "at": "2026-11-21T18:10:00.000Z",
+      "actorId": "u-042",
+      "action": "approval.approve",
+      "target": "YC-0019",
+      "detail": "Cấp 1: Giá phù hợp khảo sát thị trường"
+    },
+    {
+      "id": "log-0046",
+      "at": "2026-11-21T14:50:00.000Z",
+      "actorId": "u-030",
+      "action": "approval.approve",
+      "target": "YC-0017",
+      "detail": "Cấp 1: Đồng ý"
+    },
+    {
+      "id": "log-0051",
+      "at": "2026-11-21T08:30:00.000Z",
+      "actorId": "u-077",
+      "action": "approval.create",
+      "target": "YC-0020",
+      "detail": "Báo giá: Báo giá chi tiết dập khung sườn – part 51100-VF3"
+    },
+    {
+      "id": "log-0048",
+      "at": "2026-11-21T03:00:00.000Z",
+      "actorId": "u-005",
+      "action": "approval.approve",
+      "target": "YC-0018",
+      "detail": "Cấp 1: Đồng ý, chuyển cấp tiếp theo"
+    },
+    {
+      "id": "log-0049",
+      "at": "2026-11-21T02:10:00.000Z",
+      "actorId": "u-102",
+      "action": "approval.create",
+      "target": "YC-0019",
+      "detail": "Báo giá: Báo giá lốp xe cho đội taxi điện"
+    },
+    {
+      "id": "log-0042",
+      "at": "2026-11-20T11:10:00.000Z",
+      "actorId": "u-015",
+      "action": "approval.approve",
+      "target": "YC-0015",
+      "detail": "Cấp 1: Đã đối chiếu, khớp PO và phiếu nhập kho"
+    },
+    {
+      "id": "log-0044",
+      "at": "2026-11-20T09:45:00.000Z",
+      "actorId": "u-036",
+      "action": "approval.approve",
+      "target": "YC-0016",
+      "detail": "Cấp 1: Đồng ý"
+    },
+    {
+      "id": "log-0047",
+      "at": "2026-11-20T07:00:00.000Z",
+      "actorId": "u-063",
+      "action": "approval.create",
+      "target": "YC-0018",
+      "detail": "Báo giá: Báo giá bê tông thương phẩm M350 – tháp T5"
+    },
+    {
+      "id": "log-0045",
+      "at": "2026-11-20T03:50:00.000Z",
+      "actorId": "u-088",
+      "action": "approval.create",
+      "target": "YC-0017",
+      "detail": "Điều chỉnh đơn hàng: Đổi model máy chiếu theo PO 4500611200 do model cũ ngừng sản xuất"
+    },
+    {
+      "id": "log-0043",
+      "at": "2026-11-19T06:45:00.000Z",
+      "actorId": "u-086",
+      "action": "approval.create",
+      "target": "YC-0016",
+      "detail": "Báo giá: Báo giá vật tư phòng thí nghiệm sinh học phân tử"
+    },
+    {
+      "id": "log-0041",
+      "at": "2026-11-19T06:10:00.000Z",
+      "actorId": "u-059",
+      "action": "approval.create",
+      "target": "YC-0015",
+      "detail": "Hóa đơn: Hóa đơn 0000932 – thùng carton 5 lớp đóng gói phụ tùng"
+    },
+    {
+      "id": "log-0040",
+      "at": "2026-11-18T14:45:00.000Z",
+      "actorId": "u-006",
+      "action": "approval.reject",
+      "target": "YC-0014",
+      "detail": "Cấp 1: Thiếu công văn xác nhận của ngân hàng, đề nghị NCC bổ sung."
+    },
+    {
+      "id": "log-0039",
+      "at": "2026-11-18T04:45:00.000Z",
+      "actorId": "u-079",
+      "action": "approval.create",
+      "target": "YC-0014",
+      "detail": "Cập nhật thông tin NCC: Đổi tài khoản ngân hàng nhận thanh toán sang Vietcombank"
+    },
+    {
+      "id": "log-0038",
+      "at": "2026-11-17T12:00:00.000Z",
+      "actorId": "u-026",
+      "action": "approval.approve",
+      "target": "YC-0013",
+      "detail": "Cấp 1: Điều khoản thanh toán phù hợp"
+    },
+    {
+      "id": "log-0037",
+      "at": "2026-11-16T03:00:00.000Z",
+      "actorId": "u-025",
+      "action": "approval.create",
+      "target": "YC-0013",
+      "detail": "Hợp đồng nguyên tắc: Hợp đồng nguyên tắc vật tư y tế tiêu hao năm 2027"
+    },
+    {
+      "id": "log-0034",
+      "at": "2026-11-15T10:00:00.000Z",
+      "actorId": "u-010",
+      "action": "approval.approve",
+      "target": "YC-0011",
+      "detail": "Cấp 2: Đồng ý"
+    },
+    {
+      "id": "log-0036",
+      "at": "2026-11-15T04:10:00.000Z",
+      "actorId": "u-022",
+      "action": "approval.reject",
+      "target": "YC-0012",
+      "detail": "Cấp 1: Số lượng hộp quà trên hóa đơn không khớp phiếu nhập kho (GRN 5000331 ghi nhận 18.000 hộp)."
+    },
+    {
+      "id": "log-0035",
+      "at": "2026-11-14T03:10:00.000Z",
+      "actorId": "u-059",
+      "action": "approval.create",
+      "target": "YC-0012",
+      "detail": "Hóa đơn: Hóa đơn 0000951 – túi giấy và hộp quà lưu niệm"
+    },
+    {
+      "id": "log-0033",
+      "at": "2026-11-13T17:00:00.000Z",
+      "actorId": "u-007",
+      "action": "approval.approve",
+      "target": "YC-0011",
+      "detail": "Cấp 1: Điều khoản thanh toán phù hợp"
+    },
+    {
+      "id": "log-0031",
+      "at": "2026-11-13T12:30:00.000Z",
+      "actorId": "u-047",
+      "action": "approval.reject",
+      "target": "YC-0010",
+      "detail": "Cấp 2: Đơn giá trên hóa đơn chưa áp dụng chiết khấu 3% theo hợp đồng nguyên tắc."
+    },
+    {
+      "id": "log-0028",
+      "at": "2026-11-12T12:30:00.000Z",
+      "actorId": "u-008",
+      "action": "approval.approve",
+      "target": "YC-0009",
+      "detail": "Cấp 2: Đồng ý"
+    },
+    {
+      "id": "log-0032",
+      "at": "2026-11-12T02:00:00.000Z",
+      "actorId": "u-006",
+      "action": "approval.create",
+      "target": "YC-0011",
+      "detail": "Hợp đồng nguyên tắc: Hợp đồng nguyên tắc nội thất bàn giao căn hộ năm 2027"
+    },
+    {
+      "id": "log-0030",
+      "at": "2026-11-11T16:30:00.000Z",
+      "actorId": "u-046",
+      "action": "approval.approve",
+      "target": "YC-0010",
+      "detail": "Cấp 1: Đồng ý thanh toán"
+    },
+    {
+      "id": "log-0029",
+      "at": "2026-11-11T03:30:00.000Z",
+      "actorId": "u-103",
+      "action": "approval.create",
+      "target": "YC-0010",
+      "detail": "Hóa đơn: Hóa đơn 0001455 – lốp xe đợt 3"
+    },
+    {
+      "id": "log-0027",
+      "at": "2026-11-11T02:30:00.000Z",
+      "actorId": "u-005",
+      "action": "approval.approve",
+      "target": "YC-0009",
+      "detail": "Cấp 1"
+    },
+    {
+      "id": "log-0026",
+      "at": "2026-11-10T03:30:00.000Z",
+      "actorId": "u-054",
+      "action": "approval.create",
+      "target": "YC-0009",
+      "detail": "Thay đổi lịch giao hàng: Lùi lịch giao thép D25 sang 12/12 do tàu nhập phôi trễ"
+    },
+    {
+      "id": "log-0025",
+      "at": "2026-11-09T11:00:00.000Z",
+      "actorId": "u-013",
+      "action": "approval.reject",
+      "target": "YC-0008",
+      "detail": "Cấp 2: Giá giày bảo hộ cao hơn 12% so với kỳ trước, đề nghị đàm phán lại."
+    },
+    {
+      "id": "log-0019",
+      "at": "2026-11-09T01:00:00.000Z",
+      "actorId": "u-041",
+      "action": "approval.approve",
+      "target": "YC-0006",
+      "detail": "Cấp 2: Đã đối chiếu, khớp PO và phiếu nhập kho"
+    },
+    {
+      "id": "log-0024",
+      "at": "2026-11-08T11:00:00.000Z",
+      "actorId": "u-012",
+      "action": "approval.approve",
+      "target": "YC-0008",
+      "detail": "Cấp 1: Đồng ý"
+    },
+    {
+      "id": "log-0022",
+      "at": "2026-11-08T08:00:00.000Z",
+      "actorId": "u-029",
+      "action": "approval.approve",
+      "target": "YC-0007",
+      "detail": "Cấp 2: Đồng ý thanh toán"
+    },
+    {
+      "id": "log-0023",
+      "at": "2026-11-08T03:00:00.000Z",
+      "actorId": "u-105",
+      "action": "approval.create",
+      "target": "YC-0008",
+      "detail": "Báo giá: Báo giá đồng phục và giày bảo hộ công nhân xưởng lắp ráp"
+    },
+    {
+      "id": "log-0018",
+      "at": "2026-11-08T02:00:00.000Z",
+      "actorId": "u-040",
+      "action": "approval.approve",
+      "target": "YC-0006",
+      "detail": "Cấp 1"
+    },
+    {
+      "id": "log-0021",
+      "at": "2026-11-07T20:00:00.000Z",
+      "actorId": "u-028",
+      "action": "approval.approve",
+      "target": "YC-0007",
+      "detail": "Cấp 1: Đồng ý thanh toán"
+    },
+    {
+      "id": "log-0016",
+      "at": "2026-11-07T12:40:00.000Z",
+      "actorId": "u-023",
+      "action": "approval.approve",
+      "target": "YC-0005",
+      "detail": "Cấp 2: Đã đối chiếu, khớp PO và phiếu nhập kho"
+    },
+    {
+      "id": "log-0020",
+      "at": "2026-11-07T07:00:00.000Z",
+      "actorId": "u-093",
+      "action": "approval.create",
+      "target": "YC-0007",
+      "detail": "Hóa đơn: Hóa đơn 0000415 – đồng phục y bác sĩ"
+    },
+    {
+      "id": "log-0015",
+      "at": "2026-11-06T10:40:00.000Z",
+      "actorId": "u-022",
+      "action": "approval.approve",
+      "target": "YC-0005",
+      "detail": "Cấp 1: Đồng ý thanh toán"
+    },
+    {
+      "id": "log-0017",
+      "at": "2026-11-06T08:00:00.000Z",
+      "actorId": "u-090",
+      "action": "approval.create",
+      "target": "YC-0006",
+      "detail": "Hóa đơn: Hóa đơn 0000877 – thiết bị thực hành vật lý"
+    },
+    {
+      "id": "log-0010",
+      "at": "2026-11-05T06:00:00.000Z",
+      "actorId": "u-053",
+      "action": "approval.approve",
+      "target": "YC-0003",
+      "detail": "Cấp 2: Đã đối chiếu, khớp PO và phiếu nhập kho"
+    },
+    {
+      "id": "log-0013",
+      "at": "2026-11-05T04:20:00.000Z",
+      "actorId": "u-013",
+      "action": "approval.approve",
+      "target": "YC-0004",
+      "detail": "Cấp 2: Đã kiểm tra nhu cầu sản xuất, đồng ý"
+    },
+    {
+      "id": "log-0014",
+      "at": "2026-11-05T02:40:00.000Z",
+      "actorId": "u-067",
+      "action": "approval.create",
+      "target": "YC-0005",
+      "detail": "Hóa đơn: Hóa đơn 0001302 – bảo trì hệ thống điều hòa khu vui chơi"
+    },
+    {
+      "id": "log-0012",
+      "at": "2026-11-04T16:20:00.000Z",
+      "actorId": "u-011",
+      "action": "approval.approve",
+      "target": "YC-0004",
+      "detail": "Cấp 1"
+    },
+    {
+      "id": "log-0009",
+      "at": "2026-11-03T12:00:00.000Z",
+      "actorId": "u-052",
+      "action": "approval.approve",
+      "target": "YC-0003",
+      "detail": "Cấp 1: Đã đối chiếu, khớp PO và phiếu nhập kho"
+    },
+    {
+      "id": "log-0011",
+      "at": "2026-11-03T02:20:00.000Z",
+      "actorId": "u-072",
+      "action": "approval.create",
+      "target": "YC-0004",
+      "detail": "Điều chỉnh đơn hàng: Tăng số lượng PO 4500234411 thêm 2.000 bộ ghế VF 5"
+    },
+    {
+      "id": "log-0008",
+      "at": "2026-11-02T02:00:00.000Z",
+      "actorId": "u-106",
+      "action": "approval.create",
+      "target": "YC-0003",
+      "detail": "Hóa đơn: Hóa đơn 0000690 – bảo hộ lao động đội thi công"
+    },
+    {
+      "id": "log-0007",
+      "at": "2026-10-30T20:00:00.000Z",
+      "actorId": "u-032",
+      "action": "approval.approve",
+      "target": "YC-0002",
+      "detail": "Cấp 2: Đồng ý, chuyển cấp tiếp theo"
+    },
+    {
+      "id": "log-0004",
+      "at": "2026-10-30T10:00:00.000Z",
+      "actorId": "u-003",
+      "action": "approval.approve",
+      "target": "YC-0001",
+      "detail": "Cấp 3: Điều khoản thanh toán phù hợp"
+    },
+    {
+      "id": "log-0006",
+      "at": "2026-10-30T09:00:00.000Z",
+      "actorId": "u-031",
+      "action": "approval.approve",
+      "target": "YC-0002",
+      "detail": "Cấp 1: Đồng ý, chuyển cấp tiếp theo"
+    },
+    {
+      "id": "log-0005",
+      "at": "2026-10-30T02:00:00.000Z",
+      "actorId": "u-070",
+      "action": "approval.create",
+      "target": "YC-0002",
+      "detail": "Báo giá: Báo giá bàn ghế học sinh tiểu học chống gù"
+    },
+    {
+      "id": "log-0003",
+      "at": "2026-10-29T01:00:00.000Z",
+      "actorId": "u-016",
+      "action": "approval.approve",
+      "target": "YC-0001",
+      "detail": "Cấp 2: Đồng ý"
+    },
+    {
+      "id": "log-0002",
+      "at": "2026-10-28T16:00:00.000Z",
+      "actorId": "u-013",
+      "action": "approval.approve",
+      "target": "YC-0001",
+      "detail": "Cấp 1: Điều khoản thanh toán phù hợp"
+    },
+    {
+      "id": "log-0001",
+      "at": "2026-10-28T02:00:00.000Z",
+      "actorId": "u-012",
+      "action": "approval.create",
+      "target": "YC-0001",
+      "detail": "Hợp đồng nguyên tắc: Hợp đồng khung cáp điện hạ thế nhà máy Hải Phòng năm 2027"
+    }
+  ],
+  "counters": {
+    "approval": 39
+  }
+}
