@@ -5,7 +5,7 @@ import { ACCOUNT_TYPE_LABELS, formatDate } from "@/lib/catalog";
 import type { PublicUser, Role } from "@/lib/types";
 import { api, errorMessage } from "./api";
 import { useSession } from "./session";
-import { Alert, DemoLink, Modal, StatusBadge } from "./ui";
+import { Alert, Modal, StatusBadge } from "./ui";
 
 type Row = PublicUser & { manageable: boolean };
 
@@ -20,7 +20,6 @@ export default function UserManager({ initialQuery = "" }: { initialQuery?: stri
   const [role, setRole] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-  const [demoLink, setDemoLink] = useState<string>();
   const [editing, setEditing] = useState<Row | null>(null);
   const [creating, setCreating] = useState(false);
 
@@ -41,10 +40,9 @@ export default function UserManager({ initialQuery = "" }: { initialQuery?: stri
     api<{ roles: Role[] }>("/api/roles").then((r) => setRoles(r.roles));
   }, []);
 
-  function flash(message: string, link?: string) {
+  function flash(message: string) {
     setError("");
     setNotice(message);
-    setDemoLink(link);
   }
 
   async function toggleLock(u: Row) {
@@ -59,8 +57,8 @@ export default function UserManager({ initialQuery = "" }: { initialQuery?: stri
 
   async function sendReset(u: Row) {
     try {
-      const r = await api<{ message: string; demoResetLink?: string }>(`/api/users/${u.id}/reset-password`, { method: "POST" });
-      flash(r.message, r.demoResetLink);
+      const r = await api<{ message: string }>(`/api/users/${u.id}/reset-password`, { method: "POST" });
+      flash(r.message);
     } catch (e) {
       setError(errorMessage(e));
     }
@@ -106,7 +104,6 @@ export default function UserManager({ initialQuery = "" }: { initialQuery?: stri
 
       <Alert kind="error">{error}</Alert>
       <Alert kind="success">{notice}</Alert>
-      <DemoLink link={demoLink} />
 
       <div className="card table-wrap" style={{ padding: 0 }}>
         <table>
@@ -205,9 +202,9 @@ export default function UserManager({ initialQuery = "" }: { initialQuery?: stri
         <CreateUser
           roles={roles}
           onClose={() => setCreating(false)}
-          onCreated={(msg, link) => {
+          onCreated={(msg) => {
             setCreating(false);
-            flash(msg, link);
+            flash(msg);
             load();
           }}
         />
@@ -291,7 +288,7 @@ function CreateUser({
 }: {
   roles: Role[];
   onClose: () => void;
-  onCreated: (msg: string, link?: string) => void;
+  onCreated: (msg: string) => void;
 }) {
   const [accountType, setAccountType] = useState("CBNV");
   const [email, setEmail] = useState("");
@@ -307,7 +304,7 @@ function CreateUser({
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     try {
-      const r = await api<{ message: string; demoResetLink?: string }>("/api/users", {
+      const r = await api<{ message: string }>("/api/users", {
         body: {
           email,
           name,
@@ -319,7 +316,7 @@ function CreateUser({
           roles: value,
         },
       });
-      onCreated(r.message, r.demoResetLink);
+      onCreated(r.message);
     } catch (err) {
       setError(errorMessage(err));
     }

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { api, errorMessage } from "@/components/api";
 import { useSession } from "@/components/session";
-import { Alert, DemoLink, NoAccess, StatusBadge } from "@/components/ui";
+import { Alert, NoAccess, StatusBadge } from "@/components/ui";
 import type { Vendor } from "@/lib/types";
 
 type VendorRow = Vendor & { adminAccount: { id: string; email: string; status: string } | null; staffCount: number };
@@ -19,7 +19,6 @@ export default function VendorsPage() {
   const [category, setCategory] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-  const [demoLink, setDemoLink] = useState<string>();
 
   const load = useCallback(() => {
     const p = new URLSearchParams();
@@ -46,10 +45,9 @@ export default function VendorsPage() {
   async function provision(v: VendorRow) {
     if (!confirm(`Tạo tài khoản admin NCC cho ${v.name} với email ${v.contactEmail} (theo dữ liệu SAP)?`)) return;
     try {
-      const r = await api<{ message: string; demoResetLink?: string }>(`/api/vendors/${v.code}/provision`, { method: "POST", body: {} });
+      const r = await api<{ message: string }>(`/api/vendors/${v.code}/provision`, { method: "POST", body: {} });
       setError("");
       setNotice(r.message);
-      setDemoLink(r.demoResetLink);
       load();
     } catch (e) {
       setError(errorMessage(e));
@@ -108,7 +106,6 @@ export default function VendorsPage() {
 
       <Alert kind="error">{error}</Alert>
       <Alert kind="success">{notice}</Alert>
-      <DemoLink link={demoLink} />
 
       {vendors && (
         <p className="muted">

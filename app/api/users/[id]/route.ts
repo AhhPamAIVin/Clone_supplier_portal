@@ -113,7 +113,6 @@ export async function DELETE(_req: Request, ctx: Ctx) {
       if (blocker) throw new HttpError(409, blocker);
 
       db.users = db.users.filter((u) => u.id !== target.id);
-      db.resetTokens = db.resetTokens.filter((t) => t.userId !== target.id);
       audit(db, me.id, "user.delete", target.email, `${target.accountType} / ${target.companyCode ?? target.vendorCode ?? ""}`);
       return { ok: true, message: `Đã xóa tài khoản ${target.email}` };
     });

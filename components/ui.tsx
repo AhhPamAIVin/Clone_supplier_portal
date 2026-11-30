@@ -42,18 +42,6 @@ export function Alert({ kind, children }: { kind: "error" | "success" | "info" |
   return <div className={`alert ${kind}`}>{children}</div>;
 }
 
-/** Hiển thị link đặt mật khẩu trong chế độ demo (hệ thống không gửi email thật). */
-export function DemoLink({ link }: { link?: string }) {
-  if (!link) return null;
-  return (
-    <div className="alert warn demo-link">
-      <strong>Chế độ demo</strong> — hệ thống không gửi email thật. Link trong email sẽ là:
-      <br />
-      <a href={link}>{link}</a>
-    </div>
-  );
-}
-
 export function Modal({ title, onClose, children, wide }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean }) {
   return (
     <div className="modal-backdrop" onClick={onClose}>

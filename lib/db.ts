@@ -118,7 +118,7 @@ export function buildSeed(): DB {
   }));
   // Kho giả lập cho phần GHI lên helpdesk (xem lib/helpdesk.ts).
   const helpdesk = { created: [], overrides: {}, notes: {}, history: {}, seq: 0 };
-  return { ...(data as unknown as DB), users, outbox: [], helpdesk };
+  return { ...(data as unknown as DB), users, helpdesk };
 }
 
 async function load(): Promise<DB | null> {

@@ -50,7 +50,6 @@ export default function Sidebar() {
             {can("admin.users") && link("/admin/tickets", "Yêu cầu hỗ trợ")}
             {can("admin.users") && link("/admin/users", "Tài khoản & phân quyền")}
             {can("admin.vendors") && link("/admin/vendors", "Vendor SAP")}
-            {can("admin.users") && link("/admin/outbox", "Hộp thư đi (demo)")}
             {can("admin.audit") && link("/admin/audit", "Nhật ký hệ thống")}
           </>
         )}

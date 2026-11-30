@@ -114,7 +114,6 @@ textarea { min-height: 70px; resize: vertical; }
 .alert.success { background: var(--success-soft); border-color: #b9e0c5; color: #0f5c2b; }
 .alert.info { background: var(--primary-soft); border-color: #c4d7f5; color: #163f7d; }
 .alert.warn { background: var(--warning-soft); border-color: #f1d3a6; color: #6e3f00; }
-.demo-link { word-break: break-all; font-size: 13px; }
 
 /* ---------- Auth pages ---------- */
 .auth { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }

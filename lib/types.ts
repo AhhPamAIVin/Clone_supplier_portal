@@ -192,16 +192,6 @@ export interface HelpdeskTicket {
   history?: HelpdeskHistory[];
 }
 
-/** Email hệ thống "gửi đi". Bản demo không gửi email thật; chỉ IT Support xem được hộp thư này. */
-export interface OutboxEmail {
-  id: string;
-  at: string;
-  to: string;
-  subject: string;
-  body: string;
-  link?: string;
-}
-
 export type PublicUser = Omit<User, "passwordHash">;
 
 export interface Role {
@@ -265,12 +255,6 @@ export interface ApprovalRequest {
   steps: ApprovalStep[];
 }
 
-export interface ResetToken {
-  token: string;
-  userId: string;
-  expiresAt: string;
-}
-
 export interface AuditEntry {
   id: string;
   at: string;
@@ -289,8 +273,6 @@ export interface DB {
   workflows: Workflow[];
   approvals: ApprovalRequest[];
   helpdesk: HelpdeskStore;
-  resetTokens: ResetToken[];
-  outbox: OutboxEmail[];
   audit: AuditEntry[];
   counters: { approval: number };
 }

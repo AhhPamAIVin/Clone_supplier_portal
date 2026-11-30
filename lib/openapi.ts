@@ -54,9 +54,6 @@ export const openApiDocument = {
     },
     "/api/auth/logout": { post: { tags: ["Authentication"], summary: "Đăng xuất", responses: { "200": { description: "Đăng xuất thành công" } } } },
     "/api/auth/me": { get: { tags: ["Authentication"], summary: "Thông tin phiên hiện tại", responses: { "200": { description: "Thông tin người dùng" }, "401": { description: "Chưa đăng nhập" } } } },
-    "/api/auth/reset": {
-      post: { tags: ["Authentication"], summary: "Đặt lại mật khẩu bằng token", security: [], requestBody: { required: true, content: { "application/json": { schema: { type: "object", properties: { token: { type: "string" }, password: { type: "string" } } } } } }, responses: { "200": { description: "Đặt lại thành công" }, "400": { description: "Token hoặc mật khẩu không hợp lệ" } } },
-    },
     "/api/approvals": {
       get: { tags: ["Approvals"], summary: "Danh sách yêu cầu phê duyệt", parameters: [
         { name: "scope", in: "query", schema: { type: "string", enum: ["todo", "mine", "all"] } },
@@ -117,7 +114,6 @@ export const openApiDocument = {
     "/api/support-requests": {
       post: { tags: ["Tickets"], summary: "Gửi yêu cầu hỗ trợ", security: [], requestBody: { required: true, content: { "application/json": { schema: { type: "object" } } } }, responses: { "200": { description: "Yêu cầu đã gửi" } } },
     },
-    "/api/outbox": { get: { tags: ["Administration"], summary: "Danh sách email demo", parameters: [{ name: "to", in: "query", schema: { type: "string" } }], responses: { "200": { description: "Danh sách email" } } } },
     "/api/audit": { get: { tags: ["Administration"], summary: "Nhật ký kiểm toán", responses: { "200": { description: "Danh sách nhật ký" } } } },
     "/api/admin/reset": { post: { tags: ["Administration"], summary: "Reset dữ liệu demo", responses: { "200": { description: "Dữ liệu đã reset" } } } },
     "/api/org": { get: { tags: ["Administration"], summary: "Cơ cấu tổ chức", parameters: [{ name: "company", in: "query", schema: { type: "string" } }], responses: { "200": { description: "Cơ cấu tổ chức" } } } },

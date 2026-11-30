@@ -4063,8 +4063,6 @@
     "history": {},
     "seq": 0
   },
-  "resetTokens": [],
-  "outbox": [],
   "audit": [
     {
       "id": "log-0075",

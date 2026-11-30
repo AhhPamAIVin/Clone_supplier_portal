@@ -7,7 +7,7 @@ import { audit, HttpError, readJson, requireSession, run } from "@/lib/server";
  * Reset mật khẩu (chỉ IT Support). {id} là id hoặc email.
  * - Mặc định: đặt lại về mật khẩu mặc định "test123".
  * - Body { temporaryPassword }: đặt mật khẩu tạm khác (≥ 8 ký tự).
- * Cả hai cách đều gỡ tạm khóa do đăng nhập sai và vô hiệu các link đặt lại mật khẩu cũ.
+ * Cả hai cách đều gỡ tạm khóa do đăng nhập sai.
  */
 export async function POST(req: Request, ctx: { params: Promise<{ id: string }> }) {
   return run(async () => {
@@ -27,13 +27,11 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
           throw new HttpError(400, "Mật khẩu tạm phải có ít nhất 8 ký tự");
         }
         target.passwordHash = hashPassword(body.temporaryPassword);
-        db.resetTokens = db.resetTokens.filter((t) => t.userId !== target.id);
         audit(db, me.id, "user.set_temporary_password", target.email);
         return { message: `Đã đặt mật khẩu tạm cho ${target.email}. Hãy báo user đăng nhập và đổi mật khẩu.` };
       }
 
       target.passwordHash = hashPassword(DEFAULT_PASSWORD);
-      db.resetTokens = db.resetTokens.filter((t) => t.userId !== target.id);
       audit(db, me.id, "user.reset_password", target.email);
       return { message: `Đã đặt lại mật khẩu của ${target.email} về mặc định "${DEFAULT_PASSWORD}".` };
     });

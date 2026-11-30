@@ -435,8 +435,6 @@ const seed = {
   users,
   approvals,
   helpdesk: { created: [], overrides: {}, notes: {}, history: {}, seq: 0 },
-  resetTokens: [],
-  outbox: [],
   audit,
   counters: { approval: approvals.length },
 };

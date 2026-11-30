@@ -85,7 +85,7 @@ Trang đăng nhập không liệt kê tài khoản nào. Đăng nhập admin r�
 ### Bảo mật trong bản demo
 
 - **Không có tự đặt lại mật khẩu.** Trang hỗ trợ công khai chỉ tạo yêu cầu cho IT, không trả về bất kỳ thông tin tài khoản nào (kể cả email đã che). MST là thông tin công khai, nên thông tin người gửi tự khai được coi là **chưa xác minh**: IT chỉ báo kết quả về **email đã đăng ký**, không gửi về email người gửi nhập.
-- Bản demo không gửi email thật; các email hệ thống nằm ở **Hộp thư đi (demo)**, chỉ IT Support xem được.
+- Bản demo không gửi email.
 - Mỗi email liên hệ có tối đa 3 yêu cầu đang chờ (chống spam).
 - Role cấp cao (Trưởng phòng Mua hàng, Kế toán trưởng, Giám đốc Mua hàng Tập đoàn, IT Support) không bao giờ được đề xuất gán một chạm; IT gán thủ công sau khi có xác nhận bằng văn bản.
 - Đăng nhập sai 5 lần liên tiếp thì tài khoản bị **tạm khóa 15 phút**.
@@ -122,7 +122,7 @@ Trang đăng nhập không liệt kê tài khoản nào. Đăng nhập admin r�
 app/
   api/              REST API (backend)
   (portal)/         Các trang sau khi đăng nhập
-  login/, forgot-password/ (form gửi yêu cầu hỗ trợ), reset-password/
+  login/, forgot-password/ (form gửi yêu cầu hỗ trợ)
 components/         UI dùng chung (client)
 lib/
   db.ts             Lưu trữ JSON: file local / Redis / /tmp
@@ -154,7 +154,6 @@ File [docs/api.http](docs/api.http) có sẵn request mẫu cho mọi API tài k
 | POST | `/api/auth/login` | — | `{ email, password }` |
 | POST | `/api/auth/logout` | — | |
 | GET | `/api/auth/me` | đăng nhập | Thông tin user, danh sách quyền, NCC |
-| POST | `/api/auth/reset` | — | `{ token, password }` |
 | GET | `/api/users?q=&company=&vendor=&type=&role=&noRole=1` | `admin.users` | Danh sách tài khoản |
 | POST | `/api/users` | `admin.users` | Tạo CBNV hoặc NV: `{ email, name, accountType, companyCode? (CBNV), vendorCode? (NV), title?, department?, phone?, roles?, categories?, managerId?, temporaryPassword? }`. Không có `temporaryPassword` thì mật khẩu là `test123` |
 | GET | `/api/users/{id}` | `admin.users` (hoặc chính mình) | Xem tài khoản kèm quyền, công ty / NCC, quản lý trực tiếp, cấp dưới. `{id}` là id hoặc email |
@@ -175,7 +174,6 @@ File [docs/api.http](docs/api.http) có sẵn request mẫu cho mọi API tài k
 | POST | `/api/admin/reset` | `admin.users` | Khôi phục dữ liệu mẫu |
 | GET | `/api/health` | — | Kiểm tra app và kho lưu trữ: `storage`, `redis` (`rest` / `tcp`), `pingMs` (PING thật tới Redis) |
 | GET | `/api/org` | đăng nhập | Sơ đồ tổ chức, xem chi tiết bên dưới |
-| GET | `/api/outbox?to=` | `admin.users` | Hộp thư đi (demo): email đặt lại mật khẩu / tài khoản mới |
 | POST | `/api/support-requests` | — / đăng nhập | Form trong portal tạo ticket helpdesk (**giả lập**, mã `M-xxxx`). Chưa đăng nhập: `{ category: FORGOT_PASSWORD / NO_ACCOUNT / OTHER, contactEmail, contactName?, phone?, mst?, vendorCode?, message? }`. Đã đăng nhập: `{ category: PERMISSION / APPROVAL / OTHER, permission?, approvalId?, message? }`. Response chỉ có mã ticket |
 | GET | `/api/tickets` | `admin.users` | Ticket group Supply Portal, xem chi tiết bên dưới |
 | GET | `/api/tickets/{id}` | `admin.users` | Chi tiết ticket: mô tả (văn bản thuần), ghi chú, lịch sử sửa. Ticket ngoài group thì trả 404 |
