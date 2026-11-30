@@ -64,7 +64,7 @@ x-api-key: {{key}}
 GET {{base}}/api/users/sales@minhphat.example
 x-api-key: {{key}}
 
-### Thêm CBNV (đặt luôn mật khẩu tạm cho dễ test; bỏ temporaryPassword thì hệ thống gửi link đặt mật khẩu)
+### Thêm CBNV (đặt luôn mật khẩu tạm cho dễ test; bỏ temporaryPassword thì mật khẩu là test123)
 POST {{base}}/api/users
 x-api-key: {{key}}
 Content-Type: application/json
@@ -131,7 +131,7 @@ Content-Type: application/json
 
 { "status": "ACTIVE" }
 
-### Reset mật khẩu: gửi link đặt lại tới email đăng ký (DEMO_MODE trả kèm link)
+### Reset mật khẩu: đặt lại về mật khẩu mặc định test123
 POST {{base}}/api/users/test.buyer@vinhomes.example/reset-password
 x-api-key: {{key}}
 

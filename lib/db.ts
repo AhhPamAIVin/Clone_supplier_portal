@@ -2,7 +2,7 @@ import { promises as fs } from "fs";
 import path from "path";
 import { createClient } from "redis";
 import seed from "@/data/seed.json";
-import { hashPassword, randomToken } from "./password";
+import { DEFAULT_PASSWORD, hashPassword, randomToken } from "./password";
 import type { DB, User } from "./types";
 
 /**
@@ -97,14 +97,14 @@ type SeedUser = Omit<User, "passwordHash"> & { credential?: "admin" | "none" };
  * Mật khẩu không nằm trong seed:
  * - ADMIN_PASSWORD : tài khoản quản trị hệ thống (admin@vingroup.example)
  * - SEED_PASSWORD  : mọi tài khoản mẫu còn lại
- * Thiếu biến nào thì dùng mật khẩu ngẫu nhiên (không ai đăng nhập được) thay vì một mật khẩu mặc định dễ đoán.
+ * Thiếu biến nào thì dùng mật khẩu mặc định DEFAULT_PASSWORD ("test123").
  */
 function seedPasswords() {
   const admin = process.env.ADMIN_PASSWORD;
   const others = process.env.SEED_PASSWORD;
-  if (!admin) console.warn("ADMIN_PASSWORD chưa được đặt — tài khoản quản trị sẽ không đăng nhập được.");
-  if (!others) console.warn("SEED_PASSWORD chưa được đặt — các tài khoản mẫu sẽ không đăng nhập được.");
-  return { admin: admin || randomToken(), others: others || randomToken() };
+  if (!admin) console.warn(`ADMIN_PASSWORD chưa được đặt — tài khoản quản trị dùng mật khẩu mặc định "${DEFAULT_PASSWORD}".`);
+  if (!others) console.warn(`SEED_PASSWORD chưa được đặt — các tài khoản mẫu dùng mật khẩu mặc định "${DEFAULT_PASSWORD}".`);
+  return { admin: admin || DEFAULT_PASSWORD, others: others || DEFAULT_PASSWORD };
 }
 
 export function buildSeed(): DB {

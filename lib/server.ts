@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSession } from "./auth";
-import { newId, randomToken } from "./password";
+import { newId } from "./password";
 import type { DB, PublicUser, User } from "./types";
 
 export class HttpError extends Error {
@@ -70,40 +70,6 @@ export function maskEmail(email: string): string {
   const [name, domain] = email.split("@");
   const visible = name.slice(0, Math.min(2, name.length));
   return `${visible}${"*".repeat(Math.max(3, name.length - visible.length))}@${domain}`;
-}
-
-export function isDemoMode(): boolean {
-  return process.env.DEMO_MODE !== "false";
-}
-
-/**
- * Tạo link đặt mật khẩu (hiệu lực 30 phút) và "gửi" email chứa link tới chính chủ tài khoản.
- * Bản demo không gửi email thật: email được lưu vào hộp thư đi (db.outbox), chỉ IT Support xem được.
- */
-export function issueResetLink(db: DB, userId: string, req: Request, purpose: "reset" | "welcome" = "reset"): string {
-  const now = Date.now();
-  db.resetTokens = db.resetTokens.filter((t) => t.userId !== userId && Date.parse(t.expiresAt) > now);
-  const token = randomToken();
-  db.resetTokens.push({ token, userId, expiresAt: new Date(now + 30 * 60 * 1000).toISOString() });
-  const link = `${new URL(req.url).origin}/reset-password?token=${token}`;
-
-  const user = db.users.find((u) => u.id === userId);
-  if (user) {
-    db.outbox ??= [];
-    db.outbox.unshift({
-      id: newId("mail"),
-      at: new Date(now).toISOString(),
-      to: user.email,
-      subject: purpose === "welcome" ? "[Supplier Portal] Tài khoản của bạn đã được tạo" : "[Supplier Portal] Đặt lại mật khẩu",
-      body:
-        purpose === "welcome"
-          ? `Xin chào ${user.name}, tài khoản Supplier Portal của bạn đã được tạo. Bấm vào link để đặt mật khẩu (hiệu lực 30 phút).`
-          : `Xin chào ${user.name}, chúng tôi nhận được yêu cầu đặt lại mật khẩu. Bấm vào link để đặt mật khẩu mới (hiệu lực 30 phút). Nếu bạn không yêu cầu, hãy bỏ qua email này.`,
-      link,
-    });
-    db.outbox = db.outbox.slice(0, 200);
-  }
-  return link;
 }
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

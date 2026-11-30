@@ -2,7 +2,7 @@
 
 Bản demo của Supplier Portal, tập trung vào 3 nghiệp vụ trong [SYSTEM_DESCRIPTION.md](SYSTEM_DESCRIPTION.md). **Cả 3 đều do IT Support thực hiện**; người dùng (kể cả admin NCC) không tự cấp tài khoản, reset mật khẩu hay phân quyền, mà gửi yêu cầu cho IT. Yêu cầu là **ticket trên helpdesk ManageEngine ServiceDesk Plus** (group Supply Portal); trang **Yêu cầu hỗ trợ** của portal đọc ticket từ đó.
 
-1. **Cấp tài khoản, reset mật khẩu**: user gửi yêu cầu (không cần đăng nhập). IT tra cứu theo MST + mã vendor, cấp tài khoản admin NCC từ dữ liệu SAP, gửi link đặt lại mật khẩu về email đã đăng ký.
+1. **Cấp tài khoản, reset mật khẩu**: user gửi yêu cầu (không cần đăng nhập). IT tra cứu theo MST + mã vendor, cấp tài khoản admin NCC từ dữ liệu SAP, tài khoản mới và tài khoản được reset đều có mật khẩu mặc định `test123`.
 2. **Phân quyền**: user chưa có quyền bấm "Gửi yêu cầu cấp quyền". IT gán role cho mọi loại tài khoản (CBNV, admin NCC, nhân viên NCC) sau khi quản lý trực tiếp xác nhận.
 3. **Luồng duyệt**: yêu cầu duyệt nhiều cấp, hiển thị người duyệt tiếp theo. Chỉ IT Support đổi được người duyệt. Hệ thống tự phát hiện chọn nhầm buyer hoặc người duyệt bị khóa, và đề xuất người thay thế. User bấm "Báo IT Support đổi người duyệt", IT đổi bằng một cú bấm.
 
@@ -20,7 +20,7 @@ npm run dev
 
 Mở http://localhost:3000. Dữ liệu được ghi vào `data/db.json`, tự tạo từ [data/seed.json](data/seed.json) ở lần chạy đầu. Xóa file này, hoặc dùng nút **Khôi phục dữ liệu mẫu** ở trang Nhật ký hệ thống, để quay về dữ liệu mẫu.
 
-> **Không đăng nhập được tài khoản nào?** Mật khẩu được gán **lúc dữ liệu mẫu được nạp**. Nếu lúc đó chưa có `ADMIN_PASSWORD` / `SEED_PASSWORD`, mọi tài khoản sẽ nhận mật khẩu ngẫu nhiên (an toàn mặc định). Đặt biến môi trường, khởi động lại server, rồi xóa `data/db.json` (hoặc trên Vercel: xóa key `supplier-portal:db` trong Redis).
+> **Không đăng nhập được tài khoản nào?** Mật khẩu được gán **lúc dữ liệu mẫu được nạp**. Nếu lúc đó chưa có `ADMIN_PASSWORD` / `SEED_PASSWORD`, mọi tài khoản sẽ nhận mật khẩu mặc định `test123`. Đổi biến môi trường, khởi động lại server, rồi xóa `data/db.json` (hoặc trên Vercel: xóa key `supplier-portal:db` trong Redis).
 
 ## Dữ liệu mẫu
 
@@ -84,12 +84,12 @@ Trang đăng nhập không liệt kê tài khoản nào. Đăng nhập admin r�
 
 ### Bảo mật trong bản demo
 
-- **Không có tự đặt lại mật khẩu.** Trang hỗ trợ công khai chỉ tạo yêu cầu cho IT, không trả về bất kỳ thông tin tài khoản nào (kể cả email đã che). MST là thông tin công khai, nên thông tin người gửi tự khai được coi là **chưa xác minh**: IT chỉ gửi link về **email đã đăng ký**, không gửi về email người gửi nhập.
+- **Không có tự đặt lại mật khẩu.** Trang hỗ trợ công khai chỉ tạo yêu cầu cho IT, không trả về bất kỳ thông tin tài khoản nào (kể cả email đã che). MST là thông tin công khai, nên thông tin người gửi tự khai được coi là **chưa xác minh**: IT chỉ báo kết quả về **email đã đăng ký**, không gửi về email người gửi nhập.
 - Bản demo không gửi email thật; các email hệ thống nằm ở **Hộp thư đi (demo)**, chỉ IT Support xem được.
 - Mỗi email liên hệ có tối đa 3 yêu cầu đang chờ (chống spam).
 - Role cấp cao (Trưởng phòng Mua hàng, Kế toán trưởng, Giám đốc Mua hàng Tập đoàn, IT Support) không bao giờ được đề xuất gán một chạm; IT gán thủ công sau khi có xác nhận bằng văn bản.
 - Đăng nhập sai 5 lần liên tiếp thì tài khoản bị **tạm khóa 15 phút**.
-- Không có mật khẩu mặc định: thiếu biến môi trường thì mật khẩu là chuỗi ngẫu nhiên.
+- Mật khẩu mặc định là `test123` (tài khoản mới tạo, tài khoản được IT reset, và tài khoản mẫu khi thiếu biến môi trường). Chỉ dùng cho demo/test.
 
 ## Deploy lên Vercel
 
@@ -115,7 +115,6 @@ Trang đăng nhập không liệt kê tài khoản nào. Đăng nhập admin r�
 | `SDP_ACCESS_TOKEN` hoặc `SDP_REFRESH_TOKEN` + `SDP_CLIENT_ID` + `SDP_CLIENT_SECRET` (+ `SDP_ACCOUNTS_URL`) | Khi dùng `sdp` | Xác thực Zoho OAuth. Access token chỉ sống khoảng 1 giờ; nếu có refresh token, portal tự xin token mới |
 | `REDIS_URL` | Nên có (một trong hai) | Redis qua kết nối TCP (`redis://` hoặc `rediss://`), ví dụ Redis Cloud trên Vercel. Cũng chấp nhận `KV_URL` |
 | `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Nên có (một trong hai) | Upstash Redis qua REST. Cũng chấp nhận `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`. Có cả hai loại thì ưu tiên REST |
-| `DEMO_MODE` | Không | Mặc định `true`: khi IT Support tạo tài khoản hoặc reset mật khẩu, màn hình của IT hiện luôn link đặt mật khẩu. Trang hỗ trợ công khai không bao giờ nhận link. Đặt `false` để ẩn link cả với admin |
 
 ## Cấu trúc
 
@@ -157,11 +156,11 @@ File [docs/api.http](docs/api.http) có sẵn request mẫu cho mọi API tài k
 | GET | `/api/auth/me` | đăng nhập | Thông tin user, danh sách quyền, NCC |
 | POST | `/api/auth/reset` | — | `{ token, password }` |
 | GET | `/api/users?q=&company=&vendor=&type=&role=&noRole=1` | `admin.users` | Danh sách tài khoản |
-| POST | `/api/users` | `admin.users` | Tạo CBNV hoặc NV: `{ email, name, accountType, companyCode? (CBNV), vendorCode? (NV), title?, department?, phone?, roles?, categories?, managerId?, temporaryPassword? }`. Không có `temporaryPassword` thì gửi link đặt mật khẩu |
+| POST | `/api/users` | `admin.users` | Tạo CBNV hoặc NV: `{ email, name, accountType, companyCode? (CBNV), vendorCode? (NV), title?, department?, phone?, roles?, categories?, managerId?, temporaryPassword? }`. Không có `temporaryPassword` thì mật khẩu là `test123` |
 | GET | `/api/users/{id}` | `admin.users` (hoặc chính mình) | Xem tài khoản kèm quyền, công ty / NCC, quản lý trực tiếp, cấp dưới. `{id}` là id hoặc email |
 | PATCH | `/api/users/{id}` | `admin.users` | Sửa: chỉ gửi trường cần đổi trong `{ name, title, department, phone, email, roles, status, categories, managerId, companyCode }`. `status: ACTIVE` cũng gỡ tạm khóa đăng nhập. Trả kèm danh sách `changes` |
 | DELETE | `/api/users/{id}` | `admin.users` | Xóa tài khoản. Trả 409 nếu tài khoản đã có lịch sử phê duyệt, còn người báo cáo cho mình, hoặc là admin NCC còn nhân viên; khi đó nên khóa thay vì xóa |
-| POST | `/api/users/{id}/reset-password` | `admin.users` | Mặc định gửi link đặt lại tới email đăng ký. Body `{ temporaryPassword }` để đặt luôn mật khẩu tạm. Cả hai đều gỡ tạm khóa đăng nhập |
+| POST | `/api/users/{id}/reset-password` | `admin.users` | Mặc định đặt lại về `test123`. Body `{ temporaryPassword }` để đặt mật khẩu tạm khác. Cả hai đều gỡ tạm khóa đăng nhập |
 | GET | `/api/roles` | đăng nhập | Danh sách role và quyền |
 | GET | `/api/companies` | đăng nhập | Tập đoàn và công ty thành viên. CBNV nhận thêm danh sách NCC và số liệu tổng hợp |
 | GET | `/api/vendors?mst=&code=&q=&company=&category=` | `admin.vendors` | Tra cứu vendor SAP, kèm email admin NCC trên portal |

@@ -1,6 +1,6 @@
 import { mutate } from "@/lib/db";
-import { hashPassword, newId, randomToken } from "@/lib/password";
-import { audit, HttpError, isDemoMode, issueResetLink, normalizeEmail, readJson, requirePermission, requireSession, run, toPublic } from "@/lib/server";
+import { DEFAULT_PASSWORD, hashPassword, newId } from "@/lib/password";
+import { audit, HttpError, normalizeEmail, readJson, requirePermission, requireSession, run, toPublic } from "@/lib/server";
 import type { User } from "@/lib/types";
 
 /**
@@ -34,16 +34,14 @@ export async function POST(req: Request, ctx: { params: Promise<{ code: string }
         vendorCode: vendor.code,
         roles: ["SUPPLIER_ADMIN"],
         status: "ACTIVE",
-        passwordHash: hashPassword(randomToken()),
+        passwordHash: hashPassword(DEFAULT_PASSWORD),
         createdAt: new Date().toISOString(),
       };
       db.users.push(created);
-      const link = issueResetLink(db, created.id, req, "welcome");
       audit(db, me.id, "vendor.provision", vendor.code, `Tạo admin NCC ${email}`);
       return {
         user: toPublic(created),
-        message: `Đã tạo tài khoản admin NCC ${email} và gửi link đặt mật khẩu.`,
-        ...(isDemoMode() ? { demoResetLink: link } : {}),
+        message: `Đã tạo tài khoản admin NCC ${email} với mật khẩu mặc định "${DEFAULT_PASSWORD}".`,
       };
     });
   });

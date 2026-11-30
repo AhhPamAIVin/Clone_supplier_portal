@@ -380,7 +380,7 @@ function CreateUser({
         <div className="field">
           <label>Email</label>
           <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-          <div className="hint">Link đặt mật khẩu sẽ được gửi tới email này.</div>
+          <div className="hint">Mật khẩu mặc định: test123.</div>
         </div>
         <div className="field">
           <label>Role</label>

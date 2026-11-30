@@ -1,5 +1,8 @@
 import crypto from "crypto";
 
+/** Mật khẩu mặc định (demo/test) cho tài khoản mới tạo, tài khoản được IT reset và tài khoản mẫu khi thiếu biến môi trường. */
+export const DEFAULT_PASSWORD = "test123";
+
 export function hashPassword(password: string): string {
   const salt = crypto.randomBytes(16).toString("hex");
   const hash = crypto.scryptSync(password, salt, 32).toString("hex");

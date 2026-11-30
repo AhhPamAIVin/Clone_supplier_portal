@@ -1,12 +1,10 @@
 import { mutate } from "@/lib/db";
-import { hashPassword, newId, randomToken } from "@/lib/password";
+import { DEFAULT_PASSWORD, hashPassword, newId } from "@/lib/password";
 import { clip, validateCategories, validateManager } from "@/lib/accounts";
 import { canManageUser, companyOf, validateRoles } from "@/lib/rules";
 import {
   audit,
   HttpError,
-  isDemoMode,
-  issueResetLink,
   normalizeEmail,
   readJson,
   requirePermission,
@@ -49,7 +47,7 @@ export async function GET(req: Request) {
  * Tài khoản admin NCC được tạo qua POST /api/vendors/{code}/provision.
  * Body: { email, name, accountType: "CBNV" | "NV", companyCode? (CBNV), vendorCode? (NV), title?, department?, phone?,
  *         roles?, categories? (ngành hàng buyer phụ trách), managerId? (id hoặc email; NV mặc định là admin NCC),
- *         temporaryPassword? (đặt luôn mật khẩu, ≥ 8 ký tự — tiện test; bỏ trống thì gửi link đặt mật khẩu) }
+ *         temporaryPassword? (≥ 8 ký tự; bỏ trống thì dùng mật khẩu mặc định "test123") }
  */
 export async function POST(req: Request) {
   return run(async () => {
@@ -111,20 +109,15 @@ export async function POST(req: Request) {
         categories: validateCategories(body.categories),
         roles,
         status: "ACTIVE",
-        // Không có mật khẩu tạm thì người dùng tự đặt mật khẩu qua link.
-        passwordHash: hashPassword(temp ?? randomToken()),
+        // Không truyền mật khẩu tạm thì dùng mật khẩu mặc định.
+        passwordHash: hashPassword(temp ?? DEFAULT_PASSWORD),
         createdAt: new Date().toISOString(),
       };
       db.users.push(created);
       audit(db, me.id, "user.create", email, `${accountType} / ${vendorCode ?? companyCode ?? ""}; roles: ${roles.join(", ") || "(trống)"}`);
-      if (temp) {
-        return { user: toPublic(created), message: `Đã tạo tài khoản ${email} với mật khẩu tạm.` };
-      }
-      const link = issueResetLink(db, created.id, req, "welcome");
       return {
         user: toPublic(created),
-        message: `Đã tạo tài khoản. Link đặt mật khẩu đã được gửi tới ${email}.`,
-        ...(isDemoMode() ? { demoResetLink: link } : {}),
+        message: temp ? `Đã tạo tài khoản ${email} với mật khẩu tạm.` : `Đã tạo tài khoản ${email} với mật khẩu mặc định "${DEFAULT_PASSWORD}".`,
       };
     });
   });

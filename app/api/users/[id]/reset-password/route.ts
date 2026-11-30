@@ -1,12 +1,12 @@
 import { mutate } from "@/lib/db";
-import { hashPassword } from "@/lib/password";
+import { DEFAULT_PASSWORD, hashPassword } from "@/lib/password";
 import { canManageUser } from "@/lib/rules";
-import { audit, HttpError, isDemoMode, issueResetLink, readJson, requireSession, run } from "@/lib/server";
+import { audit, HttpError, readJson, requireSession, run } from "@/lib/server";
 
 /**
  * Reset mật khẩu (chỉ IT Support). {id} là id hoặc email.
- * - Mặc định: gửi link đặt lại mật khẩu (30 phút, dùng 1 lần) tới email đã đăng ký của tài khoản.
- * - Body { temporaryPassword }: đặt luôn mật khẩu tạm (≥ 8 ký tự) — tiện cho demo / test; hãy báo user đổi lại.
+ * - Mặc định: đặt lại về mật khẩu mặc định "test123".
+ * - Body { temporaryPassword }: đặt mật khẩu tạm khác (≥ 8 ký tự).
  * Cả hai cách đều gỡ tạm khóa do đăng nhập sai và vô hiệu các link đặt lại mật khẩu cũ.
  */
 export async function POST(req: Request, ctx: { params: Promise<{ id: string }> }) {
@@ -32,12 +32,10 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
         return { message: `Đã đặt mật khẩu tạm cho ${target.email}. Hãy báo user đăng nhập và đổi mật khẩu.` };
       }
 
-      const link = issueResetLink(db, target.id, req);
+      target.passwordHash = hashPassword(DEFAULT_PASSWORD);
+      db.resetTokens = db.resetTokens.filter((t) => t.userId !== target.id);
       audit(db, me.id, "user.reset_password", target.email);
-      return {
-        message: `Đã gửi link đặt lại mật khẩu tới ${target.email}.`,
-        ...(isDemoMode() ? { demoResetLink: link } : {}),
-      };
+      return { message: `Đã đặt lại mật khẩu của ${target.email} về mặc định "${DEFAULT_PASSWORD}".` };
     });
   });
 }

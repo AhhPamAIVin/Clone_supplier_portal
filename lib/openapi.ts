@@ -90,7 +90,7 @@ export const openApiDocument = {
       delete: { tags: ["Users"], summary: "Xóa tài khoản", parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }], responses: { "200": { description: "Đã xóa" } } },
     },
     "/api/users/{id}/reset-password": {
-      post: { tags: ["Users"], summary: "Gửi hoặc tạo liên kết đặt lại mật khẩu", parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }], responses: { "200": { description: "Liên kết đặt lại đã tạo" } } },
+      post: { tags: ["Users"], summary: "Đặt lại mật khẩu về mặc định (test123) hoặc về temporaryPassword", parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }], responses: { "200": { description: "Đã đặt lại mật khẩu" } } },
     },
     "/api/vendors": {
       get: { tags: ["Vendors"], summary: "Danh sách nhà cung cấp", parameters: [
