@@ -7,3 +7,4 @@ out/
 data/db.json
 *.tsbuildinfo
 next-env.d.ts
+# new commit 
