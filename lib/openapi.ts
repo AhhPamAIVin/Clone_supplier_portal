@@ -16,11 +16,11 @@ export const openApiDocument = {
   ],
   components: {
     securitySchemes: {
-      sessionCookie: {
+      apiKey: {
         type: "apiKey",
-        in: "cookie",
-        name: "sp_session",
-        description: "Phiên đăng nhập do API /api/auth/login tạo.",
+        in: "header",
+        name: "x-api-key",
+        description: "API key trong biến môi trường API_KEY.",
       },
     },
     schemas: {
@@ -40,7 +40,7 @@ export const openApiDocument = {
       },
     },
   },
-  security: [{ sessionCookie: [] }],
+  security: [{ apiKey: [] }],
   paths: {
     "/api/health": {
       get: { tags: ["Administration"], summary: "Kiểm tra trạng thái ứng dụng", security: [], responses: { "200": { description: "Ứng dụng và kho lưu trữ hoạt động" }, "503": { description: "Kho lưu trữ không khả dụng" } } },

@@ -46,9 +46,7 @@ export const API_USER_ID = "u-api";
 
 function apiKeyFrom(h: Headers): string | null {
   const key = h.get("x-api-key");
-  if (key) return key.trim();
-  const auth = h.get("authorization");
-  return auth?.toLowerCase().startsWith("bearer ") ? auth.slice(7).trim() : null;
+  return key?.trim() || null;
 }
 
 /** API_KEY chưa đặt (hoặc quá ngắn) thì tắt hẳn xác thực bằng API key. */
@@ -62,7 +60,7 @@ function isValidApiKey(key: string): boolean {
 
 /**
  * Người dùng của request hiện tại (null nếu chưa đăng nhập, phiên hết hạn hoặc tài khoản bị khóa).
- * Thứ tự: header API key (x-api-key / Authorization: Bearer) → cookie phiên đăng nhập.
+ * Thứ tự: header API key (x-api-key) → cookie phiên đăng nhập.
  * Có gửi API key mà sai thì coi như chưa đăng nhập (không rơi xuống cookie).
  */
 export async function getSession(): Promise<{ user: User; db: DB; via: "api-key" | "cookie" } | null> {

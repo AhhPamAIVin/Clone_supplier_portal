@@ -139,9 +139,9 @@ scripts/            Script sinh dữ liệu mẫu
 
 Mọi API trả JSON. Khi lỗi, response có dạng `{ "error": "<thông báo tiếng Việt>" }` với HTTP status tương ứng.
 
-**Xác thực:** có 2 cách.
+**Xác thực:** API hỗ trợ hai cách:
 
-1. **API key (tiện test, tích hợp, AI agent):** gửi header `x-api-key: <API_KEY>` hoặc `Authorization: Bearer <API_KEY>`. Request chạy dưới tài khoản kỹ thuật `api@vingroup.example` (quyền IT Support), và mọi thao tác ghi nhật ký dưới tên này. Key sai thì nhận 401.
+1. **API key (tiện test, tích hợp, AI agent):** gửi header `x-api-key: <API_KEY>`. Không cần gửi header `Authorization`. Request chạy dưới tài khoản kỹ thuật `api@vingroup.example` (quyền IT Support), và mọi thao tác ghi nhật ký dưới tên này. Key sai thì nhận 401.
 2. **Cookie:** gọi `POST /api/auth/login` rồi gửi kèm cookie `sp_session` ở các request sau.
 
 ```bash
